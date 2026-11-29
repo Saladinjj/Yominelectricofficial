@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/pcb-terminal-block-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de borneros PCB: paso, borne de tornillo y modelos con barrera | Yomin Electric</title>
+<meta name="description" content="Cómo especificar un bornero PCB: paso en milímetros y pulgadas, borne de tornillo frente a resorte, modelos con barrera y con barra de latón, y las comprobaciones de corriente que evitan un punto caliente en la placa.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Guía de borneros PCB: paso, borne de tornillo y modelos con barrera">
+<meta property="og:description" content="Cómo especificar un bornero PCB: paso en milímetros y pulgadas, borne de tornillo frente a resorte, modelos con barrera y con barra de latón, y las comprobaciones de corriente que evitan un punto caliente en la placa.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/pcb-terminal-block-guide/card.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Guía de borneros PCB: paso, borne de tornillo y modelos con barrera",
+      "description": "Cómo especificar un bornero PCB: paso en milímetros y pulgadas, borne de tornillo frente a resorte, modelos con barrera y con barra de latón, y las comprobaciones de corriente que evitan un punto caliente en la placa.",
+      "image": "https://www.yominelectric.com/assets/images/blog/pcb-terminal-block-guide/hero.png",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/pcb-terminal-block-guide-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿A cuánto equivale un paso de bornero de 7,62 mm en pulgadas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exactamente 0,3 in, porque 7,62 dividido por 25,4 es 0,3. La misma conversión da 5,08 mm = 0,2 in y 3,81 mm = 0,15 in. Cuando un plano y un catálogo no coinciden, convierta una vez y escriba ambas cifras en el pedido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Conviene un borne de tornillo o una jaula de resorte en una placa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El borne de tornillo conviene cuando la conexión se abre en mantenimiento y la fuerza de apriete debe poder verificarse con un destornillador dinamométrico. La jaula de resorte encaja mejor en una placa montada una sola vez, donde el riesgo principal es la vibración y la sección admitida se conoce de antemano."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia entre un bornero PCB y un bornero con barrera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El bornero con barrera añade una pared aislante entre polos contiguos para evitar que un cable multifilar invada el polo siguiente y para alargar las líneas de fuga. Un bornero PCB simple no tiene esa pared: es más compacto pero exige más disciplina al conectar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede usar un bornero PCB en tensión de red?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo si la tensión asignada del bornero, el grado de contaminación y las distancias de aislamiento conseguidas en la placa lo permiten, y si la envolvente aporta la protección exigida. La corriente nominal por sí sola no dice nada sobre la aptitud en tensión."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="canonical" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide">
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Borneros</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Guía de borneros PCB: paso, borne de tornillo y modelos con barrera</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Equipo técnico ET</strong>
+      <span class="divider"></span>
+      <span>29 de noviembre de 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/pcb-terminal-block-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/pcb-terminal-block-guide/hero.png" alt="Bornero con barrera para PCB con barra de latón y bornes de tornillo, fotografiado para una ficha de producto de YOMIN Electric" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>Un bornero PCB es la interfaz mecánica y eléctrica entre el cobre de la placa y el cable que sale de ella. Se especifica en un orden fijo: primero el paso que impone la huella de la placa, después el sistema de apriete según la frecuencia con que se abrirá la conexión y, por último, la corriente admisible a la temperatura real dentro del cuadro. Si se invierte ese orden, la pieza no encaja en la huella, no soporta las reconexiones o se calienta mientras todas las cifras de la ficha siguen pareciendo correctas.</p>
+    <p>Esta guía cubre las tres decisiones que de verdad provocan retrabajo en una placa en producción, además de las conversiones de paso que hacen tropezar a los equipos que trabajan entre catálogos métricos y planos acotados en pulgadas.</p>
+
+    <h2>Qué soporta realmente el bornero</h2>
+    <p>Es tentador tratar el bornero como un accesorio pasivo que se elige cuando el circuito ya está diseñado. En la práctica soporta dos esfuerzos que nada tienen que ver con la señal que lo atraviesa. El primero es el tirón del mazo: un haz sujeto ejerce una fuerza constante sobre el borne, y esa fuerza se transmite a las soldaduras y al laminado. El segundo es el par de apriete, aplicado con destornillador cada vez que se interviene la conexión.</p>
+    <p>Ambas cargas llegan al mismo sitio: el pad y el taladro metalizado. Un bornero de huella pequeña y brazo de palanca largo sobre la placa concentra la carga en muy poco cobre. Por eso el plano mecánico importa tanto como la intensidad nominal, y por eso una pieza más barata con la misma cifra de corriente puede seguir siendo la elección equivocada para un cuadro que se atiende en campo.</p>
+
+    <h2>Primero el paso: la decisión que ya no se puede cambiar</h2>
+    <p>El paso es la distancia entre ejes de dos polos contiguos y queda fijado por los taladros ya practicados en la placa. Todo lo demás se negocia tarde; el paso, no. La dificultad es que los catálogos son métricos mientras buena parte de los planos estadounidenses y heredados están acotados en pulgadas, así que la misma pieza se describe de dos maneras.</p>
+    <table>
+      <thead>
+        <tr><th>Paso</th><th>Equivalente en pulgadas</th><th>Uso habitual</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3,5 mm / 3,81 mm</td><td>aprox. 0,138 in / 0,15 in</td><td>Señal y E/S de control densas, cuando el área de placa es la restricción</td></tr>
+        <tr><td>5,0 mm / 5,08 mm</td><td>aprox. 0,197 in / 0,2 in</td><td>Cableado de control general y bornes de red de baja potencia</td></tr>
+        <tr><td>7,62 mm</td><td>exactamente 0,3 in</td><td>Corrientes mayores, con espacio para el destornillador entre polos</td></tr>
+        <tr><td>9,5 mm / 10,16 mm</td><td>aprox. 0,374 in / 0,4 in</td><td>Bornes de potencia y modelos con barra de latón</td></tr>
+      </tbody>
+    </table>
+    <p>La fila de 7,62 mm es la que más confunde, porque 7,62 mm son exactamente 0,3 in. Un plano que pide 0,3 in de paso y un catálogo que anuncia 7,62 mm describen la misma pieza; quien convierte dos veces acaba pidiendo un bornero de 5,08 mm que no asienta. Convierta una sola vez, escriba ambas cifras en el pedido y la ambigüedad desaparece.</p>
+
+    <h2>Borne de tornillo, resorte o inserción directa</h2>
+    <p>El sistema de apriete decide cómo se comporta la conexión a lo largo de su vida, no cómo se comporta el día de la instalación. Las tres tecnologías conducen la misma corriente cuando son nuevas y están bien conectadas; se separan en la segunda, la quinta y la vigésima reconexión.</p>
+    <table>
+      <thead>
+        <tr><th>Apriete</th><th>Reconexiones</th><th>Vibración</th><th>Sección admitida</th><th>Uso típico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Borne de tornillo (jaula ascendente)</td><td>Bueno, si se controla y se revisa el par</td><td>Requiere revisión tras el asentamiento</td><td>Amplia, incluidos terminales de puntera</td><td>Conexiones de potencia y control que se abren en mantenimiento</td></tr>
+        <tr><td>Resorte (jaula de resorte)</td><td>Bueno, la fuerza la fija el resorte</td><td>El mejor de los tres</td><td>Más estrecha, fijada por la jaula</td><td>Cuadros montados una vez y poco intervenidos</td></tr>
+        <tr><td>Inserción directa</td><td>El más rápido, pero solo cable rígido</td><td>Bueno</td><td>Solo conductor rígido</td><td>Montaje en serie de cableado fijo</td></tr>
+      </tbody>
+    </table>
+    <p>El borne de tornillo no ha sido desplazado, y hay un motivo: es el único de los tres cuya fuerza de apriete puede verificarse con un destornillador dinamométrico y corregirse en obra. Esa propiedad cuenta dondequiera que una conexión se abra para un ensayo, un cambio de cable o la búsqueda de un defecto. Su debilidad es igual de conocida: un tornillo apretado a ojo queda flojo, y deja una unión resistiva que se calienta en carga, o demasiado apretado, y daña los hilos y aplasta la jaula. En ambos casos el fallo aparece meses después como un borne decolorado, no como una avería inmediata.</p>
+    <p>El resorte elimina esa variable, porque la fuerza la fija la jaula y el operario no puede alterarla. El precio es una sección admitida más estrecha y la necesidad de una herramienta para abrir la jaula, lo que es una restricción real en un entorno de mantenimiento donde no siempre se tiene la herramienta correcta a mano.</p>
+
+    <h2>Modelos con barrera y con barra de latón</h2>
+    <p>Un bornero con barrera añade una pared aislante entre polos contiguos. Esa pared no conduce corriente: impide que un cable multifilar se pase al polo vecino durante el apriete y alarga el camino de líneas de fuga por encima del bornero. En placas de potencia donde varios conductores de red llegan uno al lado del otro, esa pared marca la diferencia entre un montaje limpio y un defecto de aislamiento descubierto en las pruebas.</p>
+    <p>Un bornero PCB con barra va más allá y sustituye el contacto estampado por una barra de latón, de modo que el camino de corriente es un conductor macizo y no una chapa conformada. Son los borneros que se usan cuando la placa debe repartir decenas o cientos de amperios hacia una barra colectora o un terminal de gran sección. YOMIN fabrica borneros con barrera para PCB con barra de latón de este tipo, incluidos en la gama de <a href="/products/terminal-connector">borneros y conectores</a>. Cuando el borne solo es una interfaz de señal, un bornero de paso estándar sigue siendo la respuesta correcta y más económica.</p>
+
+    <h2>La corriente nominal es una condición de ensayo</h2>
+    <p>La corriente que figura en la ficha de un bornero se declara para una sección de cable concreta, una temperatura ambiente concreta y una norma de ensayo concreta. Ninguna de las tres coincide necesariamente con el interior de un cuadro cerrado en agosto. Tres comprobaciones cubren esa distancia:</p>
+    <ul>
+      <li><strong>Curva de reducción.</strong> Pida la curva de corriente frente a temperatura ambiente, no un valor único. Un bornero de 20 A a 20 &deg;C suele ser una pieza de 12 a 14 A a 60 &deg;C de ambiente interior.</li>
+      <li><strong>Sección empleada en el ensayo.</strong> Una intensidad nominal establecida con un conductor grueso supone que ese conductor evacua el calor del apriete. Con un cable más fino, el borne se calienta más a la misma corriente.</li>
+      <li><strong>Agrupamiento.</strong> Los borneros montados uno junto a otro intercambian calor. Una fila de polos cargados es un caso térmico distinto del de un polo aislado.</li>
+    </ul>
+    <p>La tensión merece el mismo trato. Una tensión asignada solo tiene sentido junto con el grado de contaminación y las distancias de aislamiento que logra el diseño, y por eso dos borneros con la misma corriente pueden reclamar tensiones muy distintas.</p>
+
+    <h2>Qué incluir en el plano o en la solicitud</h2>
+    <p>Una consulta de borneros que acierta a la primera contiene nueve datos. Cada uno que falte es una suposición del proveedor.</p>
+    <ul>
+      <li>El paso, en milímetros y en pulgadas.</li>
+      <li>El número de polos y si hacen falta placas de extremo o separadores.</li>
+      <li>El sistema de apriete: tornillo, resorte o inserción directa.</li>
+      <li>La sección admitida, indicando si se usarán punteras.</li>
+      <li>La corriente y la tensión asignadas, con la norma de diseño.</li>
+      <li>La orientación de entrada: lateral o superior.</li>
+      <li>El material del cuerpo y la clase de inflamabilidad que exige la envolvente.</li>
+      <li>El color y el marcado de polos, si el montaje se inspecciona visualmente.</li>
+      <li>El plano de huella, o el archivo de la placa, para validar los pads.</li>
+    </ul>
+    <p>Con esos nueve puntos la respuesta es una referencia. Con cuatro, la respuesta es una ronda de preguntas, y ahí empiezan los retrasos.</p>
+
+    <h2>Para seguir leyendo</h2>
+    <p>Para el dimensionado, la <a href="/blog/terminal-block-size-chart">tabla de tamaños de borneros</a> relaciona la sección del cable con el tamaño del borne, y la <a href="/blog/terminal-block-tightening-torque-guide">guía de par de apriete</a> explica qué ocurre cuando un tornillo se aprieta a ojo. Si la placa alimenta un conjunto sobre carril DIN en lugar de un mazo de cables, la <a href="/blog/din-rail-terminal-block-guide">guía de borneros sobre carril DIN</a> cubre la parte de montaje.</p>
+
+    <h2>Preguntas frecuentes</h2>
+      <h3>¿A cuánto equivale un paso de bornero de 7,62 mm en pulgadas?</h3>
+      <p>Exactamente 0,3 in, porque 7,62 dividido por 25,4 es 0,3. La misma conversión da 5,08 mm = 0,2 in y 3,81 mm = 0,15 in. Cuando un plano y un catálogo no coinciden, convierta una vez y escriba ambas cifras en el pedido.</p>
+      <h3>¿Conviene un borne de tornillo o una jaula de resorte en una placa?</h3>
+      <p>El borne de tornillo conviene cuando la conexión se abre en mantenimiento y la fuerza de apriete debe poder verificarse con un destornillador dinamométrico. La jaula de resorte encaja mejor en una placa montada una sola vez, donde el riesgo principal es la vibración y la sección admitida se conoce de antemano.</p>
+      <h3>¿Cuál es la diferencia entre un bornero PCB y un bornero con barrera?</h3>
+      <p>El bornero con barrera añade una pared aislante entre polos contiguos para evitar que un cable multifilar invada el polo siguiente y para alargar las líneas de fuga. Un bornero PCB simple no tiene esa pared: es más compacto pero exige más disciplina al conectar.</p>
+      <h3>¿Se puede usar un bornero PCB en tensión de red?</h3>
+      <p>Solo si la tensión asignada del bornero, el grado de contaminación y las distancias de aislamiento conseguidas en la placa lo permiten, y si la envolvente aporta la protección exigida. La corriente nominal por sí sola no dice nada sobre la aptitud en tensión.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Está especificando un bornero PCB para una placa nueva?</h2>
+    <p>Envíe el paso, el número de polos, el sistema de apriete y la sección admitida, y confirmamos el bornero que encaja en la huella antes de liberar la placa. YOMIN fabrica borneros con barrera para PCB con barra de latón y una gama completa de borneros de cuadro.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar presupuesto</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

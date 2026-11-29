@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB Terminal Block Guide: Pitch, Screw Terminal and Barrier Styles | Yomin Electric</title>
+<meta name="description" content="How to specify a PCB terminal block: pitch in millimetres and inches, screw terminal versus spring-cage clamping, barrier and busbar styles, and the current derating checks that stop a board-level joint running hot.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PCB Terminal Block Guide: Pitch, Screw Terminal and Barrier Styles">
+<meta property="og:description" content="How to specify a PCB terminal block: pitch in millimetres and inches, screw terminal versus spring-cage clamping, barrier and busbar styles, and the current derating checks that stop a board-level joint running hot.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/pcb-terminal-block-guide/card.png">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "PCB Terminal Block Guide: Pitch, Screw Terminal and Barrier Styles",
+      "description": "How to specify a PCB terminal block: pitch in millimetres and inches, screw terminal versus spring-cage clamping, barrier and busbar styles, and the current derating checks that stop a board-level joint running hot.",
+      "image": "https://www.yominelectric.com/assets/images/blog/pcb-terminal-block-guide/hero.png",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/pcb-terminal-block-guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a 7.62 mm terminal block pitch in inches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exactly 0.3 in, because 7.62 divided by 25.4 is 0.3. The same conversion gives 5.08 mm as 0.2 in and 3.81 mm as 0.15 in. When a drawing and a catalogue disagree, convert once and put both figures on the order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use a screw terminal or a spring-cage clamp on a PCB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a screw terminal where the joint will be opened during service and the clamping force needs to be verifiable with a torque driver. Use a spring-cage clamp where the board is assembled once, vibration is the main risk, and the wire range is known in advance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a PCB terminal block and a barrier strip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A barrier strip adds an insulating wall between adjacent poles to stop a stranded wire crossing into the next pole and to lengthen the creepage path. A plain PCB terminal block has no wall, so it is smaller but requires more discipline at termination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a PCB terminal block be used for mains voltage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only where the block's rated voltage, the pollution degree and the clearance and creepage distances achieved on the board all support it, and where the enclosure provides the required protection. The current rating alone tells you nothing about voltage suitability."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="canonical" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/pcb-terminal-block-guide">
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Terminal Blocks</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">PCB Terminal Block Guide: Pitch, Screw Terminal and Barrier Styles</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>November 29, 2026</span>
+      <span class="divider"></span>
+      <span>9 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/pcb-terminal-block-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/pcb-terminal-block-guide/hero.png" alt="Brass PCB busbar barrier terminal block with screw clamps photographed for a YOMIN Electric product page" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>A PCB terminal block is the mechanical and electrical interface between the copper on a printed circuit board and the wire that leaves it. Specify it in a fixed order: pitch from the board footprint first, clamping style from how often the joint will be opened second, and current rating at the real enclosure temperature third. Reverse that order and the part either will not fit the footprint, will not survive repeated re-termination, or will run hot while every number on the datasheet still looks correct.</p>
+    <p>This guide covers the three decisions that actually cause rework on a production board, and the pitch conversions that trip up teams working between metric catalogues and inch-dimensioned drawings.</p>
+
+    <h2>What the block is doing, mechanically</h2>
+    <p>It is tempting to treat a terminal block as a passive accessory that is chosen after the circuit is designed. In practice it carries two loads that have nothing to do with the signal passing through it. The first is wire pull: a bundled harness exerts a steady force on the terminal, and that force is transferred through the block into the solder joints and the board laminate. The second is tightening torque, applied by a screwdriver every time the connection is serviced.</p>
+    <p>Both loads arrive at the same place, which is the pad and the plated through-hole. A block with a small footprint and a long lever arm above the board concentrates that load on very little copper. This is why the mechanical drawing matters as much as the electrical rating, and why a cheaper block with the same current figure can still be the wrong choice for a panel that will be serviced in the field.</p>
+
+    <h2>Pitch first: the decision that cannot be changed later</h2>
+    <p>Pitch is the centre-to-centre distance between adjacent poles, and it is fixed by the holes already drilled in the board. Everything else in the specification can be negotiated late; pitch cannot. The complication is that most catalogues are metric while a large share of American and legacy drawings are dimensioned in inches, so the same part is described two ways.</p>
+    <table>
+      <thead>
+        <tr><th>Pitch</th><th>Inch equivalent</th><th>Where it is usually specified</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3.5 mm / 3.81 mm</td><td>approx. 0.138 in / 0.15 in</td><td>Dense signal and control I/O, where board area is the constraint</td></tr>
+        <tr><td>5.0 mm / 5.08 mm</td><td>approx. 0.197 in / 0.2 in</td><td>General control wiring and low-power mains terminals</td></tr>
+        <tr><td>7.62 mm</td><td>exactly 0.3 in</td><td>Higher current, with enough room for a screwdriver between poles</td></tr>
+        <tr><td>9.5 mm / 10.16 mm</td><td>approx. 0.374 in / 0.4 in</td><td>High-current and busbar-style power terminals</td></tr>
+      </tbody>
+    </table>
+    <p>The 7.62 mm row is the one that causes the most confusion, because 7.62 mm is exactly 0.3 in. A drawing that calls for a 0.3 in pitch and a catalogue that lists 7.62 mm describe the same part, and a buyer who converts twice ends up ordering a 5.08 mm block that will not seat. Convert once, write both figures on the purchase order, and the ambiguity disappears.</p>
+
+    <h2>Screw terminal, spring-cage or push-wire</h2>
+    <p>Clamping style decides how the joint behaves over its service life, not how it behaves on the day it is installed. All three styles pass the same current when they are new and correctly terminated; they diverge on the second, fifth and twentieth re-termination.</p>
+    <table>
+      <thead>
+        <tr><th>Clamp</th><th>Re-termination</th><th>Vibration</th><th>Wire range</th><th>Typical use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Screw terminal (rising cage)</td><td>Good, provided torque is controlled and re-checked</td><td>Needs a check after settling</td><td>Wide, including ferruled flexible cable</td><td>Power and control joints that are opened during maintenance</td></tr>
+        <tr><td>Spring-cage</td><td>Good, force is set by the spring</td><td>Best of the three</td><td>Narrower, fixed by the cage</td><td>Panels that are assembled once and rarely touched</td></tr>
+        <tr><td>Push-wire</td><td>Fastest, but solid wire only</td><td>Good</td><td>Solid conductor only</td><td>High-volume assembly of fixed wiring</td></tr>
+      </tbody>
+    </table>
+    <p>The screw terminal has not been displaced, and there is a reason for that: it is the only one of the three where the clamping force can be verified with a torque driver and adjusted on site. That property matters wherever a joint is opened for testing, for a wire change, or for a fault find. Its weakness is equally well known. A screw that is tightened by feel is either under-torqued, which leaves a high-resistance joint that heats under load, or over-torqued, which damages strands and crushes the cage. Either way the failure appears months later as a discoloured terminal rather than as an immediate fault.</p>
+    <p>Spring-cage clamps remove that variable, because the spring sets the force and the operator cannot change it. The trade-off is a narrower wire range and a tool requirement for opening the cage, which is a real constraint in a maintenance environment where the correct tool is not always at hand.</p>
+
+    <h2>Barrier and busbar styles</h2>
+    <p>A barrier terminal block adds a raised wall between adjacent poles. The wall does not carry current; it stops a stranded wire from wandering into the neighbouring pole during termination and it lengthens the creepage path across the top of the block. On power boards where several mains conductors land side by side, that wall is the difference between a clean assembly and a clearance fault found at test.</p>
+    <p>A busbar-style PCB terminal goes further and replaces the stamped contact with a brass bar, so the current path is a solid conductor rather than a formed sheet. These are the blocks used where a board has to distribute tens or hundreds of amperes to a busbar or a heavy cable lug. YOMIN manufactures brass PCB busbar barrier terminal blocks of this type, with a brass contact and a barrier body, listed in the <a href="/products/terminal-connector">terminals and connectors</a> range. For boards where the terminal is only a signal interface, a standard pitch block is the cheaper and correct answer.</p>
+
+    <h2>Current rating is a test condition, not a promise</h2>
+    <p>A current rating on a terminal block datasheet is quoted for a specific wire size, a specific ambient temperature and a specific test standard. None of those three necessarily match the inside of a sealed enclosure in August. Three checks close the gap:</p>
+    <ul>
+      <li><strong>Derating curve.</strong> Ask for the current versus ambient curve, not a single number. A block rated 20 A at 20 &deg;C is often a 12&ndash;14 A part at 60 &deg;C internal ambient.</li>
+      <li><strong>Wire size used in the test.</strong> A rating established with a large conductor assumes that conductor is present to sink heat away from the clamp. Fit a smaller wire and the terminal runs hotter at the same current.</li>
+      <li><strong>Grouping.</strong> Blocks mounted side by side share heat. A row of fully loaded poles is a different thermal case from a single isolated pole.</li>
+    </ul>
+    <p>Voltage needs the same treatment. Rated voltage is only meaningful together with the pollution degree and the clearance and creepage distances the design achieves, which is why two blocks with the same current rating can carry very different voltage claims.</p>
+
+    <h2>What to put on the drawing or the RFQ</h2>
+    <p>A terminal block enquiry that produces the right part first time contains nine items. Anything missing is a question the supplier has to guess at.</p>
+    <ul>
+      <li>Pitch, in millimetres and inches.</li>
+      <li>Number of poles, and whether end plates or dividers are needed.</li>
+      <li>Clamping style: screw, spring-cage or push-wire.</li>
+      <li>Wire range, including whether ferrules will be used.</li>
+      <li>Rated current and rated voltage, with the standard you are designing to.</li>
+      <li>Entry orientation: side entry or top entry.</li>
+      <li>Body material and flame class required by the enclosure.</li>
+      <li>Colour and pole marking, if the assembly is to be inspected visually.</li>
+      <li>The footprint drawing, or the board file, so the supplier can confirm the pad layout.</li>
+    </ul>
+    <p>Send those nine and the reply is a part number. Send four and the reply is a series of questions, which is where schedule slips begin.</p>
+
+    <h2>Related reading</h2>
+    <p>For the sizing side of the same decision, the <a href="/blog/terminal-block-size-chart">terminal block size chart</a> maps wire gauge to block size, and the <a href="/blog/terminal-block-tightening-torque-guide">tightening torque guide</a> covers what happens to a screw joint that is tightened by feel. If the board feeds a DIN rail assembly rather than a field harness, the <a href="/blog/din-rail-terminal-block-guide">DIN rail terminal block guide</a> covers the mounting side.</p>
+
+    <h2>Frequently asked questions</h2>
+      <h3>What is a 7.62 mm terminal block pitch in inches?</h3>
+      <p>Exactly 0.3 in, because 7.62 divided by 25.4 is 0.3. The same conversion gives 5.08 mm as 0.2 in and 3.81 mm as 0.15 in. When a drawing and a catalogue disagree, convert once and put both figures on the order.</p>
+      <h3>Should I use a screw terminal or a spring-cage clamp on a PCB?</h3>
+      <p>Use a screw terminal where the joint will be opened during service and the clamping force needs to be verifiable with a torque driver. Use a spring-cage clamp where the board is assembled once, vibration is the main risk, and the wire range is known in advance.</p>
+      <h3>What is the difference between a PCB terminal block and a barrier strip?</h3>
+      <p>A barrier strip adds an insulating wall between adjacent poles to stop a stranded wire crossing into the next pole and to lengthen the creepage path. A plain PCB terminal block has no wall, so it is smaller but requires more discipline at termination.</p>
+      <h3>Can a PCB terminal block be used for mains voltage?</h3>
+      <p>Only where the block's rated voltage, the pollution degree and the clearance and creepage distances achieved on the board all support it, and where the enclosure provides the required protection. The current rating alone tells you nothing about voltage suitability.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Specifying a PCB terminal block for a new board?</h2>
+    <p>Send the pitch, pole count, clamping style and wire range, and we will confirm the block that fits the footprint before the board is released. YOMIN manufactures brass PCB busbar barrier terminal blocks and a full range of panel terminals.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
