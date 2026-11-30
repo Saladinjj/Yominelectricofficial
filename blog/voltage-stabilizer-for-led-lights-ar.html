@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مثبت الجهد لإضاءة LED: كيفية اختيار سعة منظم الجهد</title>
+<meta name="description" content="دليل لاختيار مثبت جهد لإضاءة LED: الحساب على قدرة دخل المحرك بدل قدرة اللمبة، وهامش تيار البدء، ولماذا تُرى خطوات التصحيح في المرحّلات كرفّة، وأين يوضع الجهاز داخل دائرة الإنارة.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-for-led-lights/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-ar">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "headline": "مثبت الجهد لإضاءة LED: اختيار السعة الصحيحة لدوائر الإنارة",
+            "description": "دليل لاختيار مثبت جهد لإضاءة LED: الحساب على قدرة دخل المحرك بدل قدرة اللمبة، وهامش تيار البدء، ولماذا تُرى خطوات التصحيح في المرحّلات كرفّة، وأين يوضع الجهاز داخل دائرة الإنارة.",
+            "image": "https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-for-led-lights/hero.png",
+            "datePublished": "2026-11-30",
+            "dateModified": "2026-11-30",
+            "inLanguage": "ar",
+            "author": {
+                "@type": "Organization",
+                "name": "YOMIN Electric Co., Ltd."
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "YOMIN Electric Co., Ltd.",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.yominelectric.com/assets/images/logo.png"
+                }
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-ar"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "ما سعة مثبت الجهد المناسبة لإضاءة LED؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "اجمع قدرة دخل كل المحركات في الدائرة، واضرب في 1.3 إلى 1.5 لتغطية التفاوت وتيار البدء، ثم اصعد إلى السعة القياسية التالية. أربعون وحدة بقدرة 150 واط ومحركات بكفاءة 92% تعطي نحو 9100 فولت أمبير، أي 10 كيلوفولت أمبير."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "هل يمنع المثبت رفّة إضاءة LED؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "يمنع الرفّة الناتجة عن خطأ جهد مستمر، ويزيل الخطوات التي يضيفها جهاز المرحّل. لكنه لا يعالج محركًا معطوبًا، ولا تعارضًا مع مفتاح تعتيم، ولا محايدًا مرتخيًا، ولا توافقيات المحركات."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "هل يمكن استخدام مثبت مرحّل مع إضاءة LED؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "نعم، لكن تغييرات الصنابير تُرى على تركيبات LED لأن الضوء يتبع الجهد فورًا. أجهزة المرحّل تناسب المستودعات والمواقف، أما المتاجر والمكاتب والاستوديوهات فتحتاج عادة تصحيحًا مستمرًا بمحرك سيرفو."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "هل تحتاج إضاءة LED إلى مثبت جهد أصلًا؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "فقط إذا خرجت التغذية عن نطاق دخل المحرك لمدد مستمرة. المحرك المصمم لـ 100 إلى 300 فولت يتحمل نطاقًا واسعًا، وإذا هبطت الشبكة تحت هذا النطاق دقائق متتالية فإن المثبت هو ما يحفظ الإنارة وعمر المحركات."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "أحادي الطور أم ثلاثي الأطوار لدائرة إنارة؟",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "اتبع اللوحة: جهاز أحادي الطور للوحات الأحادية، وثلاثي الأطوار للوحات الثلاثية. والأجهزة لكل طور خيار عندما يكون حمل الإنارة غير متوازن بشدة بين الأطوار."
+                    }
+                }
+            ]
+        }
+    ]
+}
+  </script>
+</head>
+
+<body class="ar">
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">الرئيسية</a> &middot; <a href="/blog">Blog</a> &middot; <span>مثبتات الجهد</span></div>
+    <span class="bh-tag">أدلة المشترين</span>
+    <h1 class="bh-title">مثبت الجهد لإضاءة LED: اختيار السعة الصحيحة لدوائر الإنارة</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>30 نوفمبر 2026</span>
+      <span class="divider"></span>
+      <span>9 دقائق قراءة</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/voltage-stabilizer-for-led-lights/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/voltage-stabilizer-for-led-lights/hero.png" alt="مثبتات ومنظمات جهد YOMIN التلقائية لدوائر إضاءة LED" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+<p><strong>الإجابة المباشرة:</strong> تُحدَّد سعة مثبت الجهد لإضاءة LED من قدرة <em>الدخل</em> لمحركات LED (الدرايفرات)، لا من القدرة المكتوبة على علبة اللمبة. اجمع قدرة الدخل لكل المحركات، ثم اضرب في معامل من 1.3 إلى 1.5 لتغطية تفاوت المحرك وتيار البدء، واختر جهازًا يغطي نطاق تصحيحه أدنى جهد قِسته فعليًا على تلك الدائرة. ولأحمال الإنارة يُفضَّل التصحيح المستمر بمحرك سيرفو على التصحيح بخطوات عبر المرحّلات، لأن خطوات المرحّل تُرى على تركيبات LED كرفّة في الإضاءة.</p>
+<p>معظم أخطاء الاختيار التي نراها في مشاريع الإنارة تبدأ من النقطة نفسها: يجمع أحدهم قدرة اللمبات، ثم يقسم على معامل قدرة منقول من جدول محركات، فيطلب جهازًا أصغر من تيار البدء وأخشن من حاجة الحمل.</p>
+
+<h2>لماذا يختلف حمل LED عن حمل محرك</h2>
+<p>وحدة الإنارة LED هي محرك (درايفر) مع وحدة ضوء، والمحرك يقترب من حمل ثابت القدرة في معظم نطاق دخله. هذه الحقيقة وحدها تغيّر ثلاثة أمور.</p>
+<ul>
+<li><strong>التيار يرتفع عند انخفاض الجهد.</strong> تحت حد التنظيم في المحرك، يسحب المحرك ثابت القدرة تيارًا أكبر للحفاظ على خرجه. لذلك يزيد هبوط الجهد التيار في المثبت وفي الدائرة وفي دخل المحرك، وهو عكس سلوك الحمل الأومي.</li>
+<li><strong>تيار البدء هو أساس الحساب، لا التيار المستمر.</strong> تتشحن مكثفات المحرك في أول أجزاء من الثانية. دائرة من عشرين وحدة إنارة قد تسحب أضعاف تيارها المستقر لجزء من الدورة، ولذلك ينهار جهازٌ اختير على القدرة المستمرة وحدها عند كل تشغيل.</li>
+<li><strong>خطوات التصحيح مرئية.</strong> يستجيب ضوء LED للجهد فورًا وبشكل خطي، فمثبت الجهد من نوع المرحّل الذي ينقل الصنابير بخطوات من 8 إلى 10% يُنتج تغيرًا مرئيًا في الإضاءة، ويكون واضحًا تمامًا في دائرة معتمة.</li>
+</ul>
+<p>الفرق الرابع تجاري أكثر منه كهربائيًا: دائرة الإنارة عادة أحمال صغيرة كثيرة موزعة في المبنى، لذا يجب وضع المثبت حيث يخدم المجموعة كلها دون مدّات طويلة من كابل غير كافٍ.</p>
+
+<h2>حساب دائرة إنارة بأربعة أرقام</h2>
+<table>
+  <thead><tr><th>المعلومة المطلوبة</th><th>مصدرها</th><th>طريقة استخدامها</th></tr></thead>
+  <tbody>
+    <tr><td>قدرة دخل المحركات</td><td>ملصق المحرك أو ورقة بياناته، مجموعًا لكل وحدة إنارة في الدائرة</td><td>الأساس في الحساب. وقدرة اللمبة مقسومة على كفاءة المحرك تعطي الرقم نفسه بدقة أقل.</td></tr>
+    <tr><td>هامش تيار البدء</td><td>ورقة بيانات المحرك أو الذروة المقيسة عند التشغيل</td><td>اضرب المجموع المستمر في 1.3 إلى 1.5 للمحركات الشائعة، وبأكثر من ذلك إذا كانت الدائرة تُشغَّل ككتلة واحدة.</td></tr>
+    <tr><td>نطاق التصحيح</td><td>أدنى وأعلى جهد قِسته عند لوحة التوزيع</td><td>يجب أن يغطي نطاق الدخل الطرفين معًا. الجهاز المصمم لـ 180 إلى 250 فولت لا يعالج دائرة تهبط إلى 150 فولت.</td></tr>
+    <tr><td>تهيئة الأطوار</td><td>اللوحة نفسها: أحادي الطور أو ثلاثي الطور</td><td>طابق الجهاز مع التغذية. لا تُوصّل جهازًا أحادي الطور بين طورين في لوحة ثلاثية الأطوار.</td></tr>
+  </tbody>
+</table>
+<p>مثال رقمي: أربعون وحدة إنارة LED بقدرة 150 واط وبمحركات بكفاءة تقارب 92% تسحب نحو 6520 واط عند الدخل. وبمعامل 1.4 يصبح الناتج نحو 9100 فولت أمبير، أي جهاز بسعة 10 كيلوفولت أمبير، لا 6 كيلوفولت أمبير كما توحي قدرة اللمبات.</p>
+
+<h2>سيرفو أم مرحّل لحمل LED؟</h2>
+<table>
+  <thead><tr><th>نوع التصحيح</th><th>طريقة التصحيح</th><th>ما تراه الإنارة</th><th>الاستخدام المناسب</th></tr></thead>
+  <tbody>
+    <tr><td>محرك سيرفو (مستمر)</td><td>ضبط مستمر للخرج عبر محول ذاتي مُدار بمحرك</td><td>خرج سلس دون خطوة مرئية عند تحرك الشبكة</td><td>المتاجر والمكاتب والاستوديوهات والواجهات وكل دائرة لا تُقبل فيها الرفّة</td></tr>
+    <tr><td>مرحّل / خطوات</td><td>تبديل بين صنابير ثابتة في المحول</td><td>تغير مرئي في السطوع عند كل تغيير صنبور</td><td>المستودعات والمواقف والمناطق التي تُحتمل فيها خطوة في مستوى الإضاءة</td></tr>
+  </tbody>
+</table>
+<p>كلا التقنيتين تنظّم بالمنطق نفسه. الفرق العملي في دائرة LED هو حجم الخطوة وعدد مرات عمل الجهاز. ففي شبكة تتذبذب مرات عدة في المساء قد يغيّر جهاز المرحّل الصنابير عدة مرات في الساعة، وكل تغيير يعني تغيرًا في الإضاءة على مستوى الدائرة كلها.</p>
+
+<h2>أين يوضع المثبت في تركيب الإنارة</h2>
+<ul>
+<li><strong>عند لوحة الإنارة، لا عند آخر وحدة.</strong> جهاز واحد بالحجم الصحيح يخدم لوحة الإنارة أقل تكلفة وأسهل صيانة من عدة أجهزة صغيرة موزعة.</li>
+<li><strong>مع مسار تجاوز (Bypass).</strong> في المباني التجارية لا يصح أن تعتمد الإنارة على جهاز يتعذر عزله: وفّر وسيلة لإخراج المثبت من الخدمة دون إظلام المبنى.</li>
+<li><strong>بعد حماية الطفرة لا بدلًا منها.</strong> المثبت يصحح خطأً بطيئًا يُقاس بالثواني والدقائق، أما الطفرة ذات الميكروثانية فتعبره مباشرة، وتلك مهمة جهاز حماية الطفرة عند اللوحة.</li>
+<li><strong>مع اعتبار المحايد والأرضي جزءًا من التصميم.</strong> المحايد العائم أو المشترك يظهر كرفّة لا يصححها أي مثبت جهد.</li>
+<li><strong>مع تهوية كافية.</strong> جهاز السيرفو يبدد حرارة باستمرار، والخزانة المغلقة تقصّر عمره أكثر من أي حادث شبكة.</li>
+</ul>
+
+<h2>ما لا يصححه المثبت في دائرة LED</h2>
+<p>لا يصحح جودة المحرك: محرك ضعيف التثبيت يرفّ على تغذية مستقرة تمامًا. ولا يعالج تعارضًا بين مفتاح تعتيم ومحرك، ولا التوافقيات التي تولدها المحركات نفسها، ولا محايدًا مرتخيًا، ولا خللًا في الأرضي. كل واحد من هذه الأعطال يُنتج أعراضًا تشبه عدم استقرار الجهد وليست كذلك. قِس أولًا: أسبوع من تسجيل الجهد عند اللوحة يفصل مشكلة الشبكة عن مشكلة التركيب، ويكلف أقل بكثير من الجهاز الخطأ.</p>
+
+<h2>ما تقدمه YOMIN لدوائر الإنارة</h2>
+<p>مجموعة مثبتات الجهد لدينا مصممة لهذا النوع من الأحمال: أجهزة سيرفو أحادية الطور للإنارة ودوائر القدرة الصغيرة، وأجهزة ثلاثية الأطوار للوحات التي تغذي طابقًا كاملًا. يضم الجدول نماذج من الكتالوج بالمواصفات المنشورة في بيانات منتجاتنا، والأسعار نطاقات استرشادية تُؤكَّد في عرض السعر.</p>
+<table>
+  <thead><tr><th>العائلة</th><th>المواصفات المنشورة</th><th>النطاق الاسترشادي</th></tr></thead>
+  <tbody>
+    <tr><td>منظم جهد سيرفو أحادي الطور TND / SVC (10 كيلوواط / 15 كيلوفولت أمبير)</td><td>أحادي الطور؛ 110 و220 و230 فولت؛ 50 هرتز؛ محرك سيرفو نحاسي؛ 10 كيلوواط / 15 كيلوفولت أمبير</td><td>108 إلى 292 دولارًا</td></tr>
+    <tr><td>منظم جهد سيرفو أحادي الطور TND / SVC (مدمج)</td><td>أحادي الطور؛ تيار متردد؛ تحكم بمحرك سيرفو</td><td>23.50 إلى 24.80 دولارًا</td></tr>
+    <tr><td>جهاز أحادي الطور SVC / TND بسعة 3 كيلوفولت أمبير</td><td>أحادي الطور؛ فئة 3 كيلوفولت أمبير</td><td>52.80 إلى 53.80 دولارًا</td></tr>
+    <tr><td>منظم جهد ثلاثي الأطوار 4SVC TNS</td><td>ثلاثي الأطوار؛ 50 هرتز؛ شاشة LED</td><td>260 إلى 290 دولارًا</td></tr>
+    <tr><td>ثلاثي الأطوار TND / SVC بسعة 15 كيلوفولت أمبير</td><td>ثلاثي الأطوار؛ 15 كيلوفولت أمبير</td><td>225 إلى 236 دولارًا</td></tr>
+    <tr><td>منظم جهد أحادي الطور SVC بشاشة LCD</td><td>أحادي الطور؛ شاشة LCD</td><td>129 إلى 755 دولارًا</td></tr>
+  </tbody>
+</table>
+<p>أرسل قدرة الدخل وعدد المحركات لكل دائرة، ونطاق الجهد المقيس عند اللوحة، وتهيئة الأطوار، ونؤكد الطراز والسعة كتابيًا. المواصفات الكاملة على <a href="https://www.yominelectric.com/products/voltage-stabilizer-regulator">صفحة فئة مثبتات ومنظمات الجهد</a>، ومنطق الحساب للمبنى بالكامل مشروح في <a href="/blog/voltage-stabilizer-sizing-guide">دليل حساب السعة</a> و<a href="/blog/voltage-stabilizer-guide">دليل مثبت الجهد</a>.</p>
+
+    <h2>أسئلة متكررة</h2>
+    <h3>ما سعة مثبت الجهد المناسبة لإضاءة LED؟</h3>
+    <p>اجمع قدرة دخل كل المحركات في الدائرة، واضرب في 1.3 إلى 1.5 لتغطية التفاوت وتيار البدء، ثم اصعد إلى السعة القياسية التالية. أربعون وحدة بقدرة 150 واط ومحركات بكفاءة 92% تعطي نحو 9100 فولت أمبير، أي 10 كيلوفولت أمبير.</p>
+    <h3>هل يمنع المثبت رفّة إضاءة LED؟</h3>
+    <p>يمنع الرفّة الناتجة عن خطأ جهد مستمر، ويزيل الخطوات التي يضيفها جهاز المرحّل. لكنه لا يعالج محركًا معطوبًا، ولا تعارضًا مع مفتاح تعتيم، ولا محايدًا مرتخيًا، ولا توافقيات المحركات.</p>
+    <h3>هل يمكن استخدام مثبت مرحّل مع إضاءة LED؟</h3>
+    <p>نعم، لكن تغييرات الصنابير تُرى على تركيبات LED لأن الضوء يتبع الجهد فورًا. أجهزة المرحّل تناسب المستودعات والمواقف، أما المتاجر والمكاتب والاستوديوهات فتحتاج عادة تصحيحًا مستمرًا بمحرك سيرفو.</p>
+    <h3>هل تحتاج إضاءة LED إلى مثبت جهد أصلًا؟</h3>
+    <p>فقط إذا خرجت التغذية عن نطاق دخل المحرك لمدد مستمرة. المحرك المصمم لـ 100 إلى 300 فولت يتحمل نطاقًا واسعًا، وإذا هبطت الشبكة تحت هذا النطاق دقائق متتالية فإن المثبت هو ما يحفظ الإنارة وعمر المحركات.</p>
+    <h3>أحادي الطور أم ثلاثي الأطوار لدائرة إنارة؟</h3>
+    <p>اتبع اللوحة: جهاز أحادي الطور للوحات الأحادية، وثلاثي الأطوار للوحات الثلاثية. والأجهزة لكل طور خيار عندما يكون حمل الإنارة غير متوازن بشدة بين الأطوار.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>هل تختار مثبت جهد لتركيب إضاءة LED؟</h2>
+    <p>أرسل قدرة الدخل لكل دائرة، وأدنى وأعلى جهد قِسته عند اللوحة، وتهيئة الأطوار. نصنع مثبتات سيرفو أحادية وثلاثية الأطوار ومثبتات مرحّلات، ونؤكد السعة والطراز كتابيًا.</p>
+    <a class="btn btn-primary" href="/contact">اطلب عرض سعر</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">راسلنا على واتساب</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

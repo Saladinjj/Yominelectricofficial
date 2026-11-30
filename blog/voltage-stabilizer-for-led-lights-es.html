@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estabilizador de tensión para luces LED: cómo dimensionar un AVR</title>
+<meta name="description" content="Cómo dimensionar un estabilizador de tensión para luces LED: potencia de entrada de los drivers en lugar de la potencia de la lámpara, margen de arranque, por qué la corrección por relé se ve como parpadeo y dónde va el equipo en el circuito.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-for-led-lights/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "headline": "Estabilizador de tensión para luces LED: cómo dimensionar un AVR",
+            "description": "Cómo dimensionar un estabilizador de tensión para luces LED: potencia de entrada de los drivers en lugar de la potencia de la lámpara, margen de arranque, por qué la corrección por relé se ve como parpadeo y dónde va el equipo en el circuito.",
+            "image": "https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-for-led-lights/hero.png",
+            "datePublished": "2026-11-30",
+            "dateModified": "2026-11-30",
+            "inLanguage": "es",
+            "author": {
+                "@type": "Organization",
+                "name": "YOMIN Electric Co., Ltd."
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "YOMIN Electric Co., Ltd.",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.yominelectric.com/assets/images/logo.png"
+                }
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-es"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "¿Qué tamaño de estabilizador necesito para luces LED?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sume la potencia de entrada de todos los drivers del circuito, multiplique por 1,3 a 1,5 por tolerancia y arranque, y suba al tamaño estándar siguiente. Cuarenta luminarias de 150&nbsp;W con drivers al 92 % dan unos 9.100&nbsp;VA, es decir 10&nbsp;kVA."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Un estabilizador elimina el parpadeo de las LED?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Elimina el parpadeo causado por un error de tensión sostenido y los escalones que introduce un equipo de relés. No corrige un driver defectuoso, una incompatibilidad de regulador, un neutro flojo ni los armónicos de los drivers."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Puedo usar un estabilizador de relés con iluminación LED?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sí, pero los cambios de toma se ven en luminarias LED porque el flujo sigue la tensión al instante. Los equipos de relés encajan en almacenes y aparcamientos; comercio, oficinas y estudios suelen necesitar corrección servo continua."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Las LED necesitan realmente un estabilizador?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Solo cuando la red sale de forma sostenida del rango de entrada del driver. Un driver de 100&ndash;300&nbsp;V tolera una banda amplia; si la red cae por debajo durante minutos, el estabilizador mantiene el circuito encendido y los drivers vivos."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Monofásico o trifásico para un circuito de iluminación?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Acompañe al cuadro: equipo monofásico para cuadros monofásicos, trifásico para cuadros trifásicos. Los equipos por fase son una opción cuando la carga de iluminación está muy desequilibrada."
+                    }
+                }
+            ]
+        }
+    ]
+}
+  </script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Estabilizadores de tensión</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Estabilizador de tensión para luces LED: cómo dimensionar un AVR</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>30 de noviembre de 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/voltage-stabilizer-for-led-lights/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/voltage-stabilizer-for-led-lights/hero.png" alt="Estabilizadores y reguladores automáticos de tensión YOMIN para circuitos de iluminación LED" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+<p><strong>Respuesta directa:</strong> un estabilizador de tensión para luces LED se dimensiona con la potencia de <em>entrada</em> de los drivers, no con los vatios que figuran en la caja de la lámpara. Sume los vatios de entrada de los drivers, aplique un factor de 1,3 a 1,5 por tolerancia del driver y corriente de arranque, y elija un equipo cuya ventana de corrección cubra la tensión más baja que haya medido realmente en ese circuito. Para iluminación conviene una corrección servo continua antes que una corrección por escalones: un equipo de relés corrige a saltos, y en luminarias LED esos saltos se ven como parpadeo.</p>
+<p>Casi todos los errores de dimensionamiento que vemos en proyectos de iluminación nacen del mismo punto: alguien suma los vatios de las lámparas, divide por un factor de potencia copiado de una tabla de motores y pide un equipo demasiado pequeño para el arranque y demasiado tosco para la carga.</p>
+
+<h2>Por qué una carga LED no se comporta como un motor</h2>
+<p>Una luminaria LED es un driver más un módulo de luz, y el driver se aproxima a una carga de potencia constante en buena parte de su rango de entrada. Ese solo hecho cambia tres cosas.</p>
+<ul>
+<li><strong>La corriente sube cuando baja la tensión.</strong> Por debajo del umbral de regulación del driver, un driver de potencia constante demanda más corriente para mantener su salida. Una caída de tensión aumenta por tanto la corriente en el estabilizador, en el circuito y en la entrada del driver: lo contrario de una carga resistiva.</li>
+<li><strong>El arranque es el caso de diseño, no la corriente permanente.</strong> Los condensadores del driver se cargan en los primeros milisegundos. Un circuito de veinte luminarias puede demandar varias veces su corriente estable durante una fracción de ciclo, así que un equipo elegido solo por vatios permanentes se hundirá en cada encendido.</li>
+<li><strong>Los escalones de corrección se ven.</strong> El flujo de un LED responde de forma instantánea y lineal a la tensión. Un estabilizador de relés que cambia de toma en pasos del 8 al 10 % produce un cambio de luz perceptible; en un circuito regulado es inconfundible.</li>
+</ul>
+<p>La cuarta diferencia es comercial más que eléctrica: un circuito de iluminación suele ser muchas cargas pequeñas repartidas por un edificio, de modo que el estabilizador debe ubicarse donde atienda a todo el grupo sin exigir tiradas largas de cable escaso.</p>
+
+<h2>Dimensionar un circuito de iluminación con cuatro cifras</h2>
+<table>
+  <thead><tr><th>Dato necesario</th><th>De dónde sale</th><th>Cómo se usa</th></tr></thead>
+  <tbody>
+    <tr><td>Vatios de entrada de los drivers</td><td>Etiqueta o ficha del driver, sumados para cada luminaria del circuito</td><td>Es la base del cálculo. La potencia de la lámpara dividida por el rendimiento del driver da la misma cifra, con menos precisión.</td></tr>
+    <tr><td>Margen de arranque</td><td>Ficha del driver, o el pico medido en el encendido</td><td>Multiplique el total permanente por 1,3 a 1,5 en drivers habituales; más si el circuito se conmuta como un solo bloque.</td></tr>
+    <tr><td>Ventana de corrección</td><td>La tensión mínima y máxima medidas en el cuadro de distribución</td><td>La ventana de entrada debe cubrir ambos extremos. Un equipo de 180&ndash;250&nbsp;V no resuelve un circuito que baja a 150&nbsp;V.</td></tr>
+    <tr><td>Configuración de fases</td><td>El propio cuadro: monofásico o trifásico</td><td>Ajuste el equipo al suministro. Nunca conecte un equipo monofásico entre dos fases de un cuadro trifásico.</td></tr>
+  </tbody>
+</table>
+<p>Ejemplo numérico: cuarenta campanas LED de 150&nbsp;W con drivers de aproximadamente 92 % de rendimiento consumen unos 6.520&nbsp;W en la entrada. Con un factor de 1,4 resultan unos 9.100&nbsp;VA, es decir un equipo de 10&nbsp;kVA, y no los 6&nbsp;kVA que sugiere la potencia de las lámparas.</p>
+
+<h2>¿Corrección servo o por relé para carga LED?</h2>
+<table>
+  <thead><tr><th>Tipo de corrección</th><th>Cómo corrige</th><th>Qué ve la iluminación</th><th>Dónde encaja</th></tr></thead>
+  <tbody>
+    <tr><td>Servomotor (continua)</td><td>Ajuste continuo de la salida mediante autotransformador motorizado</td><td>Una salida estable, sin escalón visible cuando la red se mueve</td><td>Comercio, oficinas, estudios, fachadas y cualquier circuito donde el parpadeo no sea aceptable</td></tr>
+    <tr><td>Relé / por escalones</td><td>Conmutación entre tomas fijas del transformador</td><td>Un cambio de luminosidad en cada cambio de toma</td><td>Almacenes, aparcamientos y zonas donde se tolera un escalón de luz</td></tr>
+  </tbody>
+</table>
+<p>Ambas topologías regulan con el mismo principio. La diferencia práctica en un circuito LED es el tamaño del escalón y la frecuencia con que el equipo actúa. En una red que oscila varias veces por la tarde, un equipo de relés puede cambiar de toma varias veces por hora, y cada cambio se traduce en una variación de luz en todo el circuito.</p>
+
+<h2>Dónde va el estabilizador en una instalación de iluminación</h2>
+<ul>
+<li><strong>En el cuadro de iluminación, no en la última luminaria.</strong> Un equipo bien dimensionado en el cuadro cuesta menos y se mantiene más fácil que varios equipos pequeños repartidos.</li>
+<li><strong>Con bypass.</strong> En edificios comerciales la iluminación no debe quedar rehén de un equipo imposible de aislar: prevea poner el estabilizador fuera de servicio sin dejar a oscuras la planta.</li>
+<li><strong>Aguas abajo de la protección contra sobretensiones, no en su lugar.</strong> El estabilizador corrige un error lento, de segundos o minutos. Un transitorio de microsegundos lo atraviesa: para eso está el dispositivo de protección contra sobretensiones del cuadro.</li>
+<li><strong>Tratando neutro y tierra como parte del diseño.</strong> Un neutro flotante o compartido se manifiesta como un parpadeo que ningún estabilizador corrige.</li>
+<li><strong>Ventilado.</strong> Un equipo servo disipa calor de forma continua; un armario cerrado acorta su vida más que cualquier incidente de red.</li>
+</ul>
+
+<h2>Lo que un estabilizador no corrige en un circuito LED</h2>
+<p>No corrige la calidad del driver: un driver con poca retención parpadea sobre una alimentación perfectamente estable. No corrige la incompatibilidad entre regulador y driver, ni los armónicos que generan los propios drivers, ni un neutro flojo, ni un defecto de tierra. Cada uno de esos fallos produce síntomas que parecen inestabilidad de tensión sin serlo. Mida primero: una semana de registro de tensión en el cuadro separa un problema de red de un problema de instalación, y cuesta mucho menos que el equipo equivocado.</p>
+
+<h2>Qué suministra YOMIN para circuitos de iluminación</h2>
+<p>Nuestra gama de estabilizadores está pensada para este tipo de carga: equipos servo monofásicos para iluminación y pequeños circuitos de fuerza, y equipos trifásicos para cuadros que alimentan una planta completa. La tabla recoge modelos de nuestro catálogo con las especificaciones publicadas en nuestros datos de producto. Los precios son rangos indicativos y se confirman en la cotización.</p>
+<table>
+  <thead><tr><th>Familia</th><th>Especificaciones publicadas</th><th>Rango indicativo</th></tr></thead>
+  <tbody>
+    <tr><td>AVR servo monofásico TND / SVC (10&nbsp;kW / 15&nbsp;kVA)</td><td>Monofásico; 110&nbsp;V, 220&nbsp;V y 230&nbsp;V; 50&nbsp;Hz; servomotor de cobre; 10&nbsp;kW / 15&nbsp;kVA</td><td>US$108&ndash;292</td></tr>
+    <tr><td>AVR servo monofásico TND / SVC (compacto)</td><td>Monofásico; CA; control por servomotor</td><td>US$23,50&ndash;24,80</td></tr>
+    <tr><td>Equipo monofásico SVC / TND 3&nbsp;kVA</td><td>Monofásico; clase 3&nbsp;kVA</td><td>US$52,80&ndash;53,80</td></tr>
+    <tr><td>AVR trifásico 4SVC TNS</td><td>Trifásico; 50&nbsp;Hz; display LED</td><td>US$260&ndash;290</td></tr>
+    <tr><td>Trifásico TND / SVC 15&nbsp;kVA</td><td>Trifásico; 15&nbsp;kVA</td><td>US$225&ndash;236</td></tr>
+    <tr><td>AVR monofásico SVC con display LCD</td><td>Monofásico; display LCD</td><td>US$129&ndash;755</td></tr>
+  </tbody>
+</table>
+<p>Envíe los vatios de entrada y el número de drivers por circuito, el rango de tensión medido en el cuadro y la configuración de fases: confirmamos modelo y potencia por escrito. Las especificaciones completas están en la <a href="https://www.yominelectric.com/products/voltage-stabilizer-regulator">página de categoría de estabilizadores y reguladores</a>, y la lógica de dimensionamiento para edificios completos aparece en nuestra <a href="/blog/voltage-stabilizer-sizing-guide">guía de dimensionamiento</a> y en la <a href="/blog/voltage-stabilizer-guide">guía del estabilizador de tensión</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Qué tamaño de estabilizador necesito para luces LED?</h3>
+    <p>Sume la potencia de entrada de todos los drivers del circuito, multiplique por 1,3 a 1,5 por tolerancia y arranque, y suba al tamaño estándar siguiente. Cuarenta luminarias de 150&nbsp;W con drivers al 92 % dan unos 9.100&nbsp;VA, es decir 10&nbsp;kVA.</p>
+    <h3>¿Un estabilizador elimina el parpadeo de las LED?</h3>
+    <p>Elimina el parpadeo causado por un error de tensión sostenido y los escalones que introduce un equipo de relés. No corrige un driver defectuoso, una incompatibilidad de regulador, un neutro flojo ni los armónicos de los drivers.</p>
+    <h3>¿Puedo usar un estabilizador de relés con iluminación LED?</h3>
+    <p>Sí, pero los cambios de toma se ven en luminarias LED porque el flujo sigue la tensión al instante. Los equipos de relés encajan en almacenes y aparcamientos; comercio, oficinas y estudios suelen necesitar corrección servo continua.</p>
+    <h3>¿Las LED necesitan realmente un estabilizador?</h3>
+    <p>Solo cuando la red sale de forma sostenida del rango de entrada del driver. Un driver de 100&ndash;300&nbsp;V tolera una banda amplia; si la red cae por debajo durante minutos, el estabilizador mantiene el circuito encendido y los drivers vivos.</p>
+    <h3>¿Monofásico o trifásico para un circuito de iluminación?</h3>
+    <p>Acompañe al cuadro: equipo monofásico para cuadros monofásicos, trifásico para cuadros trifásicos. Los equipos por fase son una opción cuando la carga de iluminación está muy desequilibrada.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Está dimensionando un estabilizador para una instalación LED?</h2>
+    <p>Envíe los vatios de entrada por circuito, las tensiones mínima y máxima medidas en el cuadro y la configuración de fases. Fabricamos estabilizadores servo monofásicos, trifásicos y de relés, y confirmamos por escrito potencia y modelo.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

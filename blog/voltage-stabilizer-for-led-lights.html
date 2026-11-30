@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage Stabilizer for LED Lights: Sizing an AVR for Lighting Loads</title>
+<meta name="description" content="How to size a voltage stabilizer for LED lights: driver input power instead of lamp wattage, inrush margin, why stepped relay correction shows as flicker, and where the unit belongs in a lighting circuit.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-for-led-lights/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "headline": "Voltage Stabilizer for LED Lights: Sizing an AVR for Lighting Loads",
+            "description": "How to size a voltage stabilizer for LED lights: driver input power instead of lamp wattage, inrush margin, why stepped relay correction shows as flicker, and where the unit belongs in a lighting circuit.",
+            "image": "https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-for-led-lights/hero.png",
+            "datePublished": "2026-11-30",
+            "dateModified": "2026-11-30",
+            "inLanguage": "en",
+            "author": {
+                "@type": "Organization",
+                "name": "YOMIN Electric Co., Ltd."
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "YOMIN Electric Co., Ltd.",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.yominelectric.com/assets/images/logo.png"
+                }
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://www.yominelectric.com/blog/voltage-stabilizer-for-led-lights"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What size voltage stabilizer do I need for LED lights?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Total the input watts of every LED driver on the circuit, multiply by 1.3&ndash;1.5 for driver tolerance and switch-on inrush, and round up to the next standard size. Forty 150&nbsp;W high-bay luminaires with 92% efficient drivers come to about 9,100&nbsp;VA, so a 10&nbsp;kVA unit."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Will a stabilizer stop LED lights from flickering?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "It stops the flicker caused by a sustained supply error, and it removes the stepping that a relay-type stabilizer introduces. It will not fix flicker caused by a failing driver, dimmer incompatibility, a loose neutral or driver harmonics."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I use a relay-type stabilizer with LED lighting?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "You can, but the tap changes are visible on LED fixtures because light output follows voltage instantly. Relay units suit warehouses and car parks where a step in light level is acceptable; retail, offices and studios usually need stepless servo correction."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Do LED lights need a voltage stabilizer at all?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Only where the supply is outside the driver's input range for sustained periods. A driver rated for 100&ndash;300&nbsp;V tolerates a wide band; where the mains falls below that band for minutes at a time, a stabilizer is what keeps the circuit lit and the drivers alive."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Single-phase or three-phase for a lighting circuit?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Match the board: single-phase units for single-phase lighting boards, three-phase units where the board is three-phase. Individual units per phase are an option where lighting load is badly unbalanced across phases."
+                    }
+                }
+            ]
+        }
+    ]
+}
+  </script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Voltage Stabilizers</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">Voltage Stabilizer for LED Lights: Sizing an AVR for Lighting Loads</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>November 30, 2026</span>
+      <span class="divider"></span>
+      <span>9 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/voltage-stabilizer-for-led-lights/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/voltage-stabilizer-for-led-lights/hero.png" alt="YOMIN voltage stabilizers and automatic voltage regulators for LED lighting circuits" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+<p><strong>Direct answer:</strong> a voltage stabilizer for LED lights is sized from the <em>input</em> power of the LED drivers, not from the lamp wattage printed on the box. Add the driver input watts, apply a 1.3&ndash;1.5 factor for driver tolerance and switch-on inrush, then choose a unit whose correction range covers the worst voltage you have actually measured on that circuit. For lighting, prefer stepless servo correction over stepped relay correction: a relay unit corrects in jumps, and on LED fixtures those jumps are visible as flicker.</p>
+<p>Almost every sizing mistake we see on lighting projects comes from the same place: someone totals the lamp wattages, divides by a power factor copied from a motor table, and orders a unit that is too small for the inrush and too coarse for the load.</p>
+
+<h2>Why LED lighting behaves differently from a motor load</h2>
+<p>An LED luminaire is a driver plus a light engine, and the driver is close to a constant-power load across most of its input range. That single fact changes three things about stabilization.</p>
+<ul>
+<li><strong>Current rises as voltage falls.</strong> Below the driver's regulation floor, a constant-power driver draws more current to hold its output. A brownout therefore increases the current through the stabilizer, the circuit and the driver input &mdash; the opposite of what a resistive load does.</li>
+<li><strong>Inrush is the design case, not the running current.</strong> Driver capacitors charge in the first milliseconds after switch-on. A circuit of twenty luminaires can pull several times its steady-state current for a fraction of a cycle, so a stabilizer chosen on running watts alone will sag on every switch-on.</li>
+<li><strong>Correction steps are visible.</strong> LED light output responds instantly and linearly to voltage. A relay-type stabilizer that shifts taps in 8&ndash;10% steps produces a light change you can see; on a dimmed circuit it is unmistakable.</li>
+</ul>
+<p>The fourth difference is commercial rather than electrical: a lighting circuit is usually many small loads spread over a building, so the stabilizer has to be placed where it can serve the whole group without long runs of undersized cable.</p>
+
+<h2>Sizing a lighting circuit in four numbers</h2>
+<table>
+  <thead><tr><th>What you need</th><th>Where it comes from</th><th>How to use it</th></tr></thead>
+  <tbody>
+    <tr><td>Driver input watts</td><td>Driver label or datasheet, summed for every luminaire on the circuit</td><td>The base number for sizing. Lamp wattage divided by driver efficiency gives the same figure, less accurately.</td></tr>
+    <tr><td>Inrush allowance</td><td>Driver datasheet, or the circuit's measured switch-on peak</td><td>Multiply the running total by 1.3&ndash;1.5 for typical drivers; go higher where the circuit is switched as one block.</td></tr>
+    <tr><td>Correction range</td><td>The lowest and highest voltage you have measured at that distribution board</td><td>The stabilizer's input window must cover both ends. A unit rated for 180&ndash;250&nbsp;V cannot help a circuit that drops to 150&nbsp;V.</td></tr>
+    <tr><td>Phase configuration</td><td>The board itself: single-phase or three-phase</td><td>Match the unit to the supply. Never connect a single-phase unit across two phases of a three-phase board.</td></tr>
+  </tbody>
+</table>
+<p>A worked example: forty 150&nbsp;W LED high-bay luminaires with drivers of about 92% efficiency draw roughly 6,520&nbsp;W at the driver input. With a 1.4 factor that is about 9,100&nbsp;VA, so a 10&nbsp;kVA unit &mdash; not the 6&nbsp;kVA that the lamp wattage alone suggests.</p>
+
+<h2>Servo or relay correction for LED loads?</h2>
+<table>
+  <thead><tr><th>Correction type</th><th>How it corrects</th><th>What the lighting sees</th><th>Where it fits</th></tr></thead>
+  <tbody>
+    <tr><td>Servo motor (stepless)</td><td>Continuous adjustment of the output through a motor-driven variac</td><td>A smooth output; no visible step when the mains moves</td><td>Retail, offices, studios, facades and any circuit where flicker is unacceptable</td></tr>
+    <tr><td>Relay / step type</td><td>Switches between fixed transformer taps</td><td>A visible brightness change at each tap change</td><td>Warehouses, car parks and areas where a step in light level is tolerated</td></tr>
+  </tbody>
+</table>
+<p>Both topologies regulate the same way in principle. The practical difference on an LED circuit is the size of the correction step and how often the unit moves. On a supply that swings repeatedly through the evening, a relay unit can step several times an hour, and each step is a light change across the whole circuit.</p>
+
+<h2>Where the stabilizer belongs in a lighting installation</h2>
+<ul>
+<li><strong>At the lighting distribution board, not at the last luminaire.</strong> One correctly sized unit serving the lighting board is cheaper and easier to maintain than distributed small units.</li>
+<li><strong>With a bypass.</strong> Lighting is a life-safety-adjacent load in commercial buildings; the installation needs a means of isolating the stabilizer without darkening the floor.</li>
+<li><strong>Downstream of surge protection, not instead of it.</strong> A stabilizer corrects a sustained voltage error measured in seconds and minutes. A microsecond transient passes straight through; that is the job of a surge protection device at the board.</li>
+<li><strong>With the neutral and earth treated as part of the design.</strong> A floating or shared neutral shows up as flicker that no stabilizer can correct.</li>
+<li><strong>Ventilated.</strong> Servo units dissipate heat continuously; a sealed riser cupboard shortens their life more than any grid event.</li>
+</ul>
+
+<h2>What a stabilizer will not fix on an LED circuit</h2>
+<p>It will not fix driver quality: a driver with poor hold-up time flickers on a perfectly stable supply. It will not fix dimming incompatibility between a dimmer and a driver, nor harmonics generated by the drivers themselves, nor a loose neutral, nor an earth fault. Each of these produces symptoms that look like voltage instability and are not. Measure first: a week of logged voltage at the board separates a supply problem from an installation problem, and it costs far less than the wrong unit.</p>
+
+<h2>What YOMIN supplies for lighting circuits</h2>
+<p>Our voltage stabilizer range is built for exactly this duty: single-phase servo units for lighting and small power circuits, three-phase units for boards that feed a whole floor. The table below lists models from our catalogue with the specifications published in our product data. Prices are indicative catalogue ranges and are confirmed on quotation.</p>
+<table>
+  <thead><tr><th>Model family</th><th>Published specifications</th><th>Indicative range</th></tr></thead>
+  <tbody>
+    <tr><td>TND / SVC single-phase servo AVR (10&nbsp;kW / 15&nbsp;kVA)</td><td>Single phase; 110&nbsp;V, 220&nbsp;V and 230&nbsp;V; 50&nbsp;Hz; copper servo motor; 10&nbsp;kW / 15&nbsp;kVA</td><td>US$108&ndash;292</td></tr>
+    <tr><td>TND / SVC single-phase servo AVR (compact)</td><td>Single phase; AC; servo motor control</td><td>US$23.50&ndash;24.80</td></tr>
+    <tr><td>SVC / TND 3&nbsp;kVA single-phase unit</td><td>Single phase; 3&nbsp;kVA class</td><td>US$52.80&ndash;53.80</td></tr>
+    <tr><td>4SVC TNS three-phase AVR</td><td>Three phase; 50&nbsp;Hz; LED display</td><td>US$260&ndash;290</td></tr>
+    <tr><td>Three-phase TND / SVC 15&nbsp;kVA</td><td>Three phase; 15&nbsp;kVA</td><td>US$225&ndash;236</td></tr>
+    <tr><td>SVC single-phase AVR with LCD display</td><td>Single phase; LCD display</td><td>US$129&ndash;755</td></tr>
+  </tbody>
+</table>
+<p>Send the driver input watts and count per circuit, the measured voltage range at the board and the phase configuration, and we will confirm the model and size in writing. Full specifications are on the <a href="https://www.yominelectric.com/products/voltage-stabilizer-regulator">voltage stabilizer and regulator category page</a>, and the sizing logic for whole-building units is set out in our <a href="/blog/voltage-stabilizer-for-home">whole-house stabilizer guide</a> and <a href="/blog/voltage-stabilizer-sizing-guide">stabilizer sizing guide</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>What size voltage stabilizer do I need for LED lights?</h3>
+    <p>Total the input watts of every LED driver on the circuit, multiply by 1.3&ndash;1.5 for driver tolerance and switch-on inrush, and round up to the next standard size. Forty 150&nbsp;W high-bay luminaires with 92% efficient drivers come to about 9,100&nbsp;VA, so a 10&nbsp;kVA unit.</p>
+    <h3>Will a stabilizer stop LED lights from flickering?</h3>
+    <p>It stops the flicker caused by a sustained supply error, and it removes the stepping that a relay-type stabilizer introduces. It will not fix flicker caused by a failing driver, dimmer incompatibility, a loose neutral or driver harmonics.</p>
+    <h3>Can I use a relay-type stabilizer with LED lighting?</h3>
+    <p>You can, but the tap changes are visible on LED fixtures because light output follows voltage instantly. Relay units suit warehouses and car parks where a step in light level is acceptable; retail, offices and studios usually need stepless servo correction.</p>
+    <h3>Do LED lights need a voltage stabilizer at all?</h3>
+    <p>Only where the supply is outside the driver's input range for sustained periods. A driver rated for 100&ndash;300&nbsp;V tolerates a wide band; where the mains falls below that band for minutes at a time, a stabilizer is what keeps the circuit lit and the drivers alive.</p>
+    <h3>Single-phase or three-phase for a lighting circuit?</h3>
+    <p>Match the board: single-phase units for single-phase lighting boards, three-phase units where the board is three-phase. Individual units per phase are an option where lighting load is badly unbalanced across phases.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Specifying a stabilizer for an LED lighting installation?</h2>
+    <p>Send the driver input watts per circuit, the lowest and highest voltage you have measured at the board, and the phase configuration. We build single-phase servo, three-phase and relay-type stabilizers and will confirm size and model in writing.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
