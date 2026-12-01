@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قطبية محول التيار: P1/P2 واتفاقية النقطة وأخطاء العكس</title>
+<meta name="description" content="ما تتعهد به علامات قطبية محول التيار، وكيف يحيّز محول معكوس العداد أو يفصل مرحل تفاضلي، واختبار البطارية الذي يثبت الاتجاه قبل التشغيل.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/ct-polarity-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/ct-polarity-guide-ar">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/ct-polarity-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/ct-polarity-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/ct-polarity-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "قطبية محول التيار: P1/P2 واتفاقية النقطة وأخطاء العكس",
+      "description": "ما تتعهد به علامات قطبية محول التيار، وكيف يحيّز محول معكوس العداد أو يفصل مرحل تفاضلي، واختبار البطارية الذي يثبت الاتجاه قبل التشغيل.",
+      "image": "https://www.yominelectric.com/assets/images/blog/ct-polarity-guide/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/ct-polarity-guide-ar"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل تهم القطبية في عداد أحادي الطور؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، وبشكل أظهر من الحالة الثلاثية. فالمحول المعكوس يجعل ذلك الطور يُقرأ سالباً، فيتوقف العداد عند الحمل الخفيف أو يدور بالعكس عند ارتفاع الحمل، حسب نوع العداد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن تصحيح القطبية من إعدادات العداد بدل إعادة التمديد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تسمح بعض العدادات بعكس طور برمجياً، لكن ذلك يخفي خطأ تمديد ولا يصححه، ويترك أي حماية تشترك في المحول نفسه تنظر إلى الجهة الخطأ. صحّحه عند الطرف."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "من أي جهة يجب أن يمر الكابل عبر محول بقلب منفصل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اتبع السهم أو علامة P1 على الغلاف: فـ P1 هو عرفاً جهة التغذية وP2 جهة الحمل، لذا يدخل التيار من P1. وحين ينثني الموصل، تتبّع الكابل بيدك بدل الاعتماد على الذاكرة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا يحدث إذا لم يُؤرّض الملف الثانوي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يجب تأريض الثانوي عند نقطة واحدة لأغراض السلامة. وبدون ذلك قد يضع عطل عزل داخلي جهداً خطيراً على أطراف العداد وعلى كل من يلمس اللوحة."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="ar">
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">الرئيسية</a> &middot; <a href="/blog">المدونة</a> &middot; <span>محولات القياس</span></div>
+    <span class="bh-tag">التشغيل</span>
+    <h1 class="bh-title">قطبية محول التيار: كيف يحدد P1/P2 وS1/S2 قراءة العداد للأمام</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">فريق ET الهندسي</strong>
+      <span class="divider"></span>
+      <span>١ ديسمبر 2026</span>
+      <span class="divider"></span>
+      <span>7 دقائق قراءة</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/ct-polarity-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/ct-polarity-guide/hero.png" alt="رسم لتسميات أطراف محول التيار P1 وP2 وS1 وS2 يوضح اتفاقية النقطة واتجاه التيار الأولي والثانوي" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>قطبية محول التيار هي العلاقة الثابتة بين اتجاه التيار في الملف الأولي واتجاهه في الملف الثانوي. عندما يدخل التيار الأولي من الطرف P1، يخرج التيار الثانوي من الطرف S1 إلى الحمل. وإذا رُكّب المحول معكوساً على الكابل، أو بُدّل الطرفان S1 وS2 عند العداد، أو مُرّر الموصل عبر النافذة من الجهة الخطأ، ينزاح التيار الثانوي بمقدار 180 درجة. عندها يسهم ذلك الطور بقدرة سالبة، فيسجّل المجموع الثلاثي أقل من الحقيقي أو ينهار نحو الصفر.</p>
+
+    <p>القطبية ليست تفصيلاً يُعالج بعد التشغيل. إنها أول ما يعتمد عليه العداد أو مرحل الحماية، وتصبح غير مرئية بمجرد إغلاق اللوحة.</p>
+
+    <h2>الأطراف الأربعة وما تتعهد به</h2>
+
+    <p>لمحول التيار طرفان أوليان P1 وP2، وطرفان ثانويان S1 وS2. وتنص اتفاقية التأشير على أن P1 وS1 من القطبية نفسها: فالتيار الداخل من P1 في لحظة معينة ينتج تياراً خارجاً من S1 في اللحظة نفسها. ويستخدم بعض المصنّعين K وL للأولي وk وl للثانوي بالمعنى ذاته.</p>
+
+    <p>هذه الاتفاقية هي ما يتيح للعداد تفسير إشارة القدرة، وللمرحل معرفة اتجاه تيار العطل. ولا شيء داخل المحول يفرض فيزيائياً التمديد الذي يليه: العلامات عقد، وكل توصيل لاحق إما يحترمه أو ينقضه.</p>
+
+    <h2>ماذا يفعل المحول المعكوس بالعداد</h2>
+
+    <p>الحساب لا يسامح، لأن الطور المعكوس لا يختفي من المجموع بل يُطرح منه.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>التركيب</th>
+          <th>ما يسجله العداد</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>عداد أحادي الطور مع محول معكوس</td>
+          <td>يتوقف عند الحمل الخفيف ويدور بالعكس، أو يسجل تصديراً، عند ارتفاع الحمل</td>
+        </tr>
+        <tr>
+          <td>ثلاثي الطور بأربعة أسلاك مع محول واحد معكوس</td>
+          <td>تُطرح قدرة ذلك الطور بدل أن تُجمع، فينخفض المجموع بمقدار ضعف قدرة ذلك الطور</td>
+        </tr>
+        <tr>
+          <td>ثلاثي الطور بثلاثة أسلاك وعداد بعنصرين مع محول معكوس</td>
+          <td>عند الحمل المتوازن يتساوى العنصران، فيلغي العنصر المعكوس الآخر ويقترب المجموع من الصفر</td>
+        </tr>
+        <tr>
+          <td>عداد ثنائي الاتجاه أو صافٍ</td>
+          <td>يُسجل الاستيراد كتصدير، فيفسد إجمالي الاستيراد والتصدير معاً</td>
+        </tr>
+        <tr>
+          <td>عداد رباعي الأرباع</td>
+          <td>يقع الطور في الربع الخطأ، فتكون الطاقة غير الفعالة ومعامل القدرة خطأ أيضاً</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>القاسم المشترك ليس خطأً صغيراً بنسبة مئوية: الطور المعكوس يزيل نحو ضعف مساهمته من المجموع.</p>
+
+    <h2>ماذا يفعل ذلك بالحماية</h2>
+
+    <p>القياس يخسر الإيراد بصمت. أما الحماية فتفشل بصوت عالٍ، أو الأسوأ من ذلك ألا تعمل إطلاقاً.</p>
+
+    <ul>
+      <li><strong>الحماية التفاضلية</strong> &mdash; التيارات التي يجب أن يكون مجموعها صفراً لم تعد كذلك، فيرى المرحل عطلاً غير موجود ويقطع محولاً أو مغذياً سليماً.</li>
+      <li><strong>الزيادة الاتجاهية</strong> &mdash; ينظر العنصر إلى الجهة الخطأ ويصمت أمام عطل أمامي حقيقي، وهو نمط فشل لا يكتشفه أحد قبل وقوع العطل.</li>
+      <li><strong>عطل الأرض بصافي الصفر</strong> &mdash; موصل واحد معكوس يلغي المجموع المتبقي، فلا ينتج عطل الأرض أي تيار فصل.</li>
+      <li><strong>مرحلات الحماية بقياس مدمج</strong> &mdash; يظهر الانحياز نفسه في الطاقة المسجلة، ولهذا تعود بعض نزاعات الفوترة إلى خطأ في التشغيل لا إلى العداد.</li>
+    </ul>
+
+    <h2>كيف تُثبت القطبية، طريقة بطريقة</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الطريقة</th>
+          <th>ما تثبته</th>
+          <th>متى تُستخدم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>الفحص البصري لـ P1/P2 وS1/S2 وسهم الغلاف</td>
+          <td>أن العلامات موجودة وكيف يمر الكابل</td>
+          <td>قبل التكهرب، دائماً</td>
+        </tr>
+        <tr>
+          <td>اختبار البطارية بجلفانومتر صفري المركز</td>
+          <td>اتجاه التيار المستحث عند الوصل والفصل</td>
+          <td>محول بدون جهد، في الورشة أو عند التشغيل</td>
+        </tr>
+        <tr>
+          <td>مصدر متردد منخفض الجهد مع عداد مرجعي</td>
+          <td>النسبة والقطبية معاً دون تيار الشبكة</td>
+          <td>محول بدون جهد، عند توفر مصدر</td>
+        </tr>
+        <tr>
+          <td>محلل محولات أو حقن أولي</td>
+          <td>النسبة والقطبية والحمل والإثارة في سجل واحد</td>
+          <td>اختبار المصنع والقبول وتحقيق الأعطال</td>
+        </tr>
+        <tr>
+          <td>مقارنة زاوية الطور تحت الحمل</td>
+          <td>قطبية الدائرة الكاملة بما فيها التمديد</td>
+          <td>تركيب مكهرب مع توفر حمل</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>الطرق الثلاث الأولى تفحص المحول. أما الأخيرة وحدها فتفحص المحول مع كل طرف ووصلة وعداد خلفه.</p>
+
+    <h2>اختبار البطارية خطوة بخطوة</h2>
+
+    <p>بالنسبة لمحول صغير منخفض الجهد، النسخة العملية هي الأكثر استخداماً في الموقع.</p>
+
+    <ul>
+      <li>اعزل الدائرة الأولية، وتأكد من انعدام الجهد، وافصل الملف الثانوي عن العداد بحيث لا يبقى في الدائرة سوى جهاز القياس.</li>
+      <li>وصّل جلفانومتر تيار مستمر صفري المركز، أو مليمتراً تماثلياً، بين S1 وS2. الجهاز الرقمي خيار سيئ هنا لأن الانحراف القصير واتجاهه هو القياس كله.</li>
+      <li>وصّل بطارية من بضع فولتات بالأولي عبر زر ضغط، مع ملاحظة الطرف الأولي الذي يصله القطب الموجب.</li>
+      <li>اضغط ثم اترك. يجب أن تنحرف الإبرة في اتجاه عند الوصل وفي الاتجاه المعاكس عند الفصل، وبشكل متكرر.</li>
+      <li>قارن الاتجاه باتفاقية التأشير. فالانحراف المعاكس للعلامات يعني أن الأطراف الثانوية معكوسة بالنسبة لعلامات الأولي.</li>
+      <li>بالنسبة لمحول كبير، اعكس الاختبار: احقن بضع فولتات في الثانوي واقرأ الجهد المستحث في الأولي بميلي فولتمتر.</li>
+    </ul>
+
+    <p>لا تُجرِ هذا الاختبار أبداً على محول في الخدمة، ولا تترك محولاً محمّلاً وملفه الثانوي مفتوح. اقصّر الثانوي على كتلة أطراف اختبار قبل فصل أي شيء، ولا ترفع التقصير إلا بعد إعادة توصيل العداد.</p>
+
+    <h2>أين تضيع القطبية عملياً</h2>
+
+    <ul>
+      <li>محول بقلب منفصل أُغلق معكوساً على الكابل، حيث ينثني الموصل ويعسر قراءة سهم الغلاف.</li>
+      <li>موصل مُرّر عبر محول نافذي من جهة العودة، خصوصاً حين يشترك المحايد أو موصل ثانٍ في الفتحة نفسها.</li>
+      <li>تبديل S1 وS2 عند طرف العداد بعد إعادة توصيل أو استبدال عداد.</li>
+      <li>محولان مُجمعان أو على التوازي وأحدهما معكوس.</li>
+      <li>محول بديل يُركّب دون التحقق من مطابقة اتفاقية تأشيره للمحول الذي استُبدل.</li>
+    </ul>
+
+    <p>والحالة الأخيرة هي أخفت الأعطال. فمحولان من موردين مختلفين قد يكونان سليمين ومع ذلك مختلفَي التأشير، لذا يجب قراءة المخطط لا افتراضه.</p>
+
+    <h2>قائمة تحقق التشغيل</h2>
+
+    <ul>
+      <li>التحقق من قطبية كل محول مقابل المخطط، لا مقابل التركيب السابق.</li>
+      <li>تأكيد النسبة في السجل نفسه الذي سُجلت فيه القطبية، لأن اختبار النسبة وحده لا يكشف ثانوياً معكوساً.</li>
+      <li>مقارنة الحمل بالحمولة الموصولة، كما هو مشروح في دليل حمل محول التيار.</li>
+      <li>تأريض نقطة واحدة من الملف الثانوي، ونقطة واحدة فقط.</li>
+      <li>إزالة وصلات التقصير الخاصة بالاختبار بعد التشغيل، وتوثيق إزالتها.</li>
+      <li>تأكيد تعاقب الأطوار، ثم مقارنة الكيلوواط في العداد بملقط أمبير على الأولي كتحقق أخير.</li>
+    </ul>
+
+    <h2>أين تقع محولات التيار من YOMIN</h2>
+
+    <p>تصنع YOMIN محولات تيار أحادية الطور منخفضة الجهد للقياس، ومنها أنماط بقلب منفصل مثل DP-816 1000/5A درجة 0.5 بجهد 720 فولت متردد، وسلسلة MR-85 5000/5A بدرجة 0.5 أو 1.0، والطراز الحلقي BH-0.66 MSQ 150/5A درجة 0.5.</p>
+
+    <p>ولأن الطرازات ذات القلب المنفصل تُغلق في الموقع لا في المصنع، فإن اتجاه الغلاف جزء من التركيب لا من المنتج. اطلب مخطط التأشير مع عرض السعر ليكون لدى الفني مرجع يتحقق منه، وأكّد تسمية الأطراف قبل سحب أول كابل.</p>
+
+    <p>تُعالج النسبة ودرجة الدقة في دليلي <a href="/blog/ct-ratio-explained">نسبة محول التيار</a> و<a href="/blog/ct-accuracy-class-guide">درجة الدقة</a>، وحساب الحمل في <a href="/blog/current-transformer-burden-guide">دليل الحمل</a>، والتمديد الفيزيائي في <a href="/blog/current-transformer-connection-guide">دليل التوصيل</a>. وتُعرض إجراءات الاختبار في <a href="/blog/current-transformer-testing">اختبار محولات التيار</a>، والمجموعة الكاملة على <a href="/products/current-transformer">صفحة محولات التيار</a>.</p>
+
+    <h2>أسئلة شائعة</h2>
+    <h3>هل تهم القطبية في عداد أحادي الطور؟</h3>
+    <p>نعم، وبشكل أظهر من الحالة الثلاثية. فالمحول المعكوس يجعل ذلك الطور يُقرأ سالباً، فيتوقف العداد عند الحمل الخفيف أو يدور بالعكس عند ارتفاع الحمل، حسب نوع العداد.</p>
+    <h3>هل يمكن تصحيح القطبية من إعدادات العداد بدل إعادة التمديد؟</h3>
+    <p>تسمح بعض العدادات بعكس طور برمجياً، لكن ذلك يخفي خطأ تمديد ولا يصححه، ويترك أي حماية تشترك في المحول نفسه تنظر إلى الجهة الخطأ. صحّحه عند الطرف.</p>
+    <h3>من أي جهة يجب أن يمر الكابل عبر محول بقلب منفصل؟</h3>
+    <p>اتبع السهم أو علامة P1 على الغلاف: فـ P1 هو عرفاً جهة التغذية وP2 جهة الحمل، لذا يدخل التيار من P1. وحين ينثني الموصل، تتبّع الكابل بيدك بدل الاعتماد على الذاكرة.</p>
+    <h3>ماذا يحدث إذا لم يُؤرّض الملف الثانوي؟</h3>
+    <p>يجب تأريض الثانوي عند نقطة واحدة لأغراض السلامة. وبدون ذلك قد يضع عطل عزل داخلي جهداً خطيراً على أطراف العداد وعلى كل من يلمس اللوحة.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>هل تتحقق من القطبية قبل تكهرب لوحة قياس؟</h2>
+    <p>أرسل التيار الأولي، والعداد الذي ستوصله، وطريقة التركيب، وسنؤكد تسمية الأطراف ومخطط التأشير للمحول المطلوب، ليكون لدى الفني مرجع يتحقق منه.</p>
+    <a class="btn btn-primary" href="/contact">طلب عرض سعر</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

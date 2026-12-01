@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burden del transformador de corriente: VA, carga secundaria y cálculo</title>
+<meta name="description" content="Cómo se mide el burden de un TC en VA, cómo convertirlo a ohmios a 5 A o 1 A, y por qué el cableado, la carga del medidor y la longitud de cable deciden si un TC de clase 0,5 mantiene su precisión.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-burden-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-burden-guide-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-burden-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-burden-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-burden-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-burden-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-burden-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Burden del transformador de corriente: VA, carga secundaria y cálculo",
+      "description": "Cómo se mide el burden de un TC en VA, cómo convertirlo a ohmios a 5 A o 1 A, y por qué el cableado, la carga del medidor y la longitud de cable deciden si un TC de clase 0,5 mantiene su precisión.",
+      "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-burden-guide/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/current-transformer-burden-guide-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Un burden más alto es siempre mejor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El valor nominal solo debe cubrir la carga que se va a conectar, más un margen. Un burden mucho mayor cuesta más, ocupa más y no mejora una lectura de clase 0,5 que ya está dentro de sus límites. Apunte a la carga calculada más un cuarto aproximadamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El burden modifica la relación del transformador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La relación de vueltas es fija, pero el error de relación y el desfase solo están garantizados a un burden declarado. Si se supera, ambos se salen de los límites de clase, lo que suele verse como un medidor que registra de menos en las horas de mayor carga."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede alargar el cable secundario si el tablero está lejos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, dentro del presupuesto de carga. Cada metro adicional suma resistencia de bucle, y el bucle cuenta la ida y el retorno. Recalcule el total o pase a un secundario de 1 A, donde el mismo valor en VA da veinticinco veces más margen de impedancia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si el secundario queda abierto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El núcleo satura y aparece una tensión muy alta en los bornes abiertos: es peligroso y puede destruir el devanado. Cortocircuite siempre el secundario en un bloque de prueba antes de abrir el circuito y nunca abra un transformador que esté llevando corriente primaria."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformadores de medida</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Burden del transformador de corriente: VA, carga secundaria y cómo dimensionarlo</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Equipo técnico ET</strong>
+      <span class="divider"></span>
+      <span>1 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>8 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/current-transformer-burden-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/current-transformer-burden-guide/hero.png" alt="Esquema del circuito secundario de un transformador de corriente con la carga del medidor, la resistencia del bucle y el bloque de cortocircuito" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>La carga del secundario de un transformador de corriente, o burden, es la impedancia total de todo lo conectado al devanado secundario, expresada en voltiamperios al corriente secundario nominal. Un transformador de 5 VA puede alimentar 0,2 Ω a 5 A. Si se conecta más, el núcleo satura antes de lo que promete la ficha técnica: el error de relación y el desfase aumentan, y un medidor de clase 0,5 registra de menos sin que nadie lo note.</p>
+
+    <p>Por eso el burden es tanto una decisión de cableado como de compra. La mayoría de los problemas de medición baja en una instalación nueva no vienen de un transformador defectuoso, sino de un transformador correcto al que se le pide alimentar un bucle que nunca entró en el cálculo.</p>
+
+    <h2>Qué mide realmente el burden</h2>
+
+    <p>El burden no es la potencia que consume el transformador ni una resistencia en el sentido habitual. Es la potencia aparente que el secundario puede entregar a su corriente nominal manteniéndose dentro de su clase de precisión. Como la corriente secundaria nominal está fijada por la norma (5 A o 1 A), el valor se convierte en impedancia con una sola operación.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Burden nominal</th>
+          <th>Impedancia a 5 A</th>
+          <th>Impedancia a 1 A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2,5 VA</td>
+          <td>0,10 Ω</td>
+          <td>2,5 Ω</td>
+        </tr>
+        <tr>
+          <td>5 VA</td>
+          <td>0,20 Ω</td>
+          <td>5 Ω</td>
+        </tr>
+        <tr>
+          <td>10 VA</td>
+          <td>0,40 Ω</td>
+          <td>10 Ω</td>
+        </tr>
+        <tr>
+          <td>15 VA</td>
+          <td>0,60 Ω</td>
+          <td>15 Ω</td>
+        </tr>
+        <tr>
+          <td>30 VA</td>
+          <td>1,20 Ω</td>
+          <td>30 Ω</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Calculado como Z = VA ÷ I² a la corriente secundaria nominal: es la conversión que hay que usar para comparar una ficha técnica con una resistencia de bucle medida.</p>
+
+    <h2>Las tres partes de la carga conectada</h2>
+
+    <p>Todo lo que hay en el circuito secundario suma, y sus términos no son igual de visibles en obra.</p>
+
+    <ul>
+      <li><strong>La bobina del medidor o del relé</strong> &mdash; normalmente el término más pequeño, a menudo muy por debajo de 1 VA en un medidor electrónico moderno, pero debe leerse en la ficha del equipo y no suponerse.</li>
+      <li><strong>El bucle de cableado</strong> &mdash; el término dominante en cualquier recorrido de más de unos metros, porque el bucle incluye el conductor de ida y el de retorno.</li>
+      <li><strong>Bornes, empalmes y bloques de prueba</strong> &mdash; insignificantes por separado, relevantes en conjunto, y la parte que se degrada con los años dentro de un tablero caliente.</li>
+    </ul>
+
+    <h2>Por qué la corriente secundaria elegida cambia la aritmética</h2>
+
+    <p>La impedancia de carga varía con el cuadrado de la corriente secundaria. Es el dato más útil del tema: con el mismo valor en VA, un secundario de 1 A ofrece veinticinco veces más margen de impedancia que uno de 5 A. Un transformador de 5 VA son 0,2 Ω a 5 A, pero 5 Ω a 1 A.</p>
+
+    <p>Esa es la razón por la que los recorridos largos y los tableros remotos suelen especificarse con secundario de 1 A. El transformador cuesta más y el medidor debe ser compatible, pero el ahorro de cobre y el margen de carga son grandes. Para recorridos cortos dentro de un mismo tablero, 5 A sigue siendo la opción práctica.</p>
+
+    <h2>Ejemplo resuelto: un 1000/5A clase 0,5 con 15 m de cable</h2>
+
+    <p>Tomemos un transformador de clase 0,5 con burden nominal de 5 VA, alimentando un medidor con cable de 2,5 mm² en un recorrido de 15 m de ida.</p>
+
+    <ul>
+      <li>Presupuesto disponible: 5 VA a 5 A equivalen a 0,20 Ω de impedancia total de bucle.</li>
+      <li>Conductor: 15 m de ida y 15 m de retorno son 30 m. A 0,0175 Ω·mm²/m para el cobre, la resistencia es 0,0175 × 30 ÷ 2,5 = 0,21 Ω.</li>
+      <li>Medidor y empalmes: 1 VA son 0,04 Ω a 5 A, más unos 0,02 Ω de bornes.</li>
+      <li>Total: 0,27 Ω, es decir 6,75 VA. Se le pide al transformador más de su valor nominal antes de contar el medidor.</li>
+      <li>Solución: pasar a 4 mm². El conductor baja a 0,131 Ω, el total a 0,191 Ω, o 4,8 VA. La instalación vuelve a estar dentro de su clase.</li>
+    </ul>
+
+    <p>Falta una corrección más. La resistencia del cobre sube alrededor del 0,4 % por grado, así que un bucle que mide 0,27 Ω en banco se acerca a 0,32 Ω a 70 °C dentro de un tablero cerrado. Un diseño que apenas pasa en frío fallará en servicio.</p>
+
+    <h2>Qué ocurre cuando el burden es excesivo</h2>
+
+    <p>Un secundario sobrecargado exige más tensión al núcleo, la densidad de flujo sube y la saturación aparece antes de lo que permite la clase. La consecuencia visible depende del servicio.</p>
+
+    <ul>
+      <li>En medición, el registro de energía se sesga a la baja y el sesgo crece con la carga, de modo que la pérdida es máxima cuando el consumo es mayor.</li>
+      <li>En protección, el relé puede ver menos corriente de falla de la real en el momento decisivo, retrasando o impidiendo el disparo.</li>
+      <li>En el transformador, un núcleo saturado se calienta y zumba, lo que acorta la vida del aislamiento.</li>
+      <li>En ensayo, la relación y el desfase pasan a corriente baja y se salen de tolerancia a corriente nominal: es la firma de un problema de carga, no de un devanado.</li>
+    </ul>
+
+    <p>Si hay que abrir el circuito secundario para insertar un medidor o para ensayar, cortocircuite primero el secundario en un bloque de prueba. Un secundario abierto en un transformador con carga desarrolla una tensión peligrosa en los bornes y puede destruir el devanado en segundos.</p>
+
+    <h2>Límites orientativos según la sección del cable</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Conductor</th>
+          <th>Recorrido máx. de ida a 5 VA</th>
+          <th>Recorrido máx. de ida a 10 VA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2,5 mm²</td>
+          <td>unos 10 m</td>
+          <td>unos 24 m</td>
+        </tr>
+        <tr>
+          <td>4 mm²</td>
+          <td>unos 16 m</td>
+          <td>unos 39 m</td>
+        </tr>
+        <tr>
+          <td>6 mm²</td>
+          <td>unos 24 m</td>
+          <td>unos 58 m</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Secundario de 5 A, medidor de 1 VA, 0,02 Ω de bornes, cobre a 20 °C. Sirve como verificación rápida; después hay que confirmar con la ficha técnica y la carga real del equipo.</p>
+
+    <h2>Cómo especificar el burden en un pedido</h2>
+
+    <p>Un pedido que solo dice «5 VA» es ambiguo, porque el valor no significa nada sin la corriente secundaria y la clase asociada. Con cinco datos el proveedor confirma la construcción en una sola ronda.</p>
+
+    <ul>
+      <li>El burden nominal en VA, a la corriente secundaria que realmente se va a usar.</li>
+      <li>La clase de precisión y el rango de corriente en el que debe cumplirse.</li>
+      <li>Si la carga conectada es un medidor, un relé o ambos, y su burden.</li>
+      <li>La longitud y la sección del cable entre el transformador y la carga.</li>
+      <li>Para servicio de protección, el factor límite de precisión además de la clase.</li>
+    </ul>
+
+    <h2>Dónde encajan los transformadores de corriente YOMIN</h2>
+
+    <p>YOMIN fabrica transformadores de corriente monofásicos de baja tensión para medición, incluidos modelos de núcleo partido como el DP-816 1000/5A clase 0,5 a 720 V AC, la serie MR-85 5000/5A en clase 0,5 o 1,0, y el BH-0,66 MSQ 150/5A clase 0,5 de tipo toroidal.</p>
+
+    <p>El burden nominal es un dato de ficha técnica y nunca debe deducirse de una fotografía. Confírmelo contra la carga conectada antes de pedir, y solicite que el burden y la clase aparezcan en la misma línea de la cotización, para que una sustitución posterior no pueda cambiar ninguno de los dos sin que se note.</p>
+
+    <p>La relación y la clase de precisión se tratan por separado en nuestras guías de <a href="/blog/ct-ratio-explained">relación de TC</a> y <a href="/blog/ct-accuracy-class-guide">clase de precisión</a>, el cableado físico en la <a href="/blog/current-transformer-connection-guide">guía de conexión</a>, y la norma en <a href="/blog/iec-61869-2-explained">IEC 61869-2 explicada</a>. La gama completa está en la <a href="/products/current-transformer">página de transformadores de corriente</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Un burden más alto es siempre mejor?</h3>
+    <p>No. El valor nominal solo debe cubrir la carga que se va a conectar, más un margen. Un burden mucho mayor cuesta más, ocupa más y no mejora una lectura de clase 0,5 que ya está dentro de sus límites. Apunte a la carga calculada más un cuarto aproximadamente.</p>
+    <h3>¿El burden modifica la relación del transformador?</h3>
+    <p>La relación de vueltas es fija, pero el error de relación y el desfase solo están garantizados a un burden declarado. Si se supera, ambos se salen de los límites de clase, lo que suele verse como un medidor que registra de menos en las horas de mayor carga.</p>
+    <h3>¿Se puede alargar el cable secundario si el tablero está lejos?</h3>
+    <p>Sí, dentro del presupuesto de carga. Cada metro adicional suma resistencia de bucle, y el bucle cuenta la ida y el retorno. Recalcule el total o pase a un secundario de 1 A, donde el mismo valor en VA da veinticinco veces más margen de impedancia.</p>
+    <h3>¿Qué pasa si el secundario queda abierto?</h3>
+    <p>El núcleo satura y aparece una tensión muy alta en los bornes abiertos: es peligroso y puede destruir el devanado. Cortocircuite siempre el secundario en un bloque de prueba antes de abrir el circuito y nunca abra un transformador que esté llevando corriente primaria.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Está dimensionando un TC de medición para un tablero?</h2>
+    <p>Envíe la corriente primaria, el burden del medidor o relé que va a conectar, la longitud y sección del cable y la clase de precisión necesaria. Confirmamos el burden y la relación adecuados y cotizamos el transformador correspondiente.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Chatear por WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

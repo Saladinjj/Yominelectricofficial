@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polaridad del TC: P1/P2, convención del punto y fallas por inversión</title>
+<meta name="description" content="Qué prometen las marcas de polaridad de un TC, cómo un transformador de corriente invertido sesga un medidor o dispara un relé diferencial, y la prueba de pila que demuestra el sentido antes de la puesta en marcha.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/ct-polarity-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/ct-polarity-guide-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/ct-polarity-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/ct-polarity-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/ct-polarity-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Polaridad del TC: P1/P2, convención del punto y fallas por inversión",
+      "description": "Qué prometen las marcas de polaridad de un TC, cómo un transformador de corriente invertido sesga un medidor o dispara un relé diferencial, y la prueba de pila que demuestra el sentido antes de la puesta en marcha.",
+      "image": "https://www.yominelectric.com/assets/images/blog/ct-polarity-guide/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/ct-polarity-guide-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Importa la polaridad en un medidor monofásico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, y de forma más visible que en uno trifásico. Un transformador invertido hace que esa fase lea negativo, así que el medidor se detiene con poca carga o gira al revés cuando la carga sube, según el tipo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo corregir la polaridad en la configuración del medidor en lugar de recablear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Algunos medidores permiten invertir una fase por software, pero eso oculta un error de cableado en lugar de corregirlo, y deja cualquier protección que comparta el mismo transformador mirando al lado equivocado. Corríjalo en la borna."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué sentido debe pasar el cable por un transformador de núcleo partido?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Siga la flecha o la marca P1 de la carcasa: P1 es convencionalmente el lado de alimentación y P2 el de carga, así que la corriente entra por P1. Cuando el conductor se dobla sobre sí mismo, siga el cable con la mano en lugar de tirar de memoria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si el secundario no está puesto a tierra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El secundario debe ponerse a tierra en un solo punto por seguridad. Sin ello, una falla de aislamiento interna puede llevar una tensión peligrosa a las bornas del medidor y a cualquiera que toque el tablero."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformadores de medida</span></div>
+    <span class="bh-tag">Puesta en marcha</span>
+    <h1 class="bh-title">Polaridad del TC: cómo P1/P2 y S1/S2 deciden si el medidor lee hacia adelante</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Equipo técnico ET</strong>
+      <span class="divider"></span>
+      <span>1 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>7 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/ct-polarity-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/ct-polarity-guide/hero.png" alt="Esquema de las marcas de bornas P1, P2, S1 y S2 de un transformador de corriente con la convención del punto y el sentido de las corrientes primaria y secundaria" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>La polaridad de un TC es la relación fija entre el sentido de la corriente en el primario y el sentido en el secundario. Cuando la corriente primaria entra por P1, la corriente secundaria sale por S1 hacia la carga. Si el transformador se monta al revés sobre el cable, si se intercambian S1 y S2 en el medidor, o si el conductor atraviesa la ventana por el lado equivocado, la corriente secundaria queda desplazada 180°. Esa fase aporta potencia negativa, y la suma trifásica registra de menos o se derrumba hacia cero.</p>
+
+    <p>La polaridad no es un detalle de puesta en marcha. Es lo primero de lo que dependen un medidor o un relé de protección, y resulta invisible una vez cerrado el tablero.</p>
+
+    <h2>Las cuatro bornas y lo que prometen</h2>
+
+    <p>Un transformador de corriente tiene dos bornas primarias, P1 y P2, y dos secundarias, S1 y S2. La convención de marcado establece que P1 y S1 tienen la misma polaridad: una corriente que entra por P1 en un instante produce una corriente que sale por S1 en ese mismo instante. Algunos fabricantes usan K y L en el primario y k y l en el secundario, con idéntico significado.</p>
+
+    <p>Esa convención es la que permite al medidor interpretar el signo de la potencia y al relé saber en qué sentido circula una corriente de falla. Nada en el transformador impone físicamente el cableado posterior: las marcas son un contrato, y cada conexión aguas abajo lo respeta o lo rompe.</p>
+
+    <h2>Qué le hace un TC invertido a un medidor</h2>
+
+    <p>La aritmética no perdona, porque una fase invertida no desaparece del total: se resta.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Instalación</th>
+          <th>Qué registra el medidor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Medidor monofásico con el TC invertido</td>
+          <td>Se detiene con poca carga y gira al revés, o registra exportación, cuando la carga sube</td>
+        </tr>
+        <tr>
+          <td>Trifásico de cuatro hilos, un TC invertido</td>
+          <td>La potencia de esa fase se resta en lugar de sumarse, así que el total cae el doble de esa fase</td>
+        </tr>
+        <tr>
+          <td>Trifásico de tres hilos, medidor de dos elementos, un TC invertido</td>
+          <td>Con carga equilibrada ambos elementos son iguales, de modo que el invertido anula al otro y el total ronda cero</td>
+        </tr>
+        <tr>
+          <td>Medidor bidireccional o neto</td>
+          <td>La importación se registra como exportación, lo que corrompe ambos totales</td>
+        </tr>
+        <tr>
+          <td>Medidor de cuatro cuadrantes</td>
+          <td>La fase cae en el cuadrante equivocado, así que la energía reactiva y el factor de potencia también son erróneos</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>El patrón común no es un pequeño error porcentual: una fase invertida retira aproximadamente el doble de su aportación a la suma.</p>
+
+    <h2>Qué le hace a la protección</h2>
+
+    <p>La medición pierde ingresos en silencio. La protección falla de forma ruidosa o, peor, no actúa.</p>
+
+    <ul>
+      <li><strong>Protección diferencial</strong> &mdash; las corrientes que deberían sumar cero ya no lo hacen, el relé ve una falla inexistente y dispara un transformador o una salida sana.</li>
+      <li><strong>Sobrecorriente direccional</strong> &mdash; el elemento mira hacia el lado equivocado y calla ante una falla directa real, un modo de fallo que nadie descubre hasta que ocurre.</li>
+      <li><strong>Falla a tierra de suma nula</strong> &mdash; un conductor invertido anula la suma residual, de modo que una falla a tierra no produce corriente de disparo.</li>
+      <li><strong>Relés de protección con medición integrada</strong> &mdash; el mismo sesgo aparece en la energía registrada, y por eso algunas disputas de facturación se remontan a un error de puesta en marcha y no al medidor.</li>
+    </ul>
+
+    <h2>Cómo demostrar la polaridad, método por método</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Método</th>
+          <th>Qué demuestra</th>
+          <th>Cuándo aplica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inspección visual de P1/P2, S1/S2 y la flecha de la carcasa</td>
+          <td>Que las marcas existen y cómo va el cable</td>
+          <td>Antes de energizar, siempre</td>
+        </tr>
+        <tr>
+          <td>Prueba de pila con galvanómetro de cero central</td>
+          <td>El sentido de la corriente inducida al cerrar y abrir</td>
+          <td>TC sin tensión, taller o puesta en marcha</td>
+        </tr>
+        <tr>
+          <td>Fuente alterna de baja tensión con medidor de referencia</td>
+          <td>Relación y polaridad a la vez, sin corriente de red</td>
+          <td>TC sin tensión, si hay fuente disponible</td>
+        </tr>
+        <tr>
+          <td>Analizador de TC o inyección primaria</td>
+          <td>Relación, polaridad, carga y excitación en un registro</td>
+          <td>Ensayo de fábrica, recepción, investigación de falla</td>
+        </tr>
+        <tr>
+          <td>Comparación de ángulo de fase en carga</td>
+          <td>La polaridad del circuito completo, cableado incluido</td>
+          <td>Instalación energizada con carga disponible</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Los tres primeros verifican el transformador. Solo el último verifica el transformador y todas las bornas, puentes y conexiones posteriores.</p>
+
+    <h2>La prueba de pila, paso a paso</h2>
+
+    <p>Para un transformador pequeño de baja tensión, la versión práctica es la que más se usa en obra.</p>
+
+    <ul>
+      <li>Aísle el circuito primario, verifique ausencia de tensión y desconecte el secundario del medidor para que solo quede el instrumento en el circuito.</li>
+      <li>Conecte un galvanómetro de continua con cero central, o un miliamperímetro analógico, entre S1 y S2. Un aparato digital sirve mal aquí, porque lo que se mide es el sentido de una desviación breve.</li>
+      <li>Conecte una pila de pocos voltios al primario a través de un pulsador, anotando a qué borna primaria llega el polo positivo.</li>
+      <li>Pulse y suelte. La aguja debe desviarse en un sentido al cerrar y en el contrario al abrir, de forma repetible.</li>
+      <li>Compare el sentido con la convención de marcado. Una desviación contraria a las marcas indica que las bornas secundarias están invertidas respecto de las primarias.</li>
+      <li>Para un transformador grande, invierta el ensayo: inyecte pocos voltios en el secundario y lea la tensión inducida en el primario con un milivoltímetro.</li>
+    </ul>
+
+    <p>Nunca realice esta prueba sobre un transformador en servicio, y nunca deje un transformador con carga y el secundario abierto. Cortocircuite el secundario en un bloque de prueba antes de desconectar nada, y retire el puente solo cuando el medidor esté conectado de nuevo.</p>
+
+    <h2>Dónde se pierde la polaridad en la práctica</h2>
+
+    <ul>
+      <li>Un transformador de núcleo partido cerrado al revés sobre el cable, allí donde el conductor se dobla y la flecha de la carcasa se lee mal.</li>
+      <li>Un conductor pasado por el lado de retorno de un transformador de ventana, sobre todo cuando el neutro u otro conductor comparte la abertura.</li>
+      <li>S1 y S2 intercambiados en la borna del medidor tras una reconexión o un cambio de medidor.</li>
+      <li>Dos transformadores sumados o en paralelo con uno de ellos invertido.</li>
+      <li>Un transformador de repuesto colocado sin comprobar que su marcado coincide con el del anterior.</li>
+    </ul>
+
+    <p>Este último es el fallo más silencioso. Dos transformadores de proveedores distintos pueden ser ambos correctos y estar marcados de forma diferente, así que hay que leer el plano en lugar de suponerlo.</p>
+
+    <h2>Lista de verificación de puesta en marcha</h2>
+
+    <ul>
+      <li>Polaridad de cada transformador comprobada contra el plano, no contra la instalación anterior.</li>
+      <li>Relación confirmada en el mismo registro que la polaridad, porque un ensayo de relación por sí solo no revela un secundario invertido.</li>
+      <li>Carga comparada con la carga conectada, como se explica en nuestra guía del burden del TC.</li>
+      <li>Un solo punto del secundario puesto a tierra, y solo uno.</li>
+      <li>Puentes de cortocircuito retirados tras los ensayos, con el retiro registrado.</li>
+      <li>Secuencia de fases confirmada y, como comprobación final, los kW del medidor comparados con una pinza amperimétrica en el primario.</li>
+    </ul>
+
+    <h2>Dónde encajan los transformadores de corriente YOMIN</h2>
+
+    <p>YOMIN fabrica transformadores de corriente monofásicos de baja tensión para medición, incluidos modelos de núcleo partido como el DP-816 1000/5A clase 0,5 a 720 V AC, la serie MR-85 5000/5A en clase 0,5 o 1,0, y el BH-0,66 MSQ 150/5A clase 0,5 de tipo toroidal.</p>
+
+    <p>Como los modelos de núcleo partido se cierran en obra y no se atornillan en fábrica, la orientación de la carcasa forma parte de la instalación y no del producto. Pida el plano de marcado junto con la cotización para que el instalador tenga una referencia contra la que comprobar, y confirme la designación de bornas antes de tender el primer cable.</p>
+
+    <p>La relación y la clase de precisión se tratan en nuestras guías de <a href="/blog/ct-ratio-explained">relación de TC</a> y <a href="/blog/ct-accuracy-class-guide">clase de precisión</a>, el cálculo de carga en la <a href="/blog/current-transformer-burden-guide">guía del burden</a>, y el cableado en la <a href="/blog/current-transformer-connection-guide">guía de conexión</a>. Los procedimientos de ensayo se describen en <a href="/blog/current-transformer-testing">ensayos de transformadores de corriente</a>, y la gama completa está en la <a href="/products/current-transformer">página de transformadores de corriente</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Importa la polaridad en un medidor monofásico?</h3>
+    <p>Sí, y de forma más visible que en uno trifásico. Un transformador invertido hace que esa fase lea negativo, así que el medidor se detiene con poca carga o gira al revés cuando la carga sube, según el tipo.</p>
+    <h3>¿Puedo corregir la polaridad en la configuración del medidor en lugar de recablear?</h3>
+    <p>Algunos medidores permiten invertir una fase por software, pero eso oculta un error de cableado en lugar de corregirlo, y deja cualquier protección que comparta el mismo transformador mirando al lado equivocado. Corríjalo en la borna.</p>
+    <h3>¿En qué sentido debe pasar el cable por un transformador de núcleo partido?</h3>
+    <p>Siga la flecha o la marca P1 de la carcasa: P1 es convencionalmente el lado de alimentación y P2 el de carga, así que la corriente entra por P1. Cuando el conductor se dobla sobre sí mismo, siga el cable con la mano en lugar de tirar de memoria.</p>
+    <h3>¿Qué pasa si el secundario no está puesto a tierra?</h3>
+    <p>El secundario debe ponerse a tierra en un solo punto por seguridad. Sin ello, una falla de aislamiento interna puede llevar una tensión peligrosa a las bornas del medidor y a cualquiera que toque el tablero.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Va a comprobar la polaridad antes de energizar un tablero de medición?</h2>
+    <p>Indique la corriente primaria, el medidor que va a conectar y el tipo de montaje: confirmamos la designación de bornas y el plano de marcado del transformador necesario, para que el instalador tenga una referencia contra la que comprobar.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Chatear por WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

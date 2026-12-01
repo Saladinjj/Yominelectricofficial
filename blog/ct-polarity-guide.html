@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT Polarity: P1/P2, Dot Convention and Reverse-Polarity Faults</title>
+<meta name="description" content="What CT polarity marks promise, how a reversed current transformer biases a meter or trips a differential relay, and the battery flick test that proves direction before commissioning.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/ct-polarity-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/ct-polarity-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/ct-polarity-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/ct-polarity-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/ct-polarity-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "CT Polarity: P1/P2, Dot Convention and Reverse-Polarity Faults",
+      "description": "What CT polarity marks promise, how a reversed current transformer biases a meter or trips a differential relay, and the battery flick test that proves direction before commissioning.",
+      "image": "https://www.yominelectric.com/assets/images/blog/ct-polarity-guide/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/ct-polarity-guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does polarity matter on a single-phase meter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and more visibly than on a three-phase one. A reversed transformer makes that phase read negative, so the meter either stalls at light load or runs backwards as load rises, depending on the meter type."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I correct polarity in the meter configuration instead of rewiring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some meters allow a phase to be inverted in software, but that hides a wiring error rather than fixing it, and it leaves any protection sharing the same transformer looking the wrong way. Correct it at the terminals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which way should the cable pass through a split-core transformer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Follow the arrow or the P1 mark on the housing: P1 is conventionally the supply side and P2 the load side, so the current enters at P1. Where the conductor doubles back, trace the direction with the cable in your hand rather than from memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the secondary is not earthed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The secondary should be earthed at one point for safety. Without it, an insulation failure inside the transformer can put a dangerous voltage on the meter terminals and on anyone touching the panel."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Instrument Transformers</span></div>
+    <span class="bh-tag">Commissioning</span>
+    <h1 class="bh-title">CT Polarity: How P1/P2 and S1/S2 Decide Whether the Meter Reads Forward</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 1, 2026</span>
+      <span class="divider"></span>
+      <span>7 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/ct-polarity-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/ct-polarity-guide/hero.png" alt="Diagram of current transformer terminal markings P1, P2, S1 and S2 showing the dot convention and the direction of primary and secondary current" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>CT polarity is the fixed relationship between the direction of current in the primary and the direction of current in the secondary. When primary current enters P1, secondary current leaves S1 and flows into the burden. Reverse the transformer on the cable, swap S1 and S2 at the meter, or pass the conductor through a window the wrong way, and the secondary current is displaced by 180°. That phase then contributes negative power, and the three-phase sum under-registers or collapses towards zero.</p>
+
+    <p>Polarity is not a refinement to worry about after commissioning. It is the first thing a meter or a protection relay relies on, and it is invisible once the panel is closed.</p>
+
+    <h2>The four terminals and the promise they make</h2>
+
+    <p>A current transformer has two primary terminals, marked P1 and P2, and two secondary terminals, marked S1 and S2. The marking convention states that P1 and S1 are the same polarity: current entering P1 at any instant produces current leaving S1 at that same instant. Some manufacturers use K and L for the primary and k and l for the secondary, with the same meaning.</p>
+
+    <p>The convention is what lets a meter interpret the sign of power, and what lets a protection relay know which way a fault current is flowing. Nothing in the transformer physically enforces the wiring that follows: the marks are a contract, and every connection downstream either honours it or breaks it.</p>
+
+    <h2>What a reversed CT does to a meter</h2>
+
+    <p>The arithmetic is unforgiving, because a reversed phase does not simply disappear from the total. It is subtracted.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Installation</th>
+          <th>What the meter registers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Single-phase meter with the CT reversed</td>
+          <td>Stops at light load and runs backwards, or records export, once load rises</td>
+        </tr>
+        <tr>
+          <td>Three-phase four-wire, one CT reversed</td>
+          <td>That phase's power is subtracted rather than added, so the total falls by twice that phase</td>
+        </tr>
+        <tr>
+          <td>Three-phase three-wire, two-element meter, one CT reversed</td>
+          <td>On a balanced load the two elements are equal in magnitude, so the reversed element cancels the other and the total reads close to zero</td>
+        </tr>
+        <tr>
+          <td>Bidirectional or net meter</td>
+          <td>Import is recorded as export, which corrupts both the delivery and the export totals</td>
+        </tr>
+        <tr>
+          <td>Four-quadrant meter</td>
+          <td>The phase lands in the wrong quadrant, so reactive energy and power factor are wrong as well</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The common thread is not a small percentage error. A reversed phase removes roughly twice that phase's contribution from the sum.</p>
+
+    <h2>What it does to protection</h2>
+
+    <p>Metering loses revenue quietly. Protection fails loudly, or worse, fails to operate at all.</p>
+
+    <ul>
+      <li><strong>Differential protection</strong> &mdash; the currents that should sum to zero no longer do, so the relay sees a fault that does not exist and trips a healthy transformer or feeder.</li>
+      <li><strong>Directional overcurrent</strong> &mdash; the element looks the wrong way and stays silent for a genuine forward fault, which is the failure mode nobody discovers until the fault happens.</li>
+      <li><strong>Core-balance and residual earth fault</strong> &mdash; one reversed conductor cancels the residual sum, so an earth fault produces no operating current at all.</li>
+      <li><strong>Protection relays with integrated metering</strong> &mdash; the same bias appears in the recorded energy, which is why billing disputes sometimes trace back to a commissioning error rather than to the meter.</li>
+    </ul>
+
+    <h2>How to prove polarity, method by method</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>What it proves</th>
+          <th>When it applies</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Visual check of P1/P2, S1/S2 and the housing arrow</td>
+          <td>That the marks exist and how the cable is routed</td>
+          <td>Before energising, always</td>
+        </tr>
+        <tr>
+          <td>Battery flick test with a centre-zero galvanometer</td>
+          <td>The direction of induced current at make and break</td>
+          <td>De-energised CT, workshop or commissioning</td>
+        </tr>
+        <tr>
+          <td>Low-voltage AC source with a reference meter</td>
+          <td>Ratio and polarity together, without mains current</td>
+          <td>De-energised CT, where a source is available</td>
+        </tr>
+        <tr>
+          <td>CT analyser or primary injection set</td>
+          <td>Ratio, polarity, burden and excitation in one record</td>
+          <td>Factory test, acceptance test, fault investigation</td>
+        </tr>
+        <tr>
+          <td>Live phase-angle comparison with a power quality analyser</td>
+          <td>The polarity of the complete circuit including all wiring</td>
+          <td>Energised installation with load available</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The first three check the transformer. Only the last one checks the transformer plus every terminal, link and meter connection behind it.</p>
+
+    <h2>The battery flick test, step by step</h2>
+
+    <p>For a small low-voltage transformer the practical version is the one used on site most often.</p>
+
+    <ul>
+      <li>Isolate the primary circuit, prove dead, and disconnect the secondary from the meter so that only the test instrument is in circuit.</li>
+      <li>Connect a centre-zero DC galvanometer, or an analogue milliammeter, across S1 and S2. A digital meter is a poor choice here because the direction of a brief deflection is the whole measurement.</li>
+      <li>Connect a battery of a few volts to the primary through a push button, observing which primary terminal the positive pole reaches.</li>
+      <li>Press and release. The needle should kick one way on make and the opposite way on break, and repeat consistently.</li>
+      <li>Compare the direction with the marking convention. A deflection that runs against the marks means the secondary terminals are reversed with respect to the primary marks.</li>
+      <li>For a large transformer, invert the test: inject a few volts into the secondary and read the induced voltage at the primary with a millivoltmeter.</li>
+    </ul>
+
+    <p>Never run this test on a transformer that is in service, and never leave a loaded transformer with an open secondary. Short the secondary at a test block before you disconnect anything, and remove the short only when the meter is connected again.</p>
+
+    <h2>Where polarity goes wrong in practice</h2>
+
+    <ul>
+      <li>A split-core transformer closed around the cable the wrong way round, where the conductor doubles back and the housing arrow is easy to misread.</li>
+      <li>A conductor passed through a window transformer from the return side, particularly where the neutral or a second conductor shares the same opening.</li>
+      <li>S1 and S2 swapped at the meter terminal after a re-termination or a meter replacement.</li>
+      <li>Two transformers summed or paralleled with one of them reversed.</li>
+      <li>A replacement transformer fitted without checking that its marking convention matches the one it replaced.</li>
+    </ul>
+
+    <p>The last one is the quietest failure. Two transformers from different suppliers can both be correct and still be marked differently, so the drawing has to be read rather than assumed.</p>
+
+    <h2>Commissioning checklist</h2>
+
+    <ul>
+      <li>Polarity of every transformer checked against the drawing, not against the previous installation.</li>
+      <li>Ratio confirmed on the same record as the polarity, since a ratio test alone will not reveal a reversed secondary.</li>
+      <li>Burden compared with the connected load, as described in our guide to CT burden.</li>
+      <li>One point of the secondary earthed, and only one.</li>
+      <li>Test shorting links removed after commissioning, and the removal recorded.</li>
+      <li>Phase sequence confirmed, then the meter's kW compared with a clamp meter on the primary as a final cross-check.</li>
+    </ul>
+
+    <h2>Where YOMIN current transformers fit</h2>
+
+    <p>YOMIN builds single-phase low-voltage current transformers for metering, including split-core patterns such as the DP-816 1000/5A class 0.5 at 720 V AC, the MR-85 series 5000/5A in class 0.5 or 1.0, and the BH-0.66 MSQ 150/5A class 0.5 toroidal type.</p>
+
+    <p>Because split-core models are closed on site rather than bolted at the factory, the direction of the housing is part of the installation, not part of the product. Ask for the marking drawing with the quotation so that the fitter has something to check against, and confirm the terminal designation before the first cable is pulled.</p>
+
+    <p>Ratio and accuracy class are covered in our guides to <a href="/blog/ct-ratio-explained">CT ratio</a> and <a href="/blog/ct-accuracy-class-guide">CT accuracy class</a>, burden sizing in the <a href="/blog/current-transformer-burden-guide">CT burden guide</a>, and the physical wiring in the <a href="/blog/current-transformer-connection-guide">current transformer connection guide</a>. Test procedures are set out in <a href="/blog/current-transformer-testing">current transformer testing</a>, and the full range sits on the <a href="/products/current-transformer">current transformer category page</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Does polarity matter on a single-phase meter?</h3>
+    <p>Yes, and more visibly than on a three-phase one. A reversed transformer makes that phase read negative, so the meter either stalls at light load or runs backwards as load rises, depending on the meter type.</p>
+    <h3>Can I correct polarity in the meter configuration instead of rewiring?</h3>
+    <p>Some meters allow a phase to be inverted in software, but that hides a wiring error rather than fixing it, and it leaves any protection sharing the same transformer looking the wrong way. Correct it at the terminals.</p>
+    <h3>Which way should the cable pass through a split-core transformer?</h3>
+    <p>Follow the arrow or the P1 mark on the housing: P1 is conventionally the supply side and P2 the load side, so the current enters at P1. Where the conductor doubles back, trace the direction with the cable in your hand rather than from memory.</p>
+    <h3>What happens if the secondary is not earthed?</h3>
+    <p>The secondary should be earthed at one point for safety. Without it, an insulation failure inside the transformer can put a dangerous voltage on the meter terminals and on anyone touching the panel.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Checking polarity before you energise a metering panel?</h2>
+    <p>Tell us the primary current, the meter you are connecting and the mounting arrangement, and we will confirm the terminal designation and the marking drawing for the transformer you need, so the fitter has something to check against.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
