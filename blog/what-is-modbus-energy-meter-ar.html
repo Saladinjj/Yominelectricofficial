@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/what-is-modbus-energy-meter/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ما هو عداد الطاقة مودباس: سجلات RS485 | Yomin Electric</title>
+<meta name="description" content="عداد الطاقة مودباس يجمع محرك قياس ومنفذ RS485 ببروتوكول Modbus RTU في علبة سكة DIN. تعرّف على العنونة وخريطة السجلات وتوصيل A وB وأخطاء الاستقصاء الشائعة.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ما هو عداد الطاقة مودباس: سجلات RS485 | Yomin Electric">
+<meta property="og:description" content="عداد الطاقة مودباس يجمع محرك قياس ومنفذ RS485 ببروتوكول Modbus RTU في علبة سكة DIN. تعرّف على العنونة وخريطة السجلات وتوصيل A وB وأخطاء الاستقصاء الشائعة.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-ar">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "ما هو عداد الطاقة مودباس: سجلات RS485",
+      "description": "عداد الطاقة مودباس يجمع محرك قياس ومنفذ RS485 ببروتوكول Modbus RTU في علبة سكة DIN. تعرّف على العنونة وخريطة السجلات وتوصيل A وB وأخطاء الاستقصاء الشائعة.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-modbus-energy-meter-ar"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "فيمَ يُستخدم عداد الطاقة مودباس؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يقيس الطاقة الكهربائية ويجمعها ويعرض القياسات على ناقل RS485 ببروتوكول Modbus RTU ليقرأها متحكم أو بوابة أو نظام إدارة مبنى دون زيارة اللوحة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تستخدم كل عدادات مودباس خريطة السجلات نفسها؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا. أرقام السجلات والوحدات ومعاملات التحجيم وترتيب البايتات تحددها وثائق كل صانع. وخريطة من علامة تجارية لا يُفترض صلاحيتها في أخرى، ويجب تفسير كل قيمة بالمقياس المعلن لذلك الطراز."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "لماذا لا يستجيب العدّاد على الناقل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الأسباب المعتادة عنوان مرؤوس مكرر، أو اختلاف سرعة النقل أو الزوجية، أو انعكاس قطبية A وB، أو غياب الإنهاء في الطرف البعيد، أو طلب موجّه إلى منطقة سجلات خاطئة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم عداداً يمكن أن يشترك في مقطع RS485 واحد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الحد يحدده المشغّل والكابل ووتيرة الاستقصاء أكثر من رقم واحد ثابت. وعملياً فإن عشرات العدادات على مقطع مُنهى بشكل صحيح أمر معتاد إذا خُططت دورة الاستقصاء."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن لعداد مودباس الإبلاغ عن القدرة والطاقة معاً؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. تعرض الخريطة عادة المقادير اللحظية مثل الجهد والتيار والقدرة ومعامل القدرة إلى جانب الطاقة المستوردة والمصدّرة المتراكمة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يصلح عداد مودباس للفوترة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يتوقف ذلك على صنف الدقة الذي يتطلبه التطبيق وعلى القواعد المحلية المنظمة لأجهزة الفوترة. وحين يُستخدم القياس للتوزيع الداخلي لا للفوترة المنظمة يكون عداد مودباس خياراً عملياً وشائعاً."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ar">
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>ما هو عداد الطاقة مودباس</span></div>
+    <span class="bh-tag">القياس الذكي</span>
+    <h1 class="bh-title">ما هو عداد الطاقة مودباس: سجلات RS485</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>1 ديسمبر 2026</span>
+      <span class="divider"></span>
+      <span>7 دقائق قراءة</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-modbus-energy-meter/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/what-is-modbus-energy-meter/hero.png" alt="عداد طاقة مودباس من YOMIN على سكة DIN مع أطراف RS485" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>عداد الطاقة مودباس هو عداد طاقة يمكن لجهاز آخر قراءة قياساته رقمياً عبر ناقل تسلسلي من سلكين. فمحرك القياس يقيس الجهد والتيار ويجمع الكيلوواط ساعة كما يفعل أي عداد تقليدي، أما الإضافة فهي منفذ اتصالات، غالباً RS485 ببروتوكول Modbus RTU، يعرض تلك القياسات في صورة سجلات مرقّمة يستطيع المتحكم استقصاءها.</p>
+
+    <p>هذه الإضافة تغيّر اقتصاديات القياس. فالعداد المزوّد بمنفذ اتصالات يُقرأ من نظام إدارة مبنى أو من لوحة مصنع أو من بوابة طاقة شمسية دون أن يمشي أحد إلى اللوحة، ويمكن لعشرات العدادات أن تشترك في زوج واحد من الأسلاك. تشرح هذه المقالة ما يقيسه الجهاز وكيف يُعنون الناقل وما تحويه خريطة السجلات فعلاً وكيف يُوصَّل ليعمل من أول مرة وأي القرارات تحدد نجاح المشروع.</p>
+
+    <h2>ما تضيفه طبقة مودباس إلى العداد</h2>
+
+    <p>عتاد القياس وعتاد الاتصالات يعالجان مسألتين مختلفتين. القياس يتعلق بالدقة والمدى والاستقرار على مدى سنوات، أما الاتصالات فتتعلق بالعنونة والتوقيت وصيغة البيانات. ومن منظور القياس القانوني ليس عداد مودباس أفضل من عداد بمخرج نبضي، بل هو عداد ينتج أرقاماً يستهلكها الحاسوب مباشرة، بوحدات ومعاملات تحجيم محددة سلفاً بدل أن تُستنتج من عدّ النبضات.</p>
+
+    <p>المكسب العملي أن الناقل التسلسلي ينقل مقادير كثيرة على السلكين نفسيهما. فالمخرج النبضي يعطي رقماً واحداً لكل نبضة ولا شيء غير ذلك، أما خريطة السجلات فتعطي الجهد لكل طور والتيار لكل طور والقدرة الفعلية والقدرة غير الفعالة ومعامل القدرة والتردد والطاقة المتراكمة، وذلك عند الطلب. أما الكلفة فهي التعقيد: فالناقل له عناوين وتوقيت ومقاومات إنهاء ونموذج بيانات، وكل واحد منها يمكن ضبطه خطأً بشكل يبدو كأن العداد معطّل.</p>
+
+    <table>
+      <thead>
+        <tr><th>الواجهة</th><th>التوصيل</th><th>ما تحصل عليه</th><th>الاستخدام المناسب</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>مخرج نبضي</td><td>سلكان لكل مقدار</td><td>عدد متراكم لكل نبضة</td><td>تجميع بسيط إلى مسجّل قائم</td></tr><tr><td>RS485 مودباس RTU</td><td>زوج مجدول واحد تشترك فيه عدة عدادات</td><td>خريطة سجلات كاملة تُستقصى عند الطلب</td><td>القياس الفرعي واللوحات وأنظمة إدارة المباني</td></tr><tr><td>مودباس TCP عبر إيثرنت</td><td>كابلات شبكة ومحوّلات</td><td>نموذج البيانات نفسه عبر TCP</td><td>المواقع ذات الكابلات المهيكلة وشبكة IP</td></tr><tr><td>شبكة لاسلكية أو LoRa</td><td>دون كابلات بين العدادات</td><td>مجموعة سجلات تُرسل دورياً</td><td>التحديث حيث يصعب التمديد</td></tr>
+      </tbody>
+    </table>
+
+    <h2>كيف يُعنون الناقل</h2>
+
+    <p>مودباس RTU بروتوكول رئيس ومرؤوس. يرسل الرئيس، وهو بوابة أو متحكم منطقي أو مسجّل بيانات، طلباً يحوي عنوان المرؤوس ورمز الوظيفة ومرجع السجل، ولا يرد إلا العداد الذي يحمل ذلك العنوان. لذلك يجب أن يكون لكل عداد على الزوج نفسه عنوان فريد يُضبط من قائمة الإعدادات أو بمفاتيح DIP. ووجود عدادين بالعنوان نفسه هو أشهر أخطاء التشغيل: كلاهما يرد فتتصادم الردود ويبلّغ الرئيس عن خطأ اتصال في عداد يعمل بشكل سليم.</p>
+
+    <p>كذلك يجب أن تتطابق سرعة النقل وزوجية التحقق وبتات التوقف في كل الأجهزة، لأن الرئيس يرسل تدفق حروف واحداً للجميع. ويحدد رمز الوظيفة المطلوب: فقراءة سجلات الحفظ تعيد الإعدادات وغالباً كتلة القياس الحي، بينما قراءة سجلات الدخل تعيد كتلة قياس فقط. وهذا الفرق يفسّر استجابة جهاز في منطقة وعدم استجابته في أخرى: فالمسألة مسألة نموذج بيانات لا مسألة توصيل.</p>
+
+    <h2>ما تحويه خريطة السجلات</h2>
+
+    <p>السجل كلمة من 16 بت. ولأن معظم المقادير الكهربائية تحتاج مدى أوسع أو جزءاً كسرياً، تجمع العدادات سجلين في قيمة 32 بت وتحدد ترتيب البايتات ومعامل التحجيم في وثائقها. وهذه الوثائق هي العقد: فرقم السجل نفسه قد يعني مقداراً آخر ووحدة أخرى ومقياساً آخر في عداد من صانع مختلف. لا تفترض أن خريطة تنتقل بين العلامات، ولا أن قيمة بالواط لمجرد أن التسمية تقول قدرة، فقد تكون بوحدات 0.1 كيلوواط، وخطأ معامل عشرة في لوحة يأتي غالباً من هنا تحديداً.</p>
+
+    <table>
+      <thead>
+        <tr><th>مجموعة السجلات</th><th>المقادير المعتادة</th><th>أين يظهر الخطأ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>التعريف</td><td>عنوان المرؤوس والطراز والبرنامج الثابت</td><td>جهاز آخر يرد بعد الاستبدال</td></tr><tr><td>اللحظية</td><td>الجهد والتيار والقدرتان الفعلية وغير الفعالة ومعامل القدرة والتردد</td><td>تحجيم مطبّق مرتين أو جمع قيم الأطوار كأنها الإجمالي</td></tr><tr><td>الطاقة</td><td>الطاقة المستوردة والمصدّرة المتراكمة وأحياناً حسب الشريحة</td><td>قيمة 32 بت تُقرأ ككلمتين من 16 فتحدث قفزة عند التدوير</td></tr><tr><td>الإعدادات</td><td>سرعة النقل والزوجية وفترة الطلب وثابت النبضة</td><td>كتابة في السجل الخطأ فيتوقف العداد عن الرد</td></tr>
+      </tbody>
+    </table>
+
+    <p>يستحق ترتيب الكلمات توضيحاً صريحاً لأنه يسبب أخطاء صامتة لا صاخبة. فإذا أرسل العداد طاقة 32 بت في سجلين وجمعها الرئيس بالترتيب الخطأ، فالرقم ليس خطأً ظاهراً، بل معقولاً وينحرف تدريجياً. والفحص أن تقارن الإجمالي المقروء بالسجلات مع شاشة العداد بعد فترة معروفة: فإن اختلفا فالتركيب خطأ، وإن تطابقا فالخريطة تُقرأ بشكل صحيح.</p>
+
+    <h2>توصيل مقطع RS485</h2>
+
+    <ul>
+      <li>استخدم زوجاً مجدولاً واحداً لـ A وB على شكل سلسلة من جهاز إلى جهاز، لا نجماً من نقطة واحدة.</li>
+      <li>ضع مقاومة الإنهاء في طرفي المقطع الفعليين واترك الأجهزة الوسيطة دون إنهاء، فكثرة المقاومات تُحمّل الناقل وتقصّر المدى.</li>
+      <li>اربط الدرع من جهة واحدة فقط حتى لا يمر تيار دوراني عبره.</li>
+      <li>أبعد الزوج عن كابلات الملامسات ومغيرات السرعة، واعبر كابلات القدرة بزاوية قائمة عند الضرورة.</li>
+      <li>أعط كل عداد عنواناً فريداً قبل التركيب وسجّله في مخطط اللوحة.</li>
+      <li>تحقق من اصطلاح القطبية على الجهاز نفسه: بعض العدادات تسمي الزوج A وB وأخرى D+ وD-، وقلبها ينتج صمتاً فقط.</li>
+    </ul>
+
+    <h2>الاستقصاء والتحجيم وجودة البيانات</h2>
+
+    <p>الناقل الذي تشترك فيه عدادات كثيرة مسألة توقيت. فكل طلب يشغل الزوج مدة الإطار مضافاً إليها زمن استجابة العداد، لذا فإن استقصاء ثلاثين عداداً كل ثانية على مقطع واحد لن ينجح مهما كانت سرعة النقل. استقصِ الطاقة المتراكمة ببطء، مرة في الدقيقة كافية، والمقادير اللحظية بالوتيرة التي تستخدمها اللوحة فعلاً. وفصل الدورات السريعة عن البطيئة يبقي المقطع سريع الاستجابة دون عتاد إضافي.</p>
+
+    <p>جودة البيانات انضباط مستقل عن دقة القياس. فقد يكون العداد دقيقاً تماماً وينتج اتجاهاً عديم الفائدة إذا سجّلت طبقة الاستقصاء صفراً عند كل انتهاء مهلة، أو إذا فُسّرت القيم المفقودة كاستهلاك صفري. سجّل إخفاقات الاتصال كإخفاقات، وعلّم آخر قيمة لحظية بأنها قديمة، ولا تسمح لفراغ في الناقل أن يصبح فراغاً في إجمالي الطاقة دون ملاحظة صريحة. وفي التطبيقات القريبة من الفوترة يكون هذا هو الفرق بين سجل يمكن الدفاع عنه وخلاف.</p>
+
+    <table>
+      <thead>
+        <tr><th>سؤال الاختيار</th><th>عداد أحادي الطور</th><th>عداد ثلاثي الطور</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>تكوين التغذية</td><td>قناة جهد واحدة وقناة تيار واحدة</td><td>ثلاث قنوات جهد وثلاث قنوات تيار وثلاثة أو أربعة أسلاك</td></tr><tr><td>التركيب المعتاد</td><td>سكة DIN بعرض وحدة أو وحدتين</td><td>سكة DIN بعلبة أعرض أو تركيب على لوحة</td></tr><tr><td>البيانات المطلوبة</td><td>الطاقة والقدرة والجهد والتيار</td><td>المثل بالإضافة إلى قيم كل طور واختلال التوازن</td></tr><tr><td>أين يُستخدم</td><td>القياس الفرعي للمستأجرين ولوحات أحادية الطور ومنشآت شمسية صغيرة</td><td>مغذيات المصانع والآلات ثلاثية الطور واللوحات التجارية</td></tr>
+      </tbody>
+    </table>
+
+    <h2>أين تجد عدادات مودباس مكانها</h2>
+
+    <p>أوضح الحالات هي القياس الفرعي للمستأجرين أو الأقسام داخل مبنى واحد: صف من عدادات سكة DIN على مقطع واحد وبوابة في الطرف، وتوزيع شهري لم يبقَ معتمداً على قراءة يدوية. والحالة الثانية متابعة المعدات في مصنع، حيث تكون طاقة كل آلة مدخلاً لبرنامج كفاءة وتوضع العدادات داخل لوحات قائمة. والثالثة الطاقة الشمسية والتخزين، حيث يبلّغ العداد عن الاستيراد والتصدير والحمل على ناقل يتحدثه العاكس أو البوابة أصلاً.</p>
+
+    <p>تشمل <a href="/products/energy-meter">مجموعة عدادات الطاقة</a> لدينا وحدات مودباس أحادية وثلاثية الطور. فـ<a href="/products/energy-meter/din-rail-single-phase-modbus-electricity-meter-multi-rate-energy-meter-digital-kwh-meter-with-rs485.html">عداد مودباس أحادي الطور لسكة DIN</a> هو الحل المدمج للوحة توزيع، بينما يغطي <a href="/products/energy-meter/din-rail-three-phase-modbus-electric-energy-meter-efficient-power-management-device.html">عداد مودباس ثلاثي الطور لسكة DIN</a> المغذيات والآلات. وكلاهما يعالج مسألة القياس نفسها المشروحة في <a href="/blog/what-is-wattmeter-ar">دليل مقياس الواط</a>، مع طبقة تسلسلية تُخرج الأرقام من اللوحة.</p>
+
+    <h2>قائمة تحقق للتشغيل</h2>
+
+    <ul>
+      <li>تأكد من أن تغذية العداد مأخوذة من الجهة الصحيحة للدائرة وأن العداد يعمل قبل البدء بأي عمل على الناقل.</li>
+      <li>اضبط العنوان وسرعة النقل والزوجية على طاولة العمل لا داخل لوحة مكهربة، وسجّلها.</li>
+      <li>تحقق من نسبة محوّل التيار واتجاهه، فالمحوّل المعكوس يعطي قدرة سالبة تبدو كعطل بروتوكول.</li>
+      <li>اقرأ سجلاً يدوياً وقارنه بشاشة العداد قبل كتابة منطق الاستقصاء.</li>
+      <li>ضع بطاقة على الزوج في الطرفين حتى لا يقلبه الفني التالي أثناء تتبع عطل.</li>
+      <li>سجّل يوماً كاملاً قبل الوثوق بأي اتجاه، وتحقق من أن إجمالي اليوم متسق مع الحمل المعروف.</li>
+    </ul>
+
+    <h2>الأسئلة الشائعة</h2>
+      <h3>فيمَ يُستخدم عداد الطاقة مودباس؟</h3>
+      <p>يقيس الطاقة الكهربائية ويجمعها ويعرض القياسات على ناقل RS485 ببروتوكول Modbus RTU ليقرأها متحكم أو بوابة أو نظام إدارة مبنى دون زيارة اللوحة.</p>
+      <h3>هل تستخدم كل عدادات مودباس خريطة السجلات نفسها؟</h3>
+      <p>لا. أرقام السجلات والوحدات ومعاملات التحجيم وترتيب البايتات تحددها وثائق كل صانع. وخريطة من علامة تجارية لا يُفترض صلاحيتها في أخرى، ويجب تفسير كل قيمة بالمقياس المعلن لذلك الطراز.</p>
+      <h3>لماذا لا يستجيب العدّاد على الناقل؟</h3>
+      <p>الأسباب المعتادة عنوان مرؤوس مكرر، أو اختلاف سرعة النقل أو الزوجية، أو انعكاس قطبية A وB، أو غياب الإنهاء في الطرف البعيد، أو طلب موجّه إلى منطقة سجلات خاطئة.</p>
+      <h3>كم عداداً يمكن أن يشترك في مقطع RS485 واحد؟</h3>
+      <p>الحد يحدده المشغّل والكابل ووتيرة الاستقصاء أكثر من رقم واحد ثابت. وعملياً فإن عشرات العدادات على مقطع مُنهى بشكل صحيح أمر معتاد إذا خُططت دورة الاستقصاء.</p>
+      <h3>هل يمكن لعداد مودباس الإبلاغ عن القدرة والطاقة معاً؟</h3>
+      <p>نعم. تعرض الخريطة عادة المقادير اللحظية مثل الجهد والتيار والقدرة ومعامل القدرة إلى جانب الطاقة المستوردة والمصدّرة المتراكمة.</p>
+      <h3>هل يصلح عداد مودباس للفوترة؟</h3>
+      <p>يتوقف ذلك على صنف الدقة الذي يتطلبه التطبيق وعلى القواعد المحلية المنظمة لأجهزة الفوترة. وحين يُستخدم القياس للتوزيع الداخلي لا للفوترة المنظمة يكون عداد مودباس خياراً عملياً وشائعاً.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>هل تخطط لمقطع قياس بمودباس؟</h2>
+    <p>أرسل عدد العدادات وتكوين التغذية لكل منها والبوابة التي تنوي استقصاءها بها. وسنؤكد العناوين والتوصيل ومجموعات السجلات المطلوبة قبل الطلب.</p>
+    <a class="btn btn-primary" href="/contact">تحدّث إلى مهندسينا</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

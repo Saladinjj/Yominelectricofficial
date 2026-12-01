@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/what-is-modbus-energy-meter/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu&eacute; es un medidor de energ&iacute;a Modbus: registros RS485 | Yomin Electric</title>
+<meta name="description" content="Un medidor de energ&iacute;a Modbus re&uacute;ne un motor de medida y un puerto RS485 Modbus RTU en una caja de carril DIN. Direccionamiento, contenido del mapa de registros, cableado A y B y errores de sondeo.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qu&eacute; es un medidor de energ&iacute;a Modbus: registros RS485 | Yomin Electric">
+<meta property="og:description" content="Un medidor de energ&iacute;a Modbus re&uacute;ne un motor de medida y un puerto RS485 Modbus RTU en una caja de carril DIN. Direccionamiento, contenido del mapa de registros, cableado A y B y errores de sondeo.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu&eacute; es un medidor de energ&iacute;a Modbus: registros RS485",
+      "description": "Un medidor de energ&iacute;a Modbus re&uacute;ne un motor de medida y un puerto RS485 Modbus RTU en una caja de carril DIN. Direccionamiento, contenido del mapa de registros, cableado A y B y errores de sondeo.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-modbus-energy-meter-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Para qu&eacute; sirve un medidor de energ&iacute;a Modbus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mide y acumula energ&iacute;a el&eacute;ctrica y expone las medidas por un bus RS485 Modbus RTU para que un controlador, pasarela o sistema de gesti&oacute;n las lea sin visitar el cuadro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Todos los medidores Modbus usan el mismo mapa de registros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Los n&uacute;meros de registro, unidades, factores de escala y orden de bytes los define la documentaci&oacute;n de cada fabricante. Un mapa de una marca no se puede suponer v&aacute;lido en otra, y todo valor debe interpretarse con la escala declarada para ese modelo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por qu&eacute; mi medidor no responde en el bus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las causas habituales son una direcci&oacute;n de esclavo duplicada, velocidad o paridad distintas, polaridad A y B invertida, falta de terminaci&oacute;n en el extremo lejano, o una petici&oacute;n dirigida al &aacute;rea de registros equivocada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cu&aacute;ntos medidores pueden compartir un segmento RS485?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El l&iacute;mite lo fijan el driver, el cable y el ritmo de sondeo m&aacute;s que un n&uacute;mero &uacute;nico. En la pr&aacute;ctica, varias decenas de medidores en un segmento bien terminado son normales si el ciclo de sondeo est&aacute; planificado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puede un medidor Modbus informar potencia y energ&iacute;a?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "S&iacute;. El mapa de registros suele exponer magnitudes instant&aacute;neas como tensi&oacute;n, corriente, potencia y factor de potencia junto con la energ&iacute;a importada y exportada acumulada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Es apto un medidor Modbus para facturaci&oacute;n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de la clase de precisi&oacute;n que exija la aplicaci&oacute;n y de las normas locales aplicables a los instrumentos de facturaci&oacute;n. Cuando la medida se usa para reparto interno y no para facturaci&oacute;n regulada, un medidor Modbus es una opci&oacute;n pr&aacute;ctica y habitual."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Qu&eacute; es un medidor de energ&iacute;a Modbus</span></div>
+    <span class="bh-tag">Medici&oacute;n inteligente</span>
+    <h1 class="bh-title">Qu&eacute; es un medidor de energ&iacute;a Modbus: registros RS485</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>1 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-modbus-energy-meter/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/what-is-modbus-energy-meter/hero.png" alt="Medidor de energ&iacute;a Modbus YOMIN de carril DIN con bornes RS485" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>Un medidor de energ&iacute;a Modbus es un medidor de energ&iacute;a cuyas medidas pueden leerse digitalmente desde otro equipo por un bus serie de dos hilos. El motor de medida mide tensi&oacute;n y corriente y acumula kilovatios hora igual que un medidor convencional; lo que se a&ntilde;ade es un puerto de comunicaciones, casi siempre RS485 con protocolo Modbus RTU, que expone esas medidas como registros numerados que un controlador puede consultar.</p>
+
+    <p>Ese a&ntilde;adido cambia la econom&iacute;a de la medici&oacute;n. Un medidor con puerto de comunicaciones se lee desde una gesti&oacute;n t&eacute;cnica de edificio, un panel de planta o una pasarela solar sin que nadie camine hasta el cuadro, y decenas de medidores pueden compartir un solo par de hilos. Este art&iacute;culo explica qu&eacute; mide el equipo, c&oacute;mo se direcciona el bus, qu&eacute; contiene realmente un mapa de registros, c&oacute;mo cablearlo para que funcione a la primera y qu&eacute; decisiones determinan el &eacute;xito de un proyecto.</p>
+
+    <h2>Qu&eacute; a&ntilde;ade la capa Modbus al medidor</h2>
+
+    <p>El hardware de medida y el de comunicaciones resuelven problemas distintos. La medida trata de precisi&oacute;n, alcance y estabilidad durante a&ntilde;os; la comunicaci&oacute;n trata de direccionamiento, temporizaci&oacute;n y formato de datos. En t&eacute;rminos metrol&oacute;gicos, un medidor Modbus no es mejor que un medidor con salida de impulsos: es un medidor que produce n&uacute;meros que un computador puede consumir directamente, con unidades y escalas ya definidas en lugar de deducidas de un conteo de impulsos.</p>
+
+    <p>La ganancia pr&aacute;ctica es que un bus serie transporta muchas magnitudes por los mismos dos hilos. Una salida de impulsos entrega un n&uacute;mero por impulso y nada m&aacute;s; un mapa de registros entrega tensi&oacute;n por fase, corriente por fase, potencia activa, potencia reactiva, factor de potencia, frecuencia y energ&iacute;a acumulada, y lo entrega a demanda. El costo es la complejidad: un bus tiene direcciones, temporizaci&oacute;n, terminaci&oacute;n y un modelo de datos, y cada uno puede configurarse mal de forma que parezca un medidor muerto.</p>
+
+    <table>
+      <thead>
+        <tr><th>Interfaz</th><th>Cableado</th><th>Qu&eacute; se obtiene</th><th>Uso adecuado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Salida de impulsos</td><td>Dos hilos por magnitud</td><td>Un total acumulado por impulso</td><td>Totalizaci&oacute;n simple hacia un registrador existente</td></tr><tr><td>RS485 Modbus RTU</td><td>Un par trenzado compartido por varios medidores</td><td>Mapa de registros completo, consultado a demanda</td><td>Submedici&oacute;n, cuadros, gesti&oacute;n t&eacute;cnica de edificios</td></tr><tr><td>Modbus TCP sobre Ethernet</td><td>Cableado de red y switches</td><td>El mismo modelo de datos sobre TCP</td><td>Sitios con cableado estructurado y red IP</td></tr><tr><td>Malla inal&aacute;mbrica o LoRa</td><td>Sin cableado entre medidores</td><td>Subconjunto de registros enviado peri&oacute;dicamente</td><td>Rehabilitaci&oacute;n donde el cableado no es viable</td></tr>
+      </tbody>
+    </table>
+
+    <h2>C&oacute;mo se direcciona el bus</h2>
+
+    <p>Modbus RTU es un protocolo maestro-esclavo. Un maestro &mdash; pasarela, PLC o registrador &mdash; env&iacute;a una petici&oacute;n con una direcci&oacute;n de esclavo, un c&oacute;digo de funci&oacute;n y una referencia de registro, y solo responde el medidor que tiene esa direcci&oacute;n. Cada medidor del mismo par de hilos debe tener una direcci&oacute;n &uacute;nica, ajustada en el men&uacute; de configuraci&oacute;n o con interruptores DIP. Dos medidores con la misma direcci&oacute;n son el fallo de puesta en marcha m&aacute;s com&uacute;n: ambos responden, las respuestas chocan y el maestro informa un error de comunicaci&oacute;n contra un medidor que funciona perfectamente.</p>
+
+    <p>La velocidad, la paridad y los bits de parada tambi&eacute;n deben coincidir en todos los equipos, porque el maestro env&iacute;a un solo flujo de caracteres a todos. El c&oacute;digo de funci&oacute;n decide qu&eacute; se pide: leer registros de mantenimiento devuelve la configuraci&oacute;n y a menudo el bloque de medida en vivo, mientras que leer registros de entrada devuelve un bloque solo de medidas. Esa diferencia explica que un equipo responda en un &aacute;rea y no en la otra: es un problema de modelo de datos, no de cableado.</p>
+
+    <h2>Qu&eacute; contiene un mapa de registros</h2>
+
+    <p>Un registro es una palabra de 16 bits. Como la mayor&iacute;a de las magnitudes el&eacute;ctricas necesitan m&aacute;s alcance o una parte fraccionaria, los medidores combinan dos registros en un valor de 32 bits y definen el orden de bytes y el factor de escala en su documentaci&oacute;n. Esa documentaci&oacute;n es el contrato: el mismo n&uacute;mero de registro puede significar otra magnitud, otra unidad y otra escala en un medidor de otro fabricante. Nunca suponga que un mapa se traslada entre marcas, ni que un valor est&aacute; en vatios porque la etiqueta diga potencia: puede estar en unidades de 0,1 kW, y un error de factor diez en un panel suele venir exactamente de ah&iacute;.</p>
+
+    <table>
+      <thead>
+        <tr><th>Grupo de registros</th><th>Magnitudes t&iacute;picas</th><th>D&oacute;nde aparece el error</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Identificaci&oacute;n</td><td>Direcci&oacute;n de esclavo, modelo, firmware</td><td>Equipo equivocado respondiendo tras un reemplazo</td></tr><tr><td>Instant&aacute;neas</td><td>Tensi&oacute;n, corriente, potencias activa y reactiva, factor de potencia, frecuencia</td><td>Escala aplicada dos veces, o valores por fase sumados como total</td></tr><tr><td>Energ&iacute;a</td><td>Energ&iacute;a importada y exportada acumulada, a veces por tarifa</td><td>Valor de 32 bits le&iacute;do como dos palabras de 16, con salto al desbordar</td></tr><tr><td>Configuraci&oacute;n</td><td>Velocidad, paridad, periodo de demanda, constante de impulsos</td><td>Escritura en el registro equivocado y el medidor deja de responder</td></tr>
+      </tbody>
+    </table>
+
+    <p>El orden de palabras merece decirse con claridad porque provoca errores silenciosos, no ruidosos. Si un medidor env&iacute;a una energ&iacute;a de 32 bits como dos registros y el maestro los ensambla en orden equivocado, el n&uacute;mero no es obviamente falso: es plausible y va derivando. La comprobaci&oacute;n consiste en comparar el total le&iacute;do por registro con la pantalla del medidor tras un intervalo conocido. Si divergen, el ensamblaje est&aacute; mal; si coinciden, el mapa se lee bien.</p>
+
+    <h2>Cablear un segmento RS485</h2>
+
+    <ul>
+      <li>Use un solo par trenzado para A y B, en cadena de equipo a equipo, nunca en estrella desde un punto &uacute;nico.</li>
+      <li>Termine los dos extremos f&iacute;sicos del segmento y deje sin terminar los equipos intermedios; demasiadas terminaciones cargan el bus y acortan el alcance.</li>
+      <li>Conecte la malla en un solo extremo, para que no pueda circular corriente por ella.</li>
+      <li>Mantenga el par alejado de cables de contactores y variadores, y cruce los cables de potencia en &aacute;ngulo recto cuando sea inevitable.</li>
+      <li>Asigne una direcci&oacute;n &uacute;nica a cada medidor antes de instalarlo y an&oacute;tela en el esquema del cuadro.</li>
+      <li>Confirme la convenci&oacute;n de polaridad en el equipo real: algunos medidores rotulan el par como A y B, otros como D+ y D-, e invertirlo produce simplemente silencio.</li>
+    </ul>
+
+    <h2>Sondeo, escalas y calidad del dato</h2>
+
+    <p>Un bus compartido por muchos medidores es un problema de tiempos. Cada petici&oacute;n ocupa el par durante la trama m&aacute;s el tiempo de respuesta del medidor, as&iacute; que sondear treinta medidores cada segundo por un segmento no funcionar&aacute; con independencia de la velocidad. Sondee la energ&iacute;a acumulada despacio &mdash; una vez por minuto es generoso &mdash; y las magnitudes instant&aacute;neas al ritmo que realmente use el panel. Separar los ciclos r&aacute;pidos y lentos mantiene el segmento &aacute;gil sin a&ntilde;adir hardware.</p>
+
+    <p>La calidad del dato es una disciplina distinta de la precisi&oacute;n de medida. Un medidor puede ser exacto y aun as&iacute; producir una tendencia inservible si la capa de sondeo registra un cero cada vez que vence un tiempo de espera, o si los valores faltantes se interpretan como consumo nulo. Registre los fallos de comunicaci&oacute;n como fallos, marque el &uacute;ltimo valor instant&aacute;neo como obsoleto y no permita que un hueco del bus se convierta en un hueco del total de energ&iacute;a sin una nota expl&iacute;cita. En aplicaciones cercanas a la facturaci&oacute;n, esa es la diferencia entre un registro defendible y una discusi&oacute;n.</p>
+
+    <table>
+      <thead>
+        <tr><th>Pregunta de selecci&oacute;n</th><th>Medidor monof&aacute;sico</th><th>Medidor trif&aacute;sico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Configuraci&oacute;n de alimentaci&oacute;n</td><td>Un canal de tensi&oacute;n y uno de corriente</td><td>Tres canales de tensi&oacute;n, tres de corriente, tres o cuatro hilos</td></tr><tr><td>Montaje t&iacute;pico</td><td>Carril DIN, uno o dos m&oacute;dulos de ancho</td><td>Carril DIN, caja m&aacute;s ancha o montaje en panel</td></tr><tr><td>Datos requeridos</td><td>Energ&iacute;a, potencia, tensi&oacute;n, corriente</td><td>Los mismos m&aacute;s valores por fase y desequilibrio</td></tr><tr><td>D&oacute;nde se usa</td><td>Submedici&oacute;n de inquilinos, cuadros monof&aacute;sicos, peque&ntilde;as instalaciones solares</td><td>Salidas de f&aacute;brica, m&aacute;quinas trif&aacute;sicas, cuadros comerciales</td></tr>
+      </tbody>
+    </table>
+
+    <h2>D&oacute;nde encajan los medidores Modbus</h2>
+
+    <p>El caso m&aacute;s claro es la submedici&oacute;n de inquilinos o departamentos dentro de un edificio: una fila de medidores de carril DIN en un solo segmento, una pasarela al final y una repartici&oacute;n mensual que ya no depende de que alguien lea diales. El segundo caso es el seguimiento por equipo en una f&aacute;brica, donde la energ&iacute;a por m&aacute;quina alimenta un programa de eficiencia y los medidores se integran en cuadros existentes. El tercero es solar y almacenamiento, donde el medidor informa importaci&oacute;n, exportaci&oacute;n y carga por un bus que el inversor o la pasarela ya hablan.</p>
+
+    <p>Nuestra <a href="/products/energy-meter">gama de medidores de energ&iacute;a</a> incluye unidades Modbus monof&aacute;sicas y trif&aacute;sicas. El <a href="/products/energy-meter/din-rail-single-phase-modbus-electricity-meter-multi-rate-energy-meter-digital-kwh-meter-with-rs485.html">medidor Modbus monof&aacute;sico de carril DIN</a> es la soluci&oacute;n compacta para un cuadro de distribuci&oacute;n, mientras que el <a href="/products/energy-meter/din-rail-three-phase-modbus-electric-energy-meter-efficient-power-management-device.html">medidor Modbus trif&aacute;sico de carril DIN</a> cubre salidas y m&aacute;quinas. Ambos resuelven el mismo problema de medida descrito en nuestra <a href="/blog/what-is-wattmeter-es">gu&iacute;a del vat&iacute;metro</a>, con la capa serie a&ntilde;adida para que los n&uacute;meros salgan del cuadro.</p>
+
+    <h2>Lista de verificaci&oacute;n de puesta en marcha</h2>
+
+    <ul>
+      <li>Confirme que la alimentaci&oacute;n del medidor se toma del lado correcto del circuito y que enciende antes de tocar el bus.</li>
+      <li>Ajuste direcci&oacute;n, velocidad y paridad en banco, no en un cuadro energizado, y an&oacute;telas.</li>
+      <li>Verifique la relaci&oacute;n y el sentido del transformador de corriente; uno invertido da potencia negativa que parece un fallo de protocolo.</li>
+      <li>Lea un registro a mano y comp&aacute;relo con la pantalla del medidor antes de escribir la l&oacute;gica de sondeo.</li>
+      <li>Etiquete el par en ambos extremos para que el siguiente t&eacute;cnico no lo invierta al buscar una aver&iacute;a.</li>
+      <li>Registre un d&iacute;a completo antes de confiar en una tendencia y compruebe que el total del d&iacute;a es coherente con la carga conocida.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+      <h3>Para qu&eacute; sirve un medidor de energ&iacute;a Modbus?</h3>
+      <p>Mide y acumula energ&iacute;a el&eacute;ctrica y expone las medidas por un bus RS485 Modbus RTU para que un controlador, pasarela o sistema de gesti&oacute;n las lea sin visitar el cuadro.</p>
+      <h3>Todos los medidores Modbus usan el mismo mapa de registros?</h3>
+      <p>No. Los n&uacute;meros de registro, unidades, factores de escala y orden de bytes los define la documentaci&oacute;n de cada fabricante. Un mapa de una marca no se puede suponer v&aacute;lido en otra, y todo valor debe interpretarse con la escala declarada para ese modelo.</p>
+      <h3>Por qu&eacute; mi medidor no responde en el bus?</h3>
+      <p>Las causas habituales son una direcci&oacute;n de esclavo duplicada, velocidad o paridad distintas, polaridad A y B invertida, falta de terminaci&oacute;n en el extremo lejano, o una petici&oacute;n dirigida al &aacute;rea de registros equivocada.</p>
+      <h3>Cu&aacute;ntos medidores pueden compartir un segmento RS485?</h3>
+      <p>El l&iacute;mite lo fijan el driver, el cable y el ritmo de sondeo m&aacute;s que un n&uacute;mero &uacute;nico. En la pr&aacute;ctica, varias decenas de medidores en un segmento bien terminado son normales si el ciclo de sondeo est&aacute; planificado.</p>
+      <h3>Puede un medidor Modbus informar potencia y energ&iacute;a?</h3>
+      <p>S&iacute;. El mapa de registros suele exponer magnitudes instant&aacute;neas como tensi&oacute;n, corriente, potencia y factor de potencia junto con la energ&iacute;a importada y exportada acumulada.</p>
+      <h3>Es apto un medidor Modbus para facturaci&oacute;n?</h3>
+      <p>Depende de la clase de precisi&oacute;n que exija la aplicaci&oacute;n y de las normas locales aplicables a los instrumentos de facturaci&oacute;n. Cuando la medida se usa para reparto interno y no para facturaci&oacute;n regulada, un medidor Modbus es una opci&oacute;n pr&aacute;ctica y habitual.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>&iquest;Est&aacute; preparando un segmento de medici&oacute;n Modbus?</h2>
+    <p>Indique el n&uacute;mero de medidores, la configuraci&oacute;n de alimentaci&oacute;n de cada uno y la pasarela con la que piensa consultarlos. Confirmaremos direcciones, cableado y los grupos de registros necesarios antes del pedido.</p>
+    <a class="btn btn-primary" href="/contact">Hablar con nuestros ingenieros</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

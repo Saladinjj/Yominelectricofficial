@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/what-is-modbus-energy-meter/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu'est-ce qu'un compteur d'&eacute;nergie Modbus : registres RS485 | Yomin Electric</title>
+<meta name="description" content="Un compteur d'&eacute;nergie Modbus r&eacute;unit un moteur de mesure et un port RS485 Modbus RTU dans un bo&icirc;tier rail DIN. Adressage, contenu de la table des registres, c&acirc;blage A et B et erreurs d'interrogation.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qu'est-ce qu'un compteur d'&eacute;nergie Modbus : registres RS485 | Yomin Electric">
+<meta property="og:description" content="Un compteur d'&eacute;nergie Modbus r&eacute;unit un moteur de mesure et un port RS485 Modbus RTU dans un bo&icirc;tier rail DIN. Adressage, contenu de la table des registres, c&acirc;blage A et B et erreurs d'interrogation.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu'est-ce qu'un compteur d'&eacute;nergie Modbus : registres RS485",
+      "description": "Un compteur d'&eacute;nergie Modbus r&eacute;unit un moteur de mesure et un port RS485 Modbus RTU dans un bo&icirc;tier rail DIN. Adressage, contenu de la table des registres, c&acirc;blage A et B et erreurs d'interrogation.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-modbus-energy-meter-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "&Agrave; quoi sert un compteur d'&eacute;nergie Modbus ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il mesure et cumule l'&eacute;nergie &eacute;lectrique et expose les mesures sur un bus RS485 Modbus RTU afin qu'un automate, une passerelle ou une gestion technique les lise sans passer par l'armoire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tous les compteurs Modbus partagent-ils la m&ecirc;me table de registres ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Les num&eacute;ros, unit&eacute;s, facteurs d'&eacute;chelle et ordre des octets sont d&eacute;finis par la documentation de chaque fabricant. Une table d'une marque ne se transpose pas, et une valeur doit toujours &ecirc;tre interpr&eacute;t&eacute;e avec l'&eacute;chelle d&eacute;clar&eacute;e pour ce mod&egrave;le."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi mon compteur ne r&eacute;pond-il pas sur le bus ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les causes habituelles sont une adresse d'esclave en double, un d&eacute;bit ou une parit&eacute; diff&eacute;rents, une polarit&eacute; A et B invers&eacute;e, une terminaison absente &agrave; l'extr&eacute;mit&eacute;, ou une requ&ecirc;te adress&eacute;e &agrave; la mauvaise zone de registres."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de compteurs peuvent partager un segment RS485 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La limite d&eacute;pend du driver, du c&acirc;ble et du rythme d'interrogation plus que d'un nombre unique. En pratique, quelques dizaines de compteurs sur un segment correctement termin&eacute; sont normaux si le cycle d'interrogation est planifi&eacute;."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un compteur Modbus peut-il remonter puissance et &eacute;nergie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. La table expose normalement les grandeurs instantan&eacute;es comme la tension, le courant, la puissance et le facteur de puissance, en plus de l'&eacute;nergie import&eacute;e et export&eacute;e cumul&eacute;e."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un compteur Modbus convient-il &agrave; la facturation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cela d&eacute;pend de la classe de pr&eacute;cision exig&eacute;e par l'application et des r&egrave;gles locales applicables aux instruments de facturation. Lorsque la mesure sert &agrave; une r&eacute;partition interne plut&ocirc;t qu'&agrave; une facturation r&eacute;glement&eacute;e, le compteur Modbus est un choix courant et pratique."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Qu'est-ce qu'un compteur d'&eacute;nergie Modbus</span></div>
+    <span class="bh-tag">Comptage intelligent</span>
+    <h1 class="bh-title">Qu'est-ce qu'un compteur d'&eacute;nergie Modbus : registres RS485</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>1 décembre 2026</span>
+      <span class="divider"></span>
+      <span>10 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-modbus-energy-meter/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/what-is-modbus-energy-meter/hero.png" alt="Compteur d'&eacute;nergie Modbus YOMIN sur rail DIN avec bornes RS485" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>Un compteur d'&eacute;nergie Modbus est un compteur d'&eacute;nergie dont les mesures peuvent &ecirc;tre lues num&eacute;riquement par un autre appareil sur un bus s&eacute;rie &agrave; deux fils. Le moteur de mesure mesure la tension et le courant et cumule les kilowattheures comme un compteur classique ; l'ajout est un port de communication, presque toujours RS485 transportant le protocole Modbus RTU, qui expose ces mesures sous forme de registres num&eacute;rot&eacute;s qu'un automate peut interroger.</p>
+
+    <p>Cet ajout change l'&eacute;conomie du comptage. Un compteur communicant se lit depuis une gestion technique du b&acirc;timent, un tableau de bord d'usine ou une passerelle solaire sans que personne n'aille jusqu'&agrave; l'armoire, et des dizaines de compteurs peuvent partager une seule paire de fils. Cet article explique ce que mesure l'appareil, comment le bus est adress&eacute;, ce que contient r&eacute;ellement une table de registres, comment le c&acirc;bler pour qu'il fonctionne du premier coup, et quels choix d&eacute;cident de la r&eacute;ussite d'un projet.</p>
+
+    <h2>Ce que la couche Modbus ajoute au compteur</h2>
+
+    <p>Le mat&eacute;riel de mesure et le mat&eacute;riel de communication r&eacute;solvent deux probl&egrave;mes diff&eacute;rents. La mesure concerne la pr&eacute;cision, l'&eacute;tendue et la stabilit&eacute; sur des ann&eacute;es ; la communication concerne l'adressage, la synchronisation et le format des donn&eacute;es. En termes m&eacute;trologiques, un compteur Modbus n'est pas meilleur qu'un compteur &agrave; sortie impulsionnelle : c'est un compteur qui produit des nombres directement exploitables par un calculateur, avec des unit&eacute;s et un facteur d'&eacute;chelle d&eacute;j&agrave; d&eacute;finis plut&ocirc;t que d&eacute;duits d'un comptage d'impulsions.</p>
+
+    <p>Le gain pratique est qu'un bus s&eacute;rie transporte de nombreuses grandeurs sur les deux m&ecirc;mes fils. Une sortie impulsionnelle donne un nombre par impulsion et rien d'autre ; une table de registres donne la tension par phase, le courant par phase, la puissance active, la puissance r&eacute;active, le facteur de puissance, la fr&eacute;quence et l'&eacute;nergie cumul&eacute;e, &agrave; la demande. Le co&ucirc;t est la complexit&eacute; : un bus a des adresses, une synchronisation, des terminaisons et un mod&egrave;le de donn&eacute;es, et chacun de ces &eacute;l&eacute;ments peut &ecirc;tre mal r&eacute;gl&eacute; d'une mani&egrave;re qui ressemble &agrave; un compteur hors service.</p>
+
+    <table>
+      <thead>
+        <tr><th>Interface</th><th>C&acirc;blage</th><th>Ce que vous obtenez</th><th>Usage adapt&eacute;</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sortie impulsionnelle</td><td>Deux fils par grandeur</td><td>Un total cumul&eacute; par impulsion</td><td>Totalisation simple vers un enregistreur existant</td></tr><tr><td>RS485 Modbus RTU</td><td>Une paire torsad&eacute;e partag&eacute;e par plusieurs compteurs</td><td>Table de registres compl&egrave;te, interrog&eacute;e &agrave; la demande</td><td>Sous-comptage, armoires, gestion technique du b&acirc;timent</td></tr><tr><td>Modbus TCP sur Ethernet</td><td>C&acirc;blage r&eacute;seau et commutateurs</td><td>M&ecirc;me mod&egrave;le de donn&eacute;es sur TCP</td><td>Sites avec c&acirc;blage structur&eacute; et r&eacute;seau IP</td></tr><tr><td>Maillage sans fil ou LoRa</td><td>Aucun c&acirc;blage entre compteurs</td><td>Sous-ensemble de registres remont&eacute; p&eacute;riodiquement</td><td>R&eacute;novation o&ugrave; le c&acirc;blage est difficile</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Comment le bus est adress&eacute;</h2>
+
+    <p>Modbus RTU est un protocole ma&icirc;tre-esclave. Un ma&icirc;tre &mdash; passerelle, automate ou enregistreur &mdash; envoie une requ&ecirc;te contenant une adresse d'esclave, un code de fonction et une r&eacute;f&eacute;rence de registre, et seul le compteur qui porte cette adresse r&eacute;pond. Chaque compteur de la m&ecirc;me paire de fils doit donc avoir une adresse unique, r&eacute;gl&eacute;e au menu de configuration ou par commutateurs DIP. Deux compteurs &agrave; la m&ecirc;me adresse constituent le d&eacute;faut de mise en service le plus fr&eacute;quent : les deux r&eacute;pondent, les r&eacute;ponses se chevauchent et le ma&icirc;tre signale une erreur de communication sur un compteur qui fonctionne parfaitement.</p>
+
+    <p>Le d&eacute;bit, la parit&eacute; et les bits d'arr&ecirc;t doivent aussi &ecirc;tre identiques sur tous les appareils, car le ma&icirc;tre envoie un seul flux de caract&egrave;res &agrave; tous. Le code de fonction d&eacute;termine ce qui est demand&eacute; : la lecture des registres de maintien renvoie la configuration et souvent le bloc de mesure en direct, tandis que la lecture des registres d'entr&eacute;e renvoie un bloc limit&eacute; aux mesures. Cette distinction explique qu'un appareil r&eacute;ponde &agrave; une zone et pas &agrave; l'autre : c'est un probl&egrave;me de mod&egrave;le de donn&eacute;es, pas de c&acirc;blage.</p>
+
+    <h2>Ce que contient une table de registres</h2>
+
+    <p>Un registre est un mot de 16 bits. Comme la plupart des grandeurs &eacute;lectriques demandent plus d'&eacute;tendue ou une partie fractionnaire, les compteurs combinent deux registres en une valeur 32 bits et d&eacute;finissent l'ordre des octets et le facteur d'&eacute;chelle dans leur documentation. Cette documentation est le contrat : le m&ecirc;me num&eacute;ro de registre peut d&eacute;signer une autre grandeur, une autre unit&eacute; et une autre &eacute;chelle chez un autre fabricant. Ne supposez jamais qu'une table se transpose entre marques, et ne supposez jamais qu'une valeur est en watts parce que l'&eacute;tiquette indique une puissance : elle peut &ecirc;tre en unit&eacute;s de 0,1 kW, et une erreur d'un facteur dix dans un tableau de bord vient presque toujours de l&agrave;.</p>
+
+    <table>
+      <thead>
+        <tr><th>Groupe de registres</th><th>Grandeurs typiques</th><th>O&ugrave; appara&icirc;t l'erreur</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Identification</td><td>Adresse d'esclave, mod&egrave;le, firmware</td><td>Mauvais appareil qui r&eacute;pond apr&egrave;s un remplacement</td></tr><tr><td>Grandeurs instantan&eacute;es</td><td>Tension, courant, puissances active et r&eacute;active, facteur de puissance, fr&eacute;quence</td><td>Facteur d'&eacute;chelle appliqu&eacute; deux fois, ou valeurs par phase additionn&eacute;es comme un total</td></tr><tr><td>&Eacute;nergie</td><td>&Eacute;nergie import&eacute;e et export&eacute;e cumul&eacute;e, parfois par tarif</td><td>Valeur 32 bits lue comme deux mots 16 bits, d'o&ugrave; un saut au rebouclage</td></tr><tr><td>Configuration</td><td>D&eacute;bit, parit&eacute;, p&eacute;riode de demande, constante d'impulsion</td><td>&Eacute;criture au mauvais registre et le compteur cesse de r&eacute;pondre</td></tr>
+      </tbody>
+    </table>
+
+    <p>L'ordre des mots m&eacute;rite d'&ecirc;tre dit clairement, car il provoque des erreurs silencieuses plut&ocirc;t que bruyantes. Si un compteur envoie une &eacute;nergie 32 bits sous forme de deux registres et que le ma&icirc;tre les assemble dans le mauvais ordre, le nombre n'est pas manifestement faux : il est plausible et d&eacute;rive. Le contr&ocirc;le consiste &agrave; comparer le total lu par registre avec l'affichage du compteur apr&egrave;s un intervalle connu. S'ils divergent, l'assemblage est faux ; s'ils concordent, la table est lue correctement.</p>
+
+    <h2>C&acirc;bler un segment RS485</h2>
+
+    <ul>
+      <li>Utilisez une seule paire torsad&eacute;e pour A et B, en cha&icirc;ne de proche en proche, jamais en &eacute;toile depuis un point unique.</li>
+      <li>Terminez les deux extr&eacute;mit&eacute;s physiques du segment et laissez les appareils interm&eacute;diaires non termin&eacute;s ; trop de terminaisons chargent le bus et r&eacute;duisent la port&eacute;e.</li>
+      <li>Reliez le blindage &agrave; une seule extr&eacute;mit&eacute;, afin qu'aucun courant de circulation ne puisse le parcourir.</li>
+      <li>&Eacute;loignez la paire des c&acirc;bles de contacteurs et de variateurs, et croisez les c&acirc;bles de puissance &agrave; angle droit lorsque c'est in&eacute;vitable.</li>
+      <li>Attribuez une adresse unique &agrave; chaque compteur avant l'installation et reportez-la sur le sch&eacute;ma d'armoire.</li>
+      <li>V&eacute;rifiez la convention de polarit&eacute; sur l'appareil r&eacute;el : certains rep&egrave;rent la paire A et B, d'autres D+ et D-, et une inversion produit simplement du silence.</li>
+    </ul>
+
+    <h2>Interrogation, mise &agrave; l'&eacute;chelle et qualit&eacute; des donn&eacute;es</h2>
+
+    <p>Un bus partag&eacute; par de nombreux compteurs est un probl&egrave;me de temps. Chaque requ&ecirc;te occupe la paire pendant la dur&eacute;e de la trame plus le temps de r&eacute;ponse du compteur, si bien qu'interroger trente compteurs chaque seconde sur un segment ne fonctionnera pas, quel que soit le d&eacute;bit. Interrogez l'&eacute;nergie cumul&eacute;e lentement &mdash; une fois par minute est g&eacute;n&eacute;reux &mdash; et les grandeurs instantan&eacute;es au rythme r&eacute;ellement utilis&eacute; par le tableau de bord. S&eacute;parer les cycles rapides et lents garde un segment r&eacute;actif sans ajouter de mat&eacute;riel.</p>
+
+    <p>La qualit&eacute; des donn&eacute;es est une discipline distincte de la pr&eacute;cision de mesure. Un compteur peut &ecirc;tre parfaitement exact et produire une tendance inutilisable si la couche d'interrogation enregistre un z&eacute;ro &agrave; chaque d&eacute;lai d&eacute;pass&eacute;, ou si les valeurs manquantes sont interpr&eacute;t&eacute;es comme une consommation nulle. Enregistrez les &eacute;checs de communication comme des &eacute;checs, marquez la derni&egrave;re valeur instantan&eacute;e comme p&eacute;rim&eacute;e, et ne laissez jamais une lacune du bus devenir une lacune du total d'&eacute;nergie sans mention explicite. Dans les applications proches de la facturation, c'est la diff&eacute;rence entre un dossier d&eacute;fendable et une contestation.</p>
+
+    <table>
+      <thead>
+        <tr><th>Question de choix</th><th>Compteur monophas&eacute;</th><th>Compteur triphas&eacute;</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Configuration d'alimentation</td><td>Une voie de tension et une voie de courant</td><td>Trois voies de tension, trois voies de courant, trois ou quatre fils</td></tr><tr><td>Montage typique</td><td>Rail DIN, un ou deux modules de large</td><td>Rail DIN, bo&icirc;tier plus large ou montage en armoire</td></tr><tr><td>Donn&eacute;es requises</td><td>&Eacute;nergie, puissance, tension, courant</td><td>Les m&ecirc;mes plus les valeurs par phase et le d&eacute;s&eacute;quilibre</td></tr><tr><td>Utilisation</td><td>Sous-comptage locatif, tableaux monophas&eacute;s, petites installations solaires</td><td>D&eacute;parts d'usine, machines triphas&eacute;es, tableaux tertiaires</td></tr>
+      </tbody>
+    </table>
+
+    <h2>O&ugrave; les compteurs Modbus trouvent leur place</h2>
+
+    <p>Le cas le plus net est le sous-comptage de locataires ou de services dans un b&acirc;timent : une rang&eacute;e de compteurs rail DIN sur un seul segment, une passerelle &agrave; l'extr&eacute;mit&eacute;, et une r&eacute;partition mensuelle qui ne d&eacute;pend plus d'un relev&eacute; manuel. Le deuxi&egrave;me cas est le suivi par &eacute;quipement en usine, o&ugrave; l'&eacute;nergie par machine alimente un programme d'efficacit&eacute; et o&ugrave; les compteurs s'int&egrave;grent aux armoires existantes. Le troisi&egrave;me est le solaire et le stockage, o&ugrave; le compteur rapporte importation, exportation et charge sur un bus que l'onduleur ou la passerelle parle d&eacute;j&agrave;.</p>
+
+    <p>Notre <a href="/products/energy-meter">gamme de compteurs d'&eacute;nergie</a> comprend des mod&egrave;les Modbus monophas&eacute;s et triphas&eacute;s. Le <a href="/products/energy-meter/din-rail-single-phase-modbus-electricity-meter-multi-rate-energy-meter-digital-kwh-meter-with-rs485.html">compteur Modbus monophas&eacute; rail DIN</a> est la solution compacte pour un tableau de distribution, tandis que le <a href="/products/energy-meter/din-rail-three-phase-modbus-electric-energy-meter-efficient-power-management-device.html">compteur Modbus triphas&eacute; rail DIN</a> couvre les d&eacute;parts et les machines. Les deux traitent le m&ecirc;me probl&egrave;me de mesure que celui d&eacute;crit dans notre <a href="/blog/what-is-wattmeter-fr">guide du wattm&egrave;tre</a>, avec la couche s&eacute;rie en plus pour faire sortir les nombres de l'armoire.</p>
+
+    <h2>Liste de contr&ocirc;le de mise en service</h2>
+
+    <ul>
+      <li>Confirmez que la tension d'alimentation du compteur est prise du bon c&ocirc;t&eacute; du circuit et que le compteur s'allume avant tout travail sur le bus.</li>
+      <li>R&eacute;glez adresse, d&eacute;bit et parit&eacute; au banc, pas dans une armoire sous tension, et notez-les.</li>
+      <li>V&eacute;rifiez le rapport et le sens du transformateur de courant ; un transformateur invers&eacute; donne une puissance n&eacute;gative qui ressemble &agrave; un d&eacute;faut de protocole.</li>
+      <li>Lisez un registre &agrave; la main et comparez-le &agrave; l'affichage du compteur avant d'&eacute;crire la logique d'interrogation.</li>
+      <li>&Eacute;tiquetez la paire aux deux extr&eacute;mit&eacute;s pour que le prochain intervenant ne l'inverse pas en recherche de panne.</li>
+      <li>Enregistrez une journ&eacute;e compl&egrave;te avant de faire confiance &agrave; une tendance, et v&eacute;rifiez que le total du jour correspond &agrave; la charge connue.</li>
+    </ul>
+
+    <h2>Questions fréquentes</h2>
+      <h3>&Agrave; quoi sert un compteur d'&eacute;nergie Modbus ?</h3>
+      <p>Il mesure et cumule l'&eacute;nergie &eacute;lectrique et expose les mesures sur un bus RS485 Modbus RTU afin qu'un automate, une passerelle ou une gestion technique les lise sans passer par l'armoire.</p>
+      <h3>Tous les compteurs Modbus partagent-ils la m&ecirc;me table de registres ?</h3>
+      <p>Non. Les num&eacute;ros, unit&eacute;s, facteurs d'&eacute;chelle et ordre des octets sont d&eacute;finis par la documentation de chaque fabricant. Une table d'une marque ne se transpose pas, et une valeur doit toujours &ecirc;tre interpr&eacute;t&eacute;e avec l'&eacute;chelle d&eacute;clar&eacute;e pour ce mod&egrave;le.</p>
+      <h3>Pourquoi mon compteur ne r&eacute;pond-il pas sur le bus ?</h3>
+      <p>Les causes habituelles sont une adresse d'esclave en double, un d&eacute;bit ou une parit&eacute; diff&eacute;rents, une polarit&eacute; A et B invers&eacute;e, une terminaison absente &agrave; l'extr&eacute;mit&eacute;, ou une requ&ecirc;te adress&eacute;e &agrave; la mauvaise zone de registres.</p>
+      <h3>Combien de compteurs peuvent partager un segment RS485 ?</h3>
+      <p>La limite d&eacute;pend du driver, du c&acirc;ble et du rythme d'interrogation plus que d'un nombre unique. En pratique, quelques dizaines de compteurs sur un segment correctement termin&eacute; sont normaux si le cycle d'interrogation est planifi&eacute;.</p>
+      <h3>Un compteur Modbus peut-il remonter puissance et &eacute;nergie ?</h3>
+      <p>Oui. La table expose normalement les grandeurs instantan&eacute;es comme la tension, le courant, la puissance et le facteur de puissance, en plus de l'&eacute;nergie import&eacute;e et export&eacute;e cumul&eacute;e.</p>
+      <h3>Un compteur Modbus convient-il &agrave; la facturation ?</h3>
+      <p>Cela d&eacute;pend de la classe de pr&eacute;cision exig&eacute;e par l'application et des r&egrave;gles locales applicables aux instruments de facturation. Lorsque la mesure sert &agrave; une r&eacute;partition interne plut&ocirc;t qu'&agrave; une facturation r&eacute;glement&eacute;e, le compteur Modbus est un choix courant et pratique.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous pr&eacute;parez un segment de comptage Modbus ?</h2>
+    <p>Indiquez le nombre de compteurs, la configuration d'alimentation de chacun et la passerelle pr&eacute;vue pour les interroger. Nous confirmerons les adresses, le c&acirc;blage et les groupes de registres utiles avant la commande.</p>
+    <a class="btn btn-primary" href="/contact">Parler &agrave; nos ing&eacute;nieurs</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

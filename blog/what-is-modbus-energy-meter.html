@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/what-is-modbus-energy-meter/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Modbus Energy Meter: RS485 Registers Explained | Yomin Electric</title>
+<meta name="description" content="A Modbus energy meter puts a metering engine and an RS485 Modbus RTU port in one DIN rail housing. See how the bus is addressed, what the register map exposes, how to wire A and B, and how to avoid polling errors.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Is Modbus Energy Meter: RS485 Registers Explained | Yomin Electric">
+<meta property="og:description" content="A Modbus energy meter puts a metering engine and an RS485 Modbus RTU port in one DIN rail housing. See how the bus is addressed, what the register map exposes, how to wire A and B, and how to avoid polling errors.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-modbus-energy-meter">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What Is Modbus Energy Meter: RS485 Registers Explained",
+      "description": "A Modbus energy meter puts a metering engine and an RS485 Modbus RTU port in one DIN rail housing. See how the bus is addressed, what the register map exposes, how to wire A and B, and how to avoid polling errors.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-modbus-energy-meter/hero.png",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-modbus-energy-meter"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Modbus energy meter used for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It measures and accumulates electrical energy and exposes the measurements over an RS485 Modbus RTU bus so a controller, gateway or building management system can read them without visiting the panel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all Modbus meters use the same register map?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Register numbers, units, scaling factors and byte order are defined by each manufacturer's documentation. A map from one brand cannot be assumed to work on another, and a value must always be interpreted using the scale declared for that model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my meter not respond on the bus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The usual causes are a duplicate slave address, a baud rate or parity mismatch, reversed A and B polarity, missing termination at the far end, or a request sent to the wrong register area such as reading input registers when the data sits in holding registers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many meters can share one RS485 segment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The limit is set by the driver, the cable and the polling rate rather than by a single number. In practice a few dozen meters on one properly terminated segment is normal, provided the poll cycle is planned so that every device gets its turn."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a Modbus meter report both power and energy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The register map normally exposes instantaneous quantities such as voltage, current, power and power factor alongside accumulated import and export energy, which is why one device can serve both a live dashboard and a monthly allocation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a Modbus meter suitable for billing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Suitability depends on the accuracy class required by the application and on the local rules that govern billing instruments. Where the measurement is used for internal allocation rather than regulated billing, a Modbus meter is a practical and common choice."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>What Is Modbus Energy Meter</span></div>
+    <span class="bh-tag">Smart Metering</span>
+    <h1 class="bh-title">What Is Modbus Energy Meter: RS485 Registers Explained</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 1, 2026</span>
+      <span class="divider"></span>
+      <span>9 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-modbus-energy-meter/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/what-is-modbus-energy-meter/hero.png" alt="YOMIN DIN rail Modbus energy meter with RS485 terminals for serial communication" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>A Modbus energy meter is an energy meter whose measurements can be read digitally by another device over a two-wire serial bus. The metering engine measures voltage and current and accumulates kilowatt-hours exactly as a conventional meter does; the addition is a communications port, almost always RS485 carrying the Modbus RTU protocol, which exposes those measurements as numbered registers that a controller can poll.</p>
+
+    <p>That single addition changes the economics of metering. A meter with a communications port can be read from a building management system, a factory energy dashboard or a solar monitoring gateway without anyone walking to the panel, and dozens of meters can share one pair of wires. This article explains what the meter measures, how the bus is addressed, what a register map actually contains, how to wire it so it works the first time, and which selections decide whether a project succeeds.</p>
+
+    <h2>What the Modbus layer adds to a meter</h2>
+
+    <p>The measuring hardware and the communications hardware solve different problems. Measurement is about accuracy, range and stability over years; communication is about addressing, timing and data format. A Modbus energy meter is not a better meter than a pulse-output meter in metrological terms — it is a meter that produces numbers a computer can consume directly, with the units and scaling already defined rather than inferred from a pulse count.</p>
+
+    <p>The practical gain is that a serial bus carries many quantities over the same two wires. A pulse output gives one number per pulse and nothing else; a Modbus register map gives voltage per phase, current per phase, active power, reactive power, power factor, frequency and accumulated energy, and it gives them on demand. The cost is complexity: a bus has addresses, timing, termination and a data model, and each of those can be got wrong in ways that look like a dead meter.</p>
+
+    <table>
+      <thead>
+        <tr><th>Interface</th><th>Wiring</th><th>What you get</th><th>Best fit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pulse output</td><td>Two wires per quantity</td><td>One accumulated count per pulse</td><td>Simple totalising into an existing logger</td></tr><tr><td>RS485 Modbus RTU</td><td>One twisted pair shared by many meters</td><td>Full register map, polled on demand</td><td>Submetering, panels, building management systems</td></tr><tr><td>Modbus TCP over Ethernet</td><td>Network cabling and switches</td><td>Same data model over TCP</td><td>Sites with structured cabling and an IP network</td></tr><tr><td>Wireless mesh or LoRa</td><td>No cabling between meters</td><td>Register subset pushed periodically</td><td>Retrofit where cabling is impractical</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How the bus is addressed</h2>
+
+    <p>Modbus RTU is a master-and-slave protocol. One master — a gateway, a PLC or a data logger — sends a request containing a slave address, a function code and a register reference, and only the meter holding that address replies. Every meter on the same pair of wires must have a unique address, normally set in the configuration menu or with DIP switches. Two meters sharing an address is the single most common commissioning fault: both reply, the responses collide, and the master reports a communication error against a meter that is working perfectly.</p>
+
+    <p>Baud rate, parity and stop bits must also match on every device, because the master sends one stream of characters to all of them. The function code decides what is being asked: reading holding registers returns configuration and often the live measurement block, while reading input registers returns a measurement-only block. The distinction matters when a device answers a read of one area but not the other, which is a data model problem rather than a wiring problem.</p>
+
+    <h2>What a register map contains</h2>
+
+    <p>A register is a 16-bit word. Because most electrical quantities need more range or a fractional part, meters combine two registers into a 32-bit value and define the byte order and the scaling factor in their documentation. That documentation is the contract: the same register number can mean a different quantity, a different unit and a different scale on a different manufacturer's meter. Never assume a map transfers between brands, and never assume a value is in watts just because the label says power — it may be in units of 0.1 kW, and a factor-of-ten error in a dashboard is usually exactly that.</p>
+
+    <table>
+      <thead>
+        <tr><th>Register group</th><th>Typical quantities</th><th>Where the error appears</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Identity</td><td>Slave address, model, firmware</td><td>Wrong device answering after a clone or replacement</td></tr><tr><td>Instantaneous</td><td>Voltage, current, active and reactive power, power factor, frequency</td><td>Scaling applied twice, or per-phase values summed as if total</td></tr><tr><td>Energy</td><td>Accumulated import and export energy, sometimes per tariff</td><td>32-bit value read as two independent 16-bit words, producing a jump at rollover</td></tr><tr><td>Configuration</td><td>Baud rate, parity, demand period, pulse constant</td><td>Written to the wrong register and the meter stops answering</td></tr>
+      </tbody>
+    </table>
+
+    <p>Word order is worth stating plainly because it causes silent errors rather than loud ones. If a meter sends a 32-bit energy value as two registers and the master assembles them in the wrong order, the number is not obviously wrong — it is plausible and drifting. The check is to compare a register-read total against the meter's own display after a known interval. If they diverge, the assembly is wrong; if they agree, the map is being read correctly.</p>
+
+    <h2>Wiring an RS485 segment</h2>
+
+    <ul>
+      <li>Use one twisted pair for A and B, daisy-chained from device to device, never star-wired from a single point.</li>
+      <li>Terminate the two physical ends of the segment and leave intermediate devices unterminated; too many terminators loads the bus and shortens reach.</li>
+      <li>Bond the shield at one end only, so that circulating current cannot flow along it.</li>
+      <li>Keep the pair away from contactor and variable-speed-drive cabling, and cross power cables at right angles where they must cross.</li>
+      <li>Give every meter a unique address before it is installed, and record the address on the panel schedule so the next technician does not have to guess.</li>
+      <li>Confirm polarity convention on the actual device: some meters label the pair A and B, others label it D+ and D-, and swapping them simply produces silence.</li>
+    </ul>
+
+    <h2>Polling, scaling and data quality</h2>
+
+    <p>A bus shared by many meters is a timing problem. Each request occupies the pair for the duration of the frame plus the meter's response time, so polling thirty meters every second over one segment will not work regardless of the baud rate. Poll accumulated energy slowly — once a minute is generous — and poll instantaneous values at whatever rate the dashboard actually uses. Splitting the fast and slow data into separate poll cycles keeps a segment responsive without adding hardware.</p>
+
+    <p>Data quality is a separate discipline from measurement accuracy. A meter can be perfectly accurate and still produce a useless trend if the polling layer records a zero whenever a request times out, or if missing values are interpreted as zero consumption. Record communication failures as failures, keep the last good instantaneous value flagged as stale, and never let a gap in the bus become a gap in the energy total without an explicit note. In billing-adjacent applications this is the difference between a defensible record and an argument.</p>
+
+    <table>
+      <thead>
+        <tr><th>Selection question</th><th>Single-phase meter</th><th>Three-phase meter</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Supply configuration</td><td>One voltage channel and one current channel</td><td>Three voltage channels, three current channels, three or four wire</td></tr><tr><td>Typical mounting</td><td>DIN rail, one or two modules wide</td><td>DIN rail, wider housing or panel mount</td></tr><tr><td>Data required</td><td>Energy, power, voltage, current</td><td>The same plus per-phase values and phase imbalance</td></tr><tr><td>Where it is used</td><td>Tenant submetering, single-phase distribution boards, small solar installations</td><td>Factory feeders, three-phase machines, commercial distribution boards</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Where Modbus meters fit in a real installation</h2>
+
+    <p>The clearest case is tenant or department submetering inside one building: a row of DIN rail meters on a single segment, one gateway at the end, and a monthly allocation that no longer depends on someone reading dials. The second case is equipment-level monitoring in a factory, where per-machine energy is the input to a efficiency programme and the meters sit inside existing panels. The third is solar and storage, where the meter reports import, export and load on a bus that the inverter or gateway already speaks.</p>
+
+    <p>Our <a href="/products/energy-meter">energy meter range</a> includes Modbus units in both single-phase and three-phase form. The <a href="/products/energy-meter/din-rail-single-phase-modbus-electricity-meter-multi-rate-energy-meter-digital-kwh-meter-with-rs485.html">DIN rail single-phase Modbus electricity meter</a> is the compact case for a distribution board, while the <a href="/products/energy-meter/din-rail-three-phase-modbus-electric-energy-meter-efficient-power-management-device.html">DIN rail three-phase Modbus energy meter</a> covers feeders and machines. Both are the same measurement problem described in our <a href="/blog/what-is-wattmeter">wattmeter explainer</a>, with the serial layer added so the numbers can leave the panel.</p>
+
+    <h2>A short commissioning checklist</h2>
+
+    <ul>
+      <li>Confirm the meter's supply voltage is taken from the correct side of the circuit and that the meter powers up before any bus work begins.</li>
+      <li>Set address, baud rate and parity on the bench, not on a live panel, and record them.</li>
+      <li>Verify current transformer ratio and direction; a reversed transformer gives a negative power reading that looks like a protocol fault.</li>
+      <li>Read one register by hand and compare it with the meter display before writing any polling logic.</li>
+      <li>Label the pair at both ends so the next person does not reverse it while fault-finding.</li>
+      <li>Log one full day before trusting a trend, and check that the total for the day is consistent with the load you know is connected.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+      <h3>What is a Modbus energy meter used for?</h3>
+      <p>It measures and accumulates electrical energy and exposes the measurements over an RS485 Modbus RTU bus so a controller, gateway or building management system can read them without visiting the panel.</p>
+      <h3>Do all Modbus meters use the same register map?</h3>
+      <p>No. Register numbers, units, scaling factors and byte order are defined by each manufacturer's documentation. A map from one brand cannot be assumed to work on another, and a value must always be interpreted using the scale declared for that model.</p>
+      <h3>Why does my meter not respond on the bus?</h3>
+      <p>The usual causes are a duplicate slave address, a baud rate or parity mismatch, reversed A and B polarity, missing termination at the far end, or a request sent to the wrong register area such as reading input registers when the data sits in holding registers.</p>
+      <h3>How many meters can share one RS485 segment?</h3>
+      <p>The limit is set by the driver, the cable and the polling rate rather than by a single number. In practice a few dozen meters on one properly terminated segment is normal, provided the poll cycle is planned so that every device gets its turn.</p>
+      <h3>Can a Modbus meter report both power and energy?</h3>
+      <p>Yes. The register map normally exposes instantaneous quantities such as voltage, current, power and power factor alongside accumulated import and export energy, which is why one device can serve both a live dashboard and a monthly allocation.</p>
+      <h3>Is a Modbus meter suitable for billing?</h3>
+      <p>Suitability depends on the accuracy class required by the application and on the local rules that govern billing instruments. Where the measurement is used for internal allocation rather than regulated billing, a Modbus meter is a practical and common choice.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Planning a Modbus metering segment?</h2>
+    <p>Send the number of meters, the supply configuration per meter and the gateway you intend to poll them with. We will confirm addresses, wiring and the register groups you need before the order is placed.</p>
+    <a class="btn btn-primary" href="/contact">Talk to our engineers</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
