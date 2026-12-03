@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/how-to-install-a-voltage-stabilizer/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo instalar un estabilizador de tensión: cálculo y cableado</title>
+<meta name="description" content="Instalación de un estabilizador de tensión monofásico o trifásico paso a paso: estudio de carga, potencia, sección de cable, cableado de entrada y salida, puesta a tierra, bypass y puesta en marcha.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo instalar un estabilizador de tensión: cálculo y cableado">
+<meta property="og:description" content="Instalación de un estabilizador de tensión monofásico o trifásico paso a paso: estudio de carga, potencia, sección de cable, cableado de entrada y salida, puesta a tierra, bypass y puesta en marcha.">
+<meta property="og:url" content="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer-es">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/how-to-install-a-voltage-stabilizer/card.png">
+<meta property="og:site_name" content="Yomin Electric">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo instalar un estabilizador de tensión: cálculo y cableado">
+<meta name="twitter:description" content="Instalación de un estabilizador de tensión monofásico o trifásico paso a paso: estudio de carga, potencia, sección de cable, cableado de entrada y salida, puesta a tierra, bypass y puesta en marcha.">
+<meta name="twitter:image" content="https://www.yominelectric.com/assets/images/blog/how-to-install-a-voltage-stabilizer/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Cómo instalar un estabilizador de tensión: cálculo y cableado",
+      "description": "Instalación de un estabilizador de tensión monofásico o trifásico paso a paso: estudio de carga, potencia, sección de cable, cableado de entrada y salida, puesta a tierra, bypass y puesta en marcha.",
+      "image": "https://www.yominelectric.com/assets/images/blog/how-to-install-a-voltage-stabilizer/hero.png",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/how-to-install-a-voltage-stabilizer-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo instalar yo mismo un estabilizador de tensión?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo si es electricista cualificado y trabaja según el reglamento local. El equipo se conecta a la instalación fija aguas arriba de las cargas, así que la intervención implica aislamiento, puesta a tierra y coordinación de protecciones. Invertir entrada y salida destruye el equipo de inmediato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde se coloca el estabilizador, antes o después del interruptor general?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Después del seccionador principal y antes de las cargas protegidas, para que todo lo de aguas abajo quede corregido. Nunca debe instalarse del lado de la red, antes del contador."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué dispara mi estabilizador cuando arranca el aire acondicionado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Casi con seguridad está calculado con la corriente nominal y no con la de arranque. Un compresor consume varias veces su corriente nominal durante unos segundos: hace falta margen para esa punta o un arrancador suave en el circuito."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Cotización</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Estabilizadores de tensión</span></div>
+    <span class="bh-tag">Guías de instalación</span>
+    <h1 class="bh-title">Cómo instalar un estabilizador de tensión: cálculo y cableado</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Equipo técnico ET</strong>
+      <span class="divider"></span>
+      <span>3 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>10 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/how-to-install-a-voltage-stabilizer/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/how-to-install-a-voltage-stabilizer/hero.png" alt="Estabilizador de tensión automático monofásico con display digital y tapa de bornes, listo para montaje mural junto a un cuadro" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>Un estabilizador de tensión vale lo que vale su instalación. El equipo puede mantener la salida dentro de una fracción de punto porcentual y aun así no proteger nada si se dimensiona con el dato equivocado, si se cablea la entrada a la salida al revés o si se pone en marcha sin comprobar qué ocurre cuando la red baja. Esta guía sigue la secuencia que evita esos fallos: estudiar la carga, elegir la potencia, dimensionar cable y protección, cablear correctamente y después demostrarlo con carga.</p>
+    <p>Es un trabajo de instalación eléctrica convencional, pero debe ejecutarlo un electricista cualificado según el reglamento local. Aísle y verifique la ausencia de tensión antes de tocar bornes, y no ponga nunca en servicio con la envolvente abierta y la alimentación presente.</p>
+
+    <h2>Paso 1 &mdash; Estudiar la carga, no la lista de aparatos</h2>
+    <p>Parta de la potencia total conectada en voltiamperios y después busque las cargas que se comportan mal. Las cargas resistivas, como calefacción e iluminación incandescente, consumen una corriente estable. Las cargas con motor &mdash; compresores, bombas, máquinas de taller &mdash; consumen varias veces su corriente nominal durante un instante. Un estabilizador calculado solo con la corriente nominal disparará, oscilará entre tomas o se calentará cada vez que arranque un compresor.</p>
+    <p>Dos preguntas resuelven casi todo el dimensionado: cuál es la carga simultánea, y no la suma de todas las placas de características, y cuál es la mayor punta de arranque que verá el equipo. La diversidad es normal en una vivienda y rara en un taller donde todas las máquinas pueden funcionar a la vez.</p>
+    <table>
+      <thead>
+        <tr><th>Tipo de carga</th><th>Comportamiento a considerar</th><th>Qué comprobar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Iluminación y calefacción</td><td>Corriente resistiva estable</td><td>Potencia total y corriente de irrupción de drivers LED</td></tr>
+        <tr><td>Aire acondicionado, nevera, bomba</td><td>Corriente de arranque alta durante segundos</td><td>La mayor punta de un motor y si dos pueden arrancar juntos</td></tr>
+        <tr><td>Máquina de taller, soldadura</td><td>Corriente cíclica y muy variable</td><td>Ciclo de trabajo y peor carga simultánea</td></tr>
+        <tr><td>Informática y control</td><td>Sensible al tiempo de transferencia y a la forma de onda</td><td>Si basta el estabilizador o hace falta un SAI</td></tr>
+      </tbody>
+    </table>
+    <p>El cálculo de potencia se detalla en nuestras guías de selección y en el <a href="/products/voltage-stabilizer-regulator">catálogo de estabilizadores</a>. Léalo antes de pedir: un equipo corto no es un problema de garantía, es un error de diseño que aparece como disparos repetidos.</p>
+
+    <h2>Paso 2 &mdash; Elegir la posición en el circuito</h2>
+    <p>El estabilizador va aguas abajo del seccionador principal y aguas arriba de las cargas que protege. Corrige la tensión que ve en su propia entrada, así que lo conectado antes queda sin proteger y lo conectado después queda corregido. En la práctica: un equipo por cuadro, o uno por máquina sensible cuando el resto de la instalación tolera la red tal cual.</p>
+    <ul>
+      <li><strong>Protección de toda la instalación:</strong> después del interruptor general, alimentando el cuadro. Toda la carga del cuadro debe caber en la potencia.</li>
+      <li><strong>Protección dedicada:</strong> un equipo por máquina o por aire acondicionado. Más pequeño, más barato, y el fallo de uno no deja el edificio sin suministro.</li>
+      <li><strong>Nunca del lado de la red:</strong> un estabilizador no corrige la red, y colocarlo antes del contador es ineficaz para los demás abonados y normalmente no conforme.</li>
+    </ul>
+    <p>Respete el espacio de ventilación indicado en cada cara y no encierre el equipo en un armario cerrado. Un estabilizador disipa calor en proporción a cuánto tiene que corregir: una instalación con tensión persistentemente baja se calienta más que una estable. Los modelos de pared se fijan a una estructura portante, nunca solo a un tabique.</p>
+
+    <h2>Paso 3 &mdash; Dimensionar el cable de entrada y la protección</h2>
+    <p>La corriente de entrada es la potencia en VA dividida por la tensión mínima de entrada admitida, no por la nominal. Ese es el dato que sorprende: un equipo con margen amplio de entrada consume más corriente en el extremo inferior de ese margen, y cable y protección deben dimensionarse para el peor caso.</p>
+    <ul>
+      <li>Calcule la corriente de entrada a la tensión mínima especificada.</li>
+      <li>Elija el conductor para esa corriente aplicando las reducciones por forma de instalación, agrupamiento y temperatura ambiente &mdash; el <a href="/blog/cable-size-calculator-guide-es">método de cálculo de cables</a> detalla la cadena.</li>
+      <li>Use una protección por encima de la corriente de entrada calculada y por debajo de la capacidad del cable, de modo que el cable quede protegido.</li>
+      <li>Separe físicamente los conductores de entrada y de salida e identifíquelos con colores distintos o etiquetas permanentes en ambos extremos.</li>
+    </ul>
+    <p>Con carga de motor, verifique la curva de la protección con la corriente de arranque y no con la nominal. Un equipo que dispara en cada arranque del compresor será puenteado por el cliente en una semana, lo que anula el sentido de la instalación.</p>
+
+    <h2>Paso 4 &mdash; Cablear entrada, salida y tierra en ese orden</h2>
+    <p>Los bornes de un estabilizador no son intercambiables. Los de entrada reciben el suministro, los de salida alimentan la carga y, en equipos trifásicos, el orden de fases y el neutro importan. Invertir entrada y salida es el error más frecuente en estos equipos y suele destruirlos en la primera puesta en tensión sin indicación útil.</p>
+    <ul>
+      <li><strong>Aísle</strong> el suministro, bloquee y verifique ausencia de tensión en los bornes.</li>
+      <li><strong>Conecte primero la tierra</strong> al espárrago del equipo, con conductor dimensionado según el suministro.</li>
+      <li><strong>Conecte la entrada</strong> a los bornes marcados: fase o fases, neutro y tierra. Compruebe el marcado en el equipo, no en el cableado del instalador anterior.</li>
+      <li><strong>Conecte la salida</strong> a los bornes marcados y después al lado de carga del cuadro o del circuito dedicado.</li>
+      <li><strong>Apriete cada borne</strong> al par indicado en el manual y anótelo. Los bornes flojos son la segunda causa de fallo prematuro después de la inversión.</li>
+    </ul>
+    <p>En equipos trifásicos de cuatro hilos, el neutro debe conectarse de forma sólida y no cortarse nunca por separado de las fases. Un neutro flotante en un estabilizador de servo o de relés hace que las tensiones de fase se alejen mucho del margen de corrección y puede dañar la carga aunque el equipo funcione correctamente.</p>
+
+    <h2>Paso 5 &mdash; Prever un bypass para mantenimiento</h2>
+    <p>Todo estabilizador debe poder mantenerse sin dejar el edificio sin suministro. Un bypass manual &mdash; conmutador o pareja de interruptores enclavados &mdash; permite alimentar la carga con red directa mientras el equipo queda aislado. Documente el procedimiento y rotule el mando: quien lo necesite estará bajo presión.</p>
+    <p>Si la instalación no tolera red directa ni un instante, la respuesta no es un estabilizador mayor: es un SAI aguas abajo, dimensionado para la autonomía que la carga necesita.</p>
+
+    <h2>Paso 6 &mdash; Poner en marcha con carga, no en vacío</h2>
+    <p>Una comprobación de salida en vacío no demuestra casi nada: el equipo se queda en la tensión nominal sin alimentar nada, siendo incapaz de mantenerla con corriente. Proceda por etapas:</p>
+    <ul>
+      <li>Con la carga aislada, energice y confirme que la salida mostrada está dentro de la banda esperada.</li>
+      <li>Alimente una carga pequeña y observe la salida mantenerse mientras el equipo corrige: en un servo se mueve el motor; en un equipo de relés se oyen escalonar las tomas.</li>
+      <li>Añada carga por etapas hasta la carga de servicio, comprobando tensión de salida y temperatura del equipo.</li>
+      <li>Si la alimentación es regulable o hay grupo electrógeno, pruebe en el extremo inferior del margen de entrada: ahí es donde el equipo trabaja más.</li>
+      <li>Anote tensión de entrada, tensión de salida y corriente de carga en cada etapa. Ese registro demuestra la instalación y será lo que se pida en una discusión de garantía.</li>
+    </ul>
+    <p>Por último, revise las protecciones: los umbrales de corte por subtensión y sobretensión deben proteger la carga, no copiar el margen de corrección del equipo. Si la red sale del margen corregible, el equipo debe desconectar en lugar de dejar pasar una tensión incorrecta.</p>
+
+    <h2>Errores de instalación frecuentes</h2>
+    <table>
+      <thead>
+        <tr><th>Error</th><th>Consecuencia</th><th>Corrección</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Entrada y salida invertidas</td><td>Equipo destruido en la primera puesta en tensión</td><td>Identificar y rotular ambos lados antes de conectar</td></tr>
+        <tr><td>Potencia calculada con corriente nominal</td><td>Dispara al arrancar, las tomas oscilan</td><td>Dimensionar con la mayor punta de arranque y margen</td></tr>
+        <tr><td>Sin espacio de ventilación</td><td>Corte térmico en corrección sostenida</td><td>Respetar el espacio del manual y no encajonar</td></tr>
+        <tr><td>Neutro cortado o flotante</td><td>Tensiones de salida desviadas y carga dañada</td><td>Neutro sólido, nunca cortado por separado</td></tr>
+        <tr><td>Sin bypass</td><td>Edificio sin suministro por un mantenimiento rutinario</td><td>Instalar conmutador o interruptores enclavados</td></tr>
+        <tr><td>Puesta en marcha en vacío</td><td>El fallo aparece solo con la instalación en tensión</td><td>Subir la carga por etapas y registrar lecturas</td></tr>
+      </tbody>
+    </table>
+
+    <h2>La gama YOMIN</h2>
+    <p>YOMIN fabrica estabilizadores para uso doméstico, comercial y de taller, en tecnología de relés, servomotor y trifásica. Ejemplos de catálogo que encajan con la instalación descrita:</p>
+    <ul>
+      <li><strong>ym-0003 &mdash; Single Phase TND SVC 10Kw 15KVA 20KVA Copper Servo Motor 110V 230V Automatic Voltage Regulator Stabilizer.</strong> Corrección por servo para una vivienda completa o un cuadro de taller pequeño.</li>
+      <li><strong>ym-0006 &mdash; Servo Motor Control Single Phase Ac Home Stabilizer Voltage Regulator for Refrigerator Air Conditioner.</strong> Protección dedicada a cargas con compresor, donde la punta de arranque fija la potencia.</li>
+      <li><strong>ym-0002 &mdash; 4SVC TNS Series Home Use Fully Automatic Electric AVR Three Phase Voltage Stabilizers LED Display DC AC Current 50Hz Frequency.</strong> Corrección trifásica de cuatro hilos para el cuadro de un edificio.</li>
+    </ul>
+    <p>Las páginas de catálogo son <a href="/products/voltage-stabilizer-regulator">estabilizadores y reguladores de tensión</a>. Los equipos se producen bajo un sistema de calidad ISO 9001.</p>
+
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Necesita la potencia correcta para su instalación?</h2>
+    <p>Indique el margen de tensión de suministro, la carga total en VA y el motor más grande que debe arrancar. Confirmaremos el tipo y la potencia adecuados, en monofásico o trifásico.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <p style="margin-top:14px"><a href="https://wa.me/8619016543301" rel="noopener">WhatsApp: +86 190 1654 3301</a></p>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
