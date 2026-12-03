@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu'est-ce qu'un disjoncteur DC (DC MCB) : signification de MCB | Yomin Electric</title>
+<meta name="description" content="Un DC MCB est un disjoncteur miniature conçu pour couper du courant continu, où l'arc ne s'éteint pas seul. Signification de MCB, calibres en pôles et en tension, et place du dispositif dans une chaîne PV.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-dc-mcb/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-dc-mcb-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-dc-mcb">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-dc-mcb-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-dc-mcb-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-dc-mcb-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-dc-mcb">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu'est-ce qu'un disjoncteur DC : ce que signifie MCB et bases du courant continu",
+      "description": "Un DC MCB est un disjoncteur miniature conçu pour couper du courant continu, où l'arc ne s'éteint pas seul. Signification de MCB, calibres en pôles et en tension, et place du dispositif dans une chaîne PV.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-dc-mcb/hero.png",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-dc-mcb-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que signifie MCB ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCB signifie miniature circuit breaker, soit disjoncteur miniature : un appareil modulaire sur rail qui se manœuvre à la main, supporte le courant en permanence et s'ouvre automatiquement en surcharge ou en court-circuit. Le terme miniature renvoie au format et à la famille normative, non à une capacité réduite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que signifie DC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DC signifie direct current, courant continu : une alimentation dont le courant circule dans un seul sens et ne s'inverse pas. Un DC MCB est donc un disjoncteur miniature calibré et essayé pour couper le courant d'une alimentation continue, comme une chaîne photovoltaïque ou un départ de batterie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on utiliser un disjoncteur AC sur un circuit continu ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Un disjoncteur AC compte sur le passage par zéro du courant pour éteindre l'arc, et un circuit continu ne procure jamais cet instant. Un appareil DC possède une chambre de coupure conçue pour un arc entretenu, et ses calibres continus sont distincts et généralement inférieurs à ses calibres alternatifs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de pôles faut-il pour une chaîne solaire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Autant que nécessaire pour atteindre la tension de chaîne selon le raccordement prescrit par le fabricant, ce qui explique que les chaînes à 1000 V continu soient protégées par des appareils multipolaires. Le nombre de pôles, le schéma de raccordement et la tension continue obtenue se lisent ensemble."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre un DC MCB et un sectionneur DC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le MCB s'ouvre automatiquement quand le courant dépasse son calibre ; le sectionneur est un interrupteur qui procure une coupure visible pour la maintenance et ne déclenche pas en surcharge. Une installation PV a normalement besoin des deux, à des points différents de la chaîne."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que doit contenir le bon de commande d'un DC MCB ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La tension continue du système, y compris la tension à vide par matin froid, le courant permanent et de court-circuit de la chaîne ou du départ, le nombre de pôles et leur disposition, le pouvoir de coupure continu, la courbe de déclenchement, le repérage de polarité, ainsi que l'enveloppe et les conditions ambiantes."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+    <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>DC MCB</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Qu'est-ce qu'un disjoncteur DC : ce que signifie MCB et bases du courant continu</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Équipe technique ET</strong>
+      <span class="divider"></span>
+      <span>3 décembre 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lecture</span>
+    </div>
+  </section>
+    <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-dc-mcb/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/what-is-dc-mcb/hero.png" alt="Disjoncteurs miniatures DC YOMIN pour protection de chaînes photovoltaïques, multipolaires, sur rail" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+    <p>Un DC MCB est un disjoncteur miniature conçu pour établir et couper du courant continu, où le courant ne repasse jamais par zéro et n'aide donc pas à éteindre l'arc. La signification de MCB est miniature circuit breaker, soit disjoncteur miniature ; DC signifie direct current, courant continu. Réunis, les deux termes désignent un appareil modulaire de protection contre les surintensités, prévu pour un circuit dont le courant circule dans un seul sens &mdash; le côté continu d'un champ photovoltaïque, un départ de batterie, un bus continu &mdash; et non pour les alimentations alternatives autour desquelles sont conçus les disjoncteurs de bâtiment ordinaires.</p>
+
+    <p>La distinction mérite un article entier parce qu'un disjoncteur DC n'est pas un disjoncteur AC avec une autre étiquette. La physique de la coupure change, le mode de calibrage change, et un appareil qui protège parfaitement un circuit en 230&nbsp;V alternatif peut échouer à éliminer un défaut sous quelques centaines de volts continus. C'est précisément pour cette raison que les disjoncteurs DC sont spécifiés séparément.</p>
+
+    <h2>Signification de MCB, et ce que les lettres promettent</h2>
+    <p>Disjoncteur miniature décrit trois fonctions dans un même boîtier : c'est un interrupteur qui s'ouvre à la main, il supporte le courant en permanence sans déclencher intempestivement, et il s'ouvre automatiquement en surcharge ou en court-circuit. Le terme miniature renvoie à la taille et à la famille normative &mdash; un appareil modulaire qui se clipse sur un rail, par opposition à un disjoncteur boîtier moulé ou à un disjoncteur à air.</p>
+    <p>DC, courant continu, décrit l'alimentation : un courant qui ne s'inverse pas. Ce seul fait sépare un DC MCB de l'appareil alternatif voisin sur le même rail, et c'est la raison pour laquelle les deux ne sont pas interchangeables même lorsque les valeurs de courant et de tension semblent compatibles.</p>
+
+    <h2>Pourquoi un DC MCB n'est pas un MCB AC</h2>
+    <p>Un disjoncteur AC compte sur le passage du courant par zéro deux fois par cycle. À cet instant l'arc perd brièvement sa source d'énergie et, aidé par une chambre de coupure courte, s'éteint. Un circuit continu n'offre jamais cet instant : l'arc s'entretient tant que le courant circule, et un appareil DC doit donc l'étirer, le refroidir et le diviser délibérément.</p>
+    <table>
+      <thead>
+        <tr><th></th><th>MCB AC</th><th>MCB DC</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Extinction de l'arc</td><td>Repose sur le zéro naturel du courant</td><td>Doit forcer l'arc à s'allonger et refroidir ; chambre de coupure spécifique DC</td></tr>
+        <tr><td>Polarité</td><td>Non critique pour la coupure</td><td>Bornes sensibles à la polarité sur de nombreux modèles ; une inversion peut neutraliser le contrôle de l'arc</td></tr>
+        <tr><td>Calibre en tension</td><td>Exprimé en alternatif, souvent 230/400&nbsp;V</td><td>Exprimé en continu, pour une tension et une configuration de pôles données</td></tr>
+        <tr><td>Mise en série des pôles</td><td>Rarement utilisée comme technique de calibrage</td><td>Courante : les pôles en série partagent la tension d'arc et élèvent la tension de coupure utilisable</td></tr>
+        <tr><td>Emploi typique</td><td>Tableaux de distribution, circuits terminaux</td><td>Coffrets de chaînes PV, distribution continue et batteries, entrées d'onduleur</td></tr>
+      </tbody>
+    </table>
+    <p>L'avertissement pratique qui en découle : ne prélevez jamais un disjoncteur AC largement calibré en alternatif pour l'installer sur un circuit continu en supposant que la marge couvre le continu. Le pouvoir de coupure en continu est un calibre distinct, essayé séparément, et il est généralement bien inférieur au chiffre alternatif du même appareil.</p>
+
+    <h2>Pôles, tension et courants assignés</h2>
+    <p>Un disjoncteur DC se spécifie par une combinaison de pôles, de tension assignée et de courant assigné, et les trois sont liés : une même gamme atteint une tension continue plus élevée avec davantage de pôles en série. C'est pourquoi une chaîne PV à 1000&nbsp;V continu est protégée par un appareil multipolaire et non unipolaire.</p>
+    <table>
+      <thead>
+        <tr><th>Gamme YOMIN</th><th>Tension assignée</th><th>Pôles</th><th>Courants disponibles</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="/products/solar-pv-products/solar-system-dc-mcb-1000v-1p-2p-3p-4p-10a-16a-63a-curve-dc-miniature-circuit-breaker-mcb-rail-mountable-circui.html">DC MCB sur rail</a></td><td>1000&nbsp;V DC</td><td>1P, 2P, 3P, 4P</td><td>10&nbsp;A, 16&nbsp;A, 63&nbsp;A</td></tr>
+        <tr><td><a href="/products/solar-pv-products/dc-breaker-2p-32a-dc-mcb-2p-500v-dc-disjuntor-disyuntor-solar-pv-breaker-solar-mcb.html">DC MCB bipolaire</a></td><td>500&nbsp;V DC</td><td>2P</td><td>32&nbsp;A</td></tr>
+        <tr><td><a href="/products/solar-pv-products/dc-4p-32a-circuit-breaker-mcb-2-poles-solar-energy-photovoltaic-pv-mini-air-switch-circuit-breaker.html">DC MCB tétrapolaire</a></td><td>continu, usage PV</td><td>4P</td><td>32&nbsp;A</td></tr>
+        <tr><td><a href="/products/solar-pv-products/dc-breaker-63a-80a-100a-125a-500vdc-1000v-dc-for-solar-panel-pv-system-photovoltaic-breaker.html">Disjoncteur DC fort courant</a></td><td>500&nbsp;V / 1000&nbsp;V DC</td><td>2P</td><td>63&nbsp;A, 80&nbsp;A, 100&nbsp;A, 125&nbsp;A</td></tr>
+      </tbody>
+    </table>
+    <p>Le calibre en courant doit franchir deux seuils à la fois : il doit dépasser le courant permanent réellement délivré par la chaîne, et rester inférieur à la capacité du câble qu'il protège. Le courant de court-circuit d'une chaîne PV ne dépasse que marginalement son courant de service, ce qui resserre cette fenêtre et impose de calculer le courant plutôt que de l'estimer.</p>
+
+    <h2>Place du disjoncteur DC dans une installation PV</h2>
+    <p>Du côté continu d'un champ, la protection est répartie et non centralisée. Chaque chaîne porte son propre appareil, les chaînes sont ensuite regroupées, et la sortie groupée traverse un sectionneur avant d'atteindre l'onduleur.</p>
+    <table>
+      <thead>
+        <tr><th>Position</th><th>Appareil</th><th>Ce qu'il protège</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Par chaîne, dans le coffret</td><td>DC MCB ou fusible DC</td><td>Courants inverses venus des chaînes parallèles et courts-circuits de chaîne</td></tr>
+        <tr><td>Sortie groupée</td><td>Sectionneur DC</td><td>Consignation pour maintenance ; un interrupteur, non un déclencheur de surintensité</td></tr>
+        <tr><td>Entrée DC de l'onduleur</td><td>DC MCB ou protection intégrée</td><td>Défauts entre le coffret et l'onduleur</td></tr>
+        <tr><td>Batterie / bus continu</td><td>DC MCB ou disjoncteur DC</td><td>Court-circuit sur un départ de stockage, où le courant de défaut peut être très élevé</td></tr>
+      </tbody>
+    </table>
+    <p>Un DC MCB et un sectionneur DC sont souvent confondus parce que tous deux se fixent sur rail et s'actionnent par un levier. Ils ne font pas le même travail : le sectionneur offre une coupure visible à la personne qui intervient sur le champ, tandis que le MCB s'ouvre automatiquement lorsque le courant dépasse son calibre. Une installation a besoin des deux, et n'en prévoir qu'un laisse soit un risque d'exploitation, soit un câble non protégé.</p>
+
+    <h2>Déclenchement en courant continu</h2>
+    <p>L'élément thermique réagit à la surcharge permanente et l'élément magnétique au court-circuit, exactement comme en alternatif. Ce qui change en continu, c'est le côté magnétique : le courant de défaut disponible et sa vitesse d'établissement dépendent du champ ou de la batterie, et le disjoncteur doit pouvoir couper la valeur maximale que la source peut délivrer à la tension assignée.</p>
+    <p>Les courbes ne sont pas interchangeables. Une courbe qui déclenche instantanément à un faible multiple du courant assigné convient à certaines charges et pas à d'autres présentant un fort appel, comme les entrées d'onduleur dont la capacité se charge. La courbe appartient à la spécification, à côté du calibre, et non au choix par défaut du fournisseur.</p>
+
+    <h2>Disjoncteur DC, fusible DC ou disjoncteur boîtier moulé</h2>
+    <p>Trois familles d'appareils se recouvrent sur un système continu, et le choix dépend de la possibilité de réarmer, de la nécessité d'isoler et du courant de défaut à supporter.</p>
+    <table>
+      <thead>
+        <tr><th>Appareil</th><th>Réarmement</th><th>Isolement</th><th>Emploi adapté</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DC MCB</td><td>Oui, au levier</td><td>Oui, coupure fonctionnelle</td><td>Protection de chaîne dans un coffret que quelqu'un remettra en service</td></tr>
+        <tr><td>Fusible DC</td><td>Non, remplacement</td><td>Non</td><td>Protection de chaîne économique, où le fusible est une pièce sacrificielle</td></tr>
+        <tr><td>Disjoncteur boîtier moulé DC</td><td>Oui</td><td>Oui</td><td>Batteries et bus continus principaux dont le courant de défaut dépasse la capacité d'un appareil miniature</td></tr>
+      </tbody>
+    </table>
+    <p>L'arbitrage est simple : le fusible coûte moins par chaîne et n'a aucun mécanisme susceptible de défaillir, mais il faut des rechanges et diagnostiquer lequel a fondu. Le MCB coûte plus cher par pôle et se réarme à la main, d'où son emploi dans les coffrets entretenus plutôt que remplacés.</p>
+
+    <h2>Température, déclassement et enveloppe</h2>
+    <p>Un DC MCB est calibré à une température ambiante de référence, et dans un coffret de chaînes sur un toit en été la température réelle la dépasse largement. L'appareil supporte alors moins que son étiquette, et le symptôme habituel est un déclenchement intempestif les après-midi chauds qui disparaît le soir. Deux conséquences pour la spécification : le calibre doit être choisi en tenant compte de la température dans l'enveloppe, et le coffret doit être dimensionné pour que les disjoncteurs ne soient pas serrés les uns contre les autres sans air autour d'eux.</p>
+    <p>La même logique vaut pour l'altitude et le degré de pollution. Un coffret en bord de mer subit sel et condensation qu'une fiche technique rédigée pour une armoire intérieure propre ne décrit pas, et c'est l'indice de protection de l'enveloppe qui sépare cet environnement du mécanisme du disjoncteur.</p>
+
+    <h2>Liste de spécification</h2>
+    <ul>
+      <li>Tension continue du système, à la température la plus basse attendue &mdash; la tension à vide augmente quand les panneaux refroidissent.</li>
+      <li>Courant permanent de la chaîne ou du départ, et courant de court-circuit que la source peut délivrer.</li>
+      <li>Nombre de pôles, et utilisation éventuelle des pôles en série pour atteindre la tension continue requise.</li>
+      <li>Pouvoir de coupure assigné à cette tension continue, exprimé en valeur continue.</li>
+      <li>Courbe de déclenchement, accordée au comportement d'appel de la charge.</li>
+      <li>Repérage de polarité et disposition des bornes, pour que le câblage ne puisse pas être inversé au montage.</li>
+      <li>Enveloppe : place sur rail, température ambiante dans le coffret et indice de protection requis.</li>
+    </ul>
+
+    <h2>Erreurs fréquentes</h2>
+    <ul>
+      <li><strong>Utiliser un disjoncteur AC en continu.</strong> L'erreur la plus coûteuse de la liste, car l'appareil semble fonctionner jusqu'au jour où on lui demande de couper un défaut.</li>
+      <li><strong>Calibrer sur la seule tension nominale.</strong> Une chaîne qui affiche 600&nbsp;V à midi peut dépasser 1000&nbsp;V à vide par matin froid.</li>
+      <li><strong>Oublier la polarité.</strong> Beaucoup de disjoncteurs DC sont polarisés ; inverser charge et alimentation compromet la coupure.</li>
+      <li><strong>Prendre le sectionneur pour une protection.</strong> Un sectionneur ne déclenche pas en surcharge : un circuit protégé par un seul sectionneur n'a aucune protection de surintensité.</li>
+      <li><strong>Mélanger les gammes sur un même bus.</strong> Des pouvoirs de coupure différents laissent l'appareil le plus faible fixer la limite réelle de l'ensemble.</li>
+    </ul>
+
+    <h2>Commander des DC MCB chez YOMIN</h2>
+    <p>YOMIN fournit des disjoncteurs miniatures DC pour usage photovoltaïque et distribution continue, en 500&nbsp;V et 1000&nbsp;V, en configurations unipolaire, bipolaire, tripolaire et tétrapolaire, avec des courants de 10&nbsp;A à 125&nbsp;A. Ils figurent avec le reste des <a href="/products/solar-pv-products">produits solaires et PV</a>, aux côtés des sectionneurs DC et des coffrets de chaînes avec lesquels ils s'installent. Transmettez la tension de chaîne, le courant et la configuration de pôles, et nous confirmerons l'appareil correspondant plutôt que la ligne de catalogue la plus proche.</p>
+    <h2>Questions fréquentes</h2>
+    <h3>Que signifie MCB ?</h3>
+    <p>MCB signifie miniature circuit breaker, soit disjoncteur miniature : un appareil modulaire sur rail qui se manœuvre à la main, supporte le courant en permanence et s'ouvre automatiquement en surcharge ou en court-circuit. Le terme miniature renvoie au format et à la famille normative, non à une capacité réduite.</p>
+    <h3>Que signifie DC ?</h3>
+    <p>DC signifie direct current, courant continu : une alimentation dont le courant circule dans un seul sens et ne s'inverse pas. Un DC MCB est donc un disjoncteur miniature calibré et essayé pour couper le courant d'une alimentation continue, comme une chaîne photovoltaïque ou un départ de batterie.</p>
+    <h3>Peut-on utiliser un disjoncteur AC sur un circuit continu ?</h3>
+    <p>Non. Un disjoncteur AC compte sur le passage par zéro du courant pour éteindre l'arc, et un circuit continu ne procure jamais cet instant. Un appareil DC possède une chambre de coupure conçue pour un arc entretenu, et ses calibres continus sont distincts et généralement inférieurs à ses calibres alternatifs.</p>
+    <h3>Combien de pôles faut-il pour une chaîne solaire ?</h3>
+    <p>Autant que nécessaire pour atteindre la tension de chaîne selon le raccordement prescrit par le fabricant, ce qui explique que les chaînes à 1000 V continu soient protégées par des appareils multipolaires. Le nombre de pôles, le schéma de raccordement et la tension continue obtenue se lisent ensemble.</p>
+    <h3>Quelle différence entre un DC MCB et un sectionneur DC ?</h3>
+    <p>Le MCB s'ouvre automatiquement quand le courant dépasse son calibre ; le sectionneur est un interrupteur qui procure une coupure visible pour la maintenance et ne déclenche pas en surcharge. Une installation PV a normalement besoin des deux, à des points différents de la chaîne.</p>
+    <h3>Que doit contenir le bon de commande d'un DC MCB ?</h3>
+    <p>La tension continue du système, y compris la tension à vide par matin froid, le courant permanent et de court-circuit de la chaîne ou du départ, le nombre de pôles et leur disposition, le pouvoir de coupure continu, la courbe de déclenchement, le repérage de polarité, ainsi que l'enveloppe et les conditions ambiantes.</p>
+  </section>
+
+    <section class="cta-section">
+    <h2>Vous protégez une chaîne PV ou un départ continu ?</h2>
+    <p>Indiquez la tension du système, le courant de la chaîne, le nombre de pôles et l'enveloppe prévue. Nous confirmerons le disjoncteur DC correspondant, la configuration des pôles et le schéma de câblage avant la commande.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn" href="https://wa.me/8619016543301" style="margin-left:10px">Discuter sur WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
