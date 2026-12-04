@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/window-current-transformer-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur prépayé STS : jetons, claviers et choix du modèle</title>
+<meta name="description" content="Comment fonctionne un compteur prépayé STS de bout en bout : génération des jetons, saisie au clavier, compteur intégré ou divisé, et les points de cahier des charges qui font réussir un déploiement.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Compteur prépayé STS : jetons, claviers et choix du modèle">
+<meta property="og:description" content="Comment fonctionne un compteur prépayé STS de bout en bout : génération des jetons, saisie au clavier, compteur intégré ou divisé, et les points de cahier des charges qui font réussir un déploiement.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/sts-prepaid-meter-token-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Compteur prépayé STS : jetons, claviers et choix du modèle",
+      "description": "Comment fonctionne un compteur prépayé STS de bout en bout : génération des jetons, saisie au clavier, compteur intégré ou divisé, et les points de cahier des charges qui font réussir un déploiement.",
+      "image": "https://www.yominelectric.com/assets/images/blog/sts-prepaid-meter-token-guide/hero.png",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que signifie STS sur un compteur prépayé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "STS désigne la Standard Transfer Specification, la norme de jetons utilisée pour le prépaiement à clavier. Un jeton est généré pour un numéro de compteur précis : un jeton acheté pour un compteur ne peut pas créditer un autre compteur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un jeton STS peut-il servir deux fois ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Un jeton ne porte du crédit qu'une seule fois. Ressaisir un jeton déjà accepté est refusé par le compteur, ce qui explique pourquoi les jetons transmis par un voisin ne fonctionnent jamais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un compteur prépayé STS a-t-il besoin d'une carte SIM ou d'une connexion internet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le compteur à clavier lui-même n'en a pas besoin. Le crédit arrive sous forme d'un numéro saisi au clavier, donc l'appareil fonctionne là où il n'y a pas de couverture. Les versions GPRS ajoutent une carte SIM pour la recharge, le relevé et la coupure à distance, mais le parcours du jeton fonctionne sans elle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce qu'un compteur prépayé divisé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un compteur divisé sépare l'unité de mesurage plombée du module à clavier du client. L'unité de mesurage reste dans un boîtier verrouillé, et le client utilise le clavier intérieur pour saisir les jetons et consulter son solde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un compteur prépayé est-il identique à un compteur intelligent ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. « Prépayé » décrit le mode de paiement du client ; « intelligent » décrit ce que le compteur sait mesurer et transmettre. Un compteur peut être prépayé sans aucune communication, et un compteur intelligent peut être facturé en post-paiement."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Compteurs d'énergie</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Compteur prépayé STS : jetons, claviers et choix du modèle</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>4 décembre 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/sts-prepaid-meter-token-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/sts-prepaid-meter-token-guide/hero.png" alt="Compteur électrique prépayé STS monophasé YOMIN avec clavier, affichage numérique et cache-bornes plombé" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>Un compteur prépayé STS transforme l'électricité en jeton. Le client achète du crédit, reçoit un code numérique, le saisit sur le clavier, et le compteur ajoute les unités à son registre. Rien n'est facturé, rien n'est envoyé, et la fourniture s'arrête lorsque le crédit est épuisé.</p>
+
+    <p>C'est ce changement de modèle de paiement que recherchent les distributeurs, les bailleurs et les promoteurs immobiliers lorsqu'ils demandent du comptage prépayé. La question technique derrière cette demande est plus étroite qu'elle n'en a l'air : quelle configuration matérielle porte le crédit, comment le jeton arrive au client, et qui contrôle le registre qui décide de la validité d'un jeton.</p>
+
+    <h2>Ce que garantit réellement le label STS</h2>
+    <p>STS signifie Standard Transfer Specification. C'est la norme de jetons qui se trouve derrière la majorité du prépaiement à clavier dans le monde, et elle existe pour résoudre un problème précis : comment vendre de l'électricité à un compteur qui n'a aucune connexion réseau et aucun opérateur de confiance à côté de lui ?</p>
+    <p>La réponse est un jeton lié cryptographiquement à un numéro de compteur. Un jeton généré pour un compteur est sans valeur sur tout autre compteur, y compris sur un modèle identique issu du même lot de production. Il est également à usage unique : un jeton déjà saisi ne peut pas l'être une seconde fois pour obtenir un crédit supplémentaire.</p>
+    <p>Trois conséquences pratiques en découlent, et elles comptent davantage au stade de l'achat que le nom de la norme ne le laisse penser :</p>
+    <ul>
+      <li><strong>Le compteur fonctionne hors ligne.</strong> Un compteur à clavier n'a besoin ni de carte SIM, ni de réseau, ni d'une session avec le système central au moment de l'achat. Le client peut se trouver dans un village sans couverture : le crédit arrive quand même.</li>
+      <li><strong>Le système de vente est un achat distinct.</strong> Les jetons sont produits par un logiciel qui connaît les clés du compteur. Ce logiciel peut appartenir au distributeur, à un réseau d'agents ou à un tiers &mdash; mais quelqu'un doit en être propriétaire, et cette décision est généralement prise plus tard qu'elle ne le devrait.</li>
+      <li><strong>Le registre des numéros de compteurs est le véritable point de contrôle.</strong> Si la correspondance entre clients et numéros de compteurs est erronée, des jetons corrects seront refusés par des compteurs corrects, et les équipes terrain accuseront le matériel.</li>
+    </ul>
+
+    <h2>Le parcours du jeton, étape par étape</h2>
+    <p>Tout déploiement STS, d'un immeuble de cinquante logements à un distributeur national, suit les mêmes cinq étapes. Les comprendre permet à l'acheteur de distinguer une offre complète d'un devis qui ne couvre que le compteur.</p>
+    <ol>
+      <li><strong>Achat.</strong> Le client paie chez un agent, via un canal bancaire ou au guichet du distributeur. Le montant est converti en unités selon le tarif en vigueur.</li>
+      <li><strong>Génération du jeton.</strong> Le système de vente recherche le numéro de compteur et produit un jeton pour ce compteur et ce montant précis.</li>
+      <li><strong>Remise.</strong> Le jeton parvient au client sous forme de ticket imprimé, de SMS ou de message dans une application. Ce n'est qu'une suite de chiffres : il ne porte aucune valeur avant d'être saisi.</li>
+      <li><strong>Saisie.</strong> Le client tape le jeton sur le clavier du compteur, ou sur celui d'une unité d'interface séparée dans une installation divisée.</li>
+      <li><strong>Validation et crédit.</strong> Le compteur vérifie le jeton avec ses propres clés, ajoute les unités au registre et affiche le nouveau solde.</li>
+    </ol>
+    <p>Les étapes deux et cinq sont à l'origine de la quasi-totalité des réclamations d'exploitation, et aucune des deux n'est une panne matérielle. Un compteur qui refuse un jeton est généralement un compteur auquel on a vendu un jeton appartenant à un autre numéro.</p>
+
+    <h2>Clavier STS, carte à puce et prépaiement intelligent : trois produits différents</h2>
+    <p>Ces trois solutions sont souvent mises en concurrence comme si elles étaient interchangeables. Elles ne le sont pas : elles diffèrent par la manière dont le crédit circule physiquement, et cette différence détermine le coût d'exploitation de tout le dispositif.</p>
+    <table>
+      <thead>
+        <tr><th>Produit</th><th>Arrivée du crédit</th><th>Réseau au compteur</th><th>Usage adapté</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Compteur à clavier STS</td><td>Jeton numérique saisi au clavier</td><td>Non requis</td><td>Distributeurs et ensembles immobiliers vendant déjà du crédit via agents ou applications</td></tr>
+        <tr><td>Compteur prépayé à carte à puce</td><td>Crédit inscrit sur une carte, insérée dans le compteur</td><td>Non requis</td><td>Sites disposant d'un point d'écriture de cartes et clients préférant un support physique</td></tr>
+        <tr><td>Compteur prépayé intelligent GPRS</td><td>Recharge poussée depuis le système central</td><td>Requis</td><td>Parcs souhaitant aussi le relevé à distance, le coupure à distance et les alertes de fraude</td></tr>
+        <tr><td>Compteur STS triphasé RS485/Modbus</td><td>Jeton au clavier, consommation relevée sur le bus</td><td>Réseau de relevé local</td><td>Raccordements commerciaux et petits industriels sur site géré</td></tr>
+      </tbody>
+    </table>
+    <p>Une erreur fréquente et coûteuse consiste à choisir la version GPRS parce qu'elle paraît plus moderne, puis à constater que le site n'a pas de couverture fiable et que la recharge à distance n'arrive jamais. Le clavier n'est pas l'option dépassée : c'est l'option qui continue de fonctionner quand le réseau ne fonctionne pas.</p>
+
+    <h2>Compteur intégré ou divisé : la décision qui change le coût d'installation</h2>
+    <p>Dans un compteur intégré, le mesurage et le clavier partagent un seul boîtier. C'est l'installation la moins chère et la plus simple à expliquer, puisqu'il n'y a qu'un seul appareil au mur.</p>
+    <p>Dans un compteur divisé, les deux fonctions sont séparées. L'unité de mesurage se trouve dans un boîtier plombé &mdash; armoire verrouillée, support sur poteau, gaine technique &mdash; et le client reçoit à l'intérieur un module à clavier qui affiche le solde et accepte le jeton. Le client n'a jamais besoin d'accéder au boîtier de mesurage, qui est aussi celui qui porte les plombs.</p>
+    <p>La version divisée coûte plus cher par point de livraison et fait économiser ensuite, pour trois raisons : le client lit son solde sans visite technique, le boîtier de mesurage plombé est beaucoup plus difficile à contourner puisque le circuit de puissance n'entre pas dans le logement de façon accessible, et la même unité de mesurage peut servir lors d'une relocation ou d'un changement de locataire sans toucher au câblage.</p>
+    <p>Pour un bailleur unique avec quatre logements, la version intégrée est généralement le bon choix. Pour un ensemble où les compteurs sont regroupés dans une gaine commune et où les locataires changent chaque année, la version divisée revient souvent moins cher sur la durée de vie de l'installation, malgré un prix unitaire plus élevé.</p>
+
+    <h2>Pourquoi un jeton apparemment valide est refusé</h2>
+    <p>Lorsqu'un client signale que le compteur n'accepte pas un jeton, la cause n'est presque jamais le clavier. L'ordre de diagnostic qui résout le plus vite la majorité des cas part du registre vers l'appareil :</p>
+    <ul>
+      <li><strong>Mauvais numéro de compteur.</strong> Le jeton a été généré pour le compteur voisin, pour un compteur remplacé, ou à partir d'un numéro saisi avec un chiffre erroné au point de vente.</li>
+      <li><strong>Jeton déjà utilisé.</strong> Les clients transmettent des jetons entre membres d'une même famille ; la seconde saisie est refusée par conception, et non par panne.</li>
+      <li><strong>Erreur de saisie.</strong> Un chiffre omis ou interverti produit un échec de contrôle d'intégrité, que le compteur signale comme jeton invalide et non comme faute de frappe.</li>
+      <li><strong>Registre désynchronisé après un remplacement.</strong> Un compteur de remplacement possède de nouvelles clés ; les jetons émis pour l'ancien compteur ne seront jamais acceptés tant que le registre n'a pas été mis à jour.</li>
+      <li><strong>Plafond de crédit sur le registre.</strong> Certaines configurations refusent un jeton qui porterait le solde au-delà d'une limite paramétrée : cela ressemble à un refus, mais c'est un réglage de politique commerciale.</li>
+    </ul>
+    <p>La leçon pour l'acheteur est que le compteur ne représente qu'environ un tiers du projet. Le système de vente et le registre clients-compteurs constituent les deux autres tiers, et ce sont eux qui génèrent les appels au support.</p>
+
+    <h2>Ce qui doit figurer au cahier des charges</h2>
+    <p>Une demande de prix qui ne mentionne que « monophasé, prépayé » recevra l'article le moins cher du catalogue du fournisseur, ce qui est rarement le bon. Voici les lignes qui changent réellement la proposition :</p>
+    <ul>
+      <li><strong>Configuration de phase et de conducteurs</strong> &mdash; monophasé deux fils, ou triphasé quatre fils pour les raccordements commerciaux.</li>
+      <li><strong>Intégré ou divisé</strong>, et si divisé, le nombre de modules à clavier par point de mesurage.</li>
+      <li><strong>Affichage</strong> &mdash; écran LCD ou numérique, et nécessité de consulter le solde sans saisir de jeton.</li>
+      <li><strong>Communication</strong> &mdash; aucune, RS485/Modbus pour un relevé local, ou GPRS pour la recharge et le relevé à distance.</li>
+      <li><strong>Montage</strong> &mdash; en façade, sur rail DIN dans une armoire, ou en pose murale, car ce choix détermine le boîtier autant que le compteur.</li>
+      <li><strong>Structure tarifaire</strong> &mdash; tarif unique, ou plusieurs registres lorsque le tarif change selon l'heure.</li>
+      <li><strong>Points de plombage</strong> &mdash; leur nombre, qui pose les plombs, et si le plomb porte un numéro de série enregistré dans le même registre que le compteur.</li>
+    </ul>
+
+    <h2>Le plombage fait partie du système de comptage, ce n'est pas un accessoire</h2>
+    <p>Un compteur prépayé ne protège la recette que tant que le circuit de puissance qui le traverse est intact. C'est pourquoi le cache-bornes et le boîtier de mesurage portent des plombs, et pourquoi le numéro de plomb doit figurer dans le même registre d'actifs que le numéro de compteur. Les distributeurs qui traitent les plombs comme des consommables achetés localement découvrent généralement l'écart au premier audit, lorsqu'un compteur affiche des index corrects mais que le boîtier a manifestement été ouvert.</p>
+    <p>YOMIN fournit des plombs inviolables aux côtés de sa gamme de comptage précisément pour cette raison : le plomb constitue la piste de preuve, et il doit être spécifié en même temps que le compteur, faute de quoi les deux systèmes ne se rejoignent jamais.</p>
+
+    <h2>Trois questions à trancher avant un pilote</h2>
+    <ul>
+      <li><strong>Qui est propriétaire du système de vente ?</strong> Si la réponse est « le fournisseur », le client est lié à une seule marque de compteurs pour toute la durée du dispositif.</li>
+      <li><strong>Qui tient le registre des numéros de compteurs ?</strong> C'est une tâche administrative qui décide si les équipes terrain passent leur journée sur des pannes ou sur des erreurs de données.</li>
+      <li><strong>Que mesure le pilote ?</strong> Un pilote qui vérifie seulement l'acceptation des jetons a testé la partie la moins risquée du système. Les indicateurs utiles sont le crédit vendu par compteur, le nombre d'appels au support pour cent clients et le délai de rétablissement après un jeton refusé.</li>
+    </ul>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Que signifie STS sur un compteur prépayé ?</h3>
+    <p>STS désigne la Standard Transfer Specification, la norme de jetons utilisée pour le prépaiement à clavier. Un jeton est généré pour un numéro de compteur précis : un jeton acheté pour un compteur ne peut pas créditer un autre compteur.</p>
+    <h3>Un jeton STS peut-il servir deux fois ?</h3>
+    <p>Non. Un jeton ne porte du crédit qu'une seule fois. Ressaisir un jeton déjà accepté est refusé par le compteur, ce qui explique pourquoi les jetons transmis par un voisin ne fonctionnent jamais.</p>
+    <h3>Un compteur prépayé STS a-t-il besoin d'une carte SIM ou d'une connexion internet ?</h3>
+    <p>Le compteur à clavier lui-même n'en a pas besoin. Le crédit arrive sous forme d'un numéro saisi au clavier, donc l'appareil fonctionne là où il n'y a pas de couverture. Les versions GPRS ajoutent une carte SIM pour la recharge, le relevé et la coupure à distance, mais le parcours du jeton fonctionne sans elle.</p>
+    <h3>Qu'est-ce qu'un compteur prépayé divisé ?</h3>
+    <p>Un compteur divisé sépare l'unité de mesurage plombée du module à clavier du client. L'unité de mesurage reste dans un boîtier verrouillé, et le client utilise le clavier intérieur pour saisir les jetons et consulter son solde.</p>
+    <h3>Un compteur prépayé est-il identique à un compteur intelligent ?</h3>
+    <p>Non. « Prépayé » décrit le mode de paiement du client ; « intelligent » décrit ce que le compteur sait mesurer et transmettre. Un compteur peut être prépayé sans aucune communication, et un compteur intelligent peut être facturé en post-paiement.</p>
+    
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous recherchez des compteurs prépayés STS pour un déploiement ?</h2>
+    <p>Indiquez la configuration de phase, le besoin en comptage intégré ou divisé, et la communication souhaitée. Nous fabriquons des compteurs prépayés STS monophasés et triphasés à clavier sur la même ligne de production que nos autres compteurs d'énergie.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+<script>(function(){var M={en:'',fr:'-fr',es:'-es',ar:'-ar'};var h=location.pathname.split('/').pop()||'';var b=h.replace(/-(?:fr|es|ar)$/,'').replace(/\.html$/,'');var ext=/\.html$/.test(h)?'.html':'';document.querySelectorAll('.lopt,.mlb').forEach(function(btn){var l=btn.getAttribute('data-lang');if(!l||!(l in M))return;btn.addEventListener('click',function(ev){ev.stopImmediatePropagation();ev.preventDefault();try{localStorage.setItem('ym_lang',l)}catch(e){}location.href=b+M[l]+ext;},true);});})();</script>
+</html>

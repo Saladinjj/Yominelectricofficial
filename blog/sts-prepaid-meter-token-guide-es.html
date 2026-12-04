@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/window-current-transformer-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contador prepago STS: tokens, teclado y cómo elegirlo</title>
+<meta name="description" content="Cómo funciona un contador prepago STS de principio a fin: emisión de tokens, entrada por teclado, contador integrado o dividido, y los puntos de especificación que deciden el éxito de un despliegue.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contador prepago STS: tokens, teclado y cómo elegirlo">
+<meta property="og:description" content="Cómo funciona un contador prepago STS de principio a fin: emisión de tokens, entrada por teclado, contador integrado o dividido, y los puntos de especificación que deciden el éxito de un despliegue.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/sts-prepaid-meter-token-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Contador prepago STS: tokens, teclado y cómo elegirlo",
+      "description": "Cómo funciona un contador prepago STS de principio a fin: emisión de tokens, entrada por teclado, contador integrado o dividido, y los puntos de especificación que deciden el éxito de un despliegue.",
+      "image": "https://www.yominelectric.com/assets/images/blog/sts-prepaid-meter-token-guide/hero.png",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/sts-prepaid-meter-token-guide-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué significa STS en un contador prepago?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "STS es la Standard Transfer Specification, el estándar de tokens usado en el prepago con teclado. El token se genera para un número de contador concreto, así que un token comprado para un contador no puede abonar otro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puede usarse dos veces un token STS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Un token lleva saldo una sola vez. Volver a introducir un token ya aceptado es rechazado por el contador, y por eso los tokens que reenvía un vecino nunca funcionan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesita el contador prepago STS una tarjeta SIM o conexión a internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El contador con teclado no. El saldo llega como un número que se teclea, de modo que funciona donde no hay cobertura. Las versiones GPRS añaden una SIM para recarga, lectura y corte remotos, pero el recorrido del token funciona sin ella."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es un contador prepago dividido?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un contador dividido separa la unidad de medida precintada del módulo con teclado del cliente. La unidad de medida permanece en una envolvente cerrada y el cliente usa el teclado interior para introducir tokens y consultar el saldo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es lo mismo un contador prepago que un contador inteligente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. «Prepago» describe cómo paga el cliente; «inteligente» describe qué puede medir y comunicar el contador. Un contador puede ser prepago sin ninguna comunicación, y un contador inteligente puede facturarse en pospago."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Contadores de energía</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Contador prepago STS: tokens, teclado y cómo elegirlo</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>4 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/sts-prepaid-meter-token-guide/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/sts-prepaid-meter-token-guide/hero.png" alt="Contador eléctrico prepago STS monofásico YOMIN con teclado, pantalla digital y tapa de bornes precintada" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>Un contador prepago STS convierte la electricidad en un token. El cliente compra saldo, recibe un código numérico, lo teclea en el contador y el equipo suma las unidades a su registro. No se factura nada, no se envía nada y el suministro se detiene cuando el saldo se agota.</p>
+
+    <p>Ese cambio de modelo de pago es lo que buscan las distribuidoras, los arrendadores y los promotores inmobiliarios cuando piden medición prepago. La pregunta técnica que hay detrás es más concreta de lo que parece: qué configuración del equipo transporta el saldo, cómo llega el token al cliente y quién controla el registro que decide si un token es válido.</p>
+
+    <h2>Qué garantiza realmente la etiqueta STS</h2>
+    <p>STS significa Standard Transfer Specification. Es el estándar de tokens que hay detrás de la mayor parte del prepago con teclado en el mundo, y existe para resolver un problema muy concreto: cómo vender electricidad a un contador que no tiene conexión de red ni un operador de confianza a su lado.</p>
+    <p>La respuesta es un token vinculado criptográficamente a un número de contador. Un token generado para un contador no vale en ningún otro, ni siquiera en un modelo idéntico del mismo lote de producción. Además es de un solo uso: un token ya introducido no puede volver a introducirse para obtener más saldo.</p>
+    <p>De ahí se derivan tres consecuencias prácticas que importan más en la fase de compra de lo que sugiere el nombre del estándar:</p>
+    <ul>
+      <li><strong>El contador funciona sin conexión.</strong> Un contador con teclado no necesita tarjeta SIM, ni cobertura, ni una sesión con el sistema central en el momento de la compra. El cliente puede estar en una aldea sin señal y el saldo llega igualmente.</li>
+      <li><strong>El sistema de venta es una compra aparte.</strong> Los tokens los produce un programa que conoce las claves del contador. Ese programa puede estar en manos de la distribuidora, de una red de agentes o de un tercero, pero alguien debe ser su propietario, y esa decisión suele tomarse más tarde de lo que debería.</li>
+      <li><strong>El registro de números de contador es el verdadero punto de control.</strong> Si la correspondencia entre clientes y números de contador está mal, contadores correctos rechazarán tokens correctos y el equipo de campo culpará al hardware.</li>
+    </ul>
+
+    <h2>El recorrido del token, paso a paso</h2>
+    <p>Todo despliegue STS, desde un edificio de cincuenta viviendas hasta una distribuidora nacional, sigue los mismos cinco pasos. Entenderlos permite al comprador distinguir una oferta completa de un presupuesto que solo cubre el contador.</p>
+    <ol>
+      <li><strong>Compra.</strong> El cliente paga en un agente, por un canal bancario o en la oficina de la distribuidora. El importe se convierte en unidades según la tarifa vigente.</li>
+      <li><strong>Generación del token.</strong> El sistema de venta busca el número de contador y produce un token para ese contador y ese importe concretos.</li>
+      <li><strong>Entrega.</strong> El token llega al cliente como ticket impreso, mensaje SMS o aviso en una aplicación. Solo es una cadena de dígitos: no tiene valor hasta que se introduce.</li>
+      <li><strong>Introducción.</strong> El cliente teclea el token en el teclado del contador, o en el de una unidad de interfaz separada en una instalación dividida.</li>
+      <li><strong>Validación y saldo.</strong> El contador verifica el token con sus propias claves, suma las unidades al registro y muestra el nuevo saldo.</li>
+    </ol>
+    <p>Los pasos dos y cinco originan casi todas las reclamaciones de explotación, y ninguno de los dos es una avería del equipo. Un contador que rechaza un token suele ser un contador al que se le vendió un token de otro número.</p>
+
+    <h2>Teclado STS, tarjeta con chip y prepago inteligente son tres productos distintos</h2>
+    <p>Estas tres soluciones se comparan a menudo como si fueran intercambiables. No lo son: difieren en cómo viaja físicamente el saldo, y esa diferencia determina el coste de explotación de todo el esquema.</p>
+    <table>
+      <thead>
+        <tr><th>Producto</th><th>Cómo llega el saldo</th><th>Red en el contador</th><th>Dónde encaja</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Contador con teclado STS</td><td>Token numérico tecleado en el aparato</td><td>No necesaria</td><td>Distribuidoras y comunidades que ya venden saldo por agentes o aplicaciones</td></tr>
+        <tr><td>Contador prepago con tarjeta</td><td>Saldo grabado en una tarjeta que se inserta</td><td>No necesaria</td><td>Instalaciones con un punto de grabación de tarjetas y clientes que prefieren un soporte físico</td></tr>
+        <tr><td>Contador prepago inteligente GPRS</td><td>Recarga enviada desde el sistema central</td><td>Necesaria</td><td>Parques que también quieren lectura remota, corte remoto y avisos de manipulación</td></tr>
+        <tr><td>Contador STS trifásico RS485/Modbus</td><td>Token en el teclado y consumo leído por el bus</td><td>Red de lectura local</td><td>Acometidas comerciales y pequeña industria en instalaciones gestionadas</td></tr>
+      </tbody>
+    </table>
+    <p>Un error frecuente y caro consiste en elegir la versión GPRS porque suena más moderna y descubrir después que la instalación no tiene cobertura fiable y la recarga remota nunca llega. El teclado no es la opción obsoleta: es la que sigue funcionando cuando la red no funciona.</p>
+
+    <h2>Integrado o dividido: la decisión que cambia el coste de instalación</h2>
+    <p>En un contador integrado, medición y teclado comparten una sola envolvente. Es lo más barato de instalar y lo más fácil de explicar, porque solo hay un equipo en la pared.</p>
+    <p>En un contador dividido las dos funciones están separadas. La unidad de medida va en una envolvente precintada &mdash; armario cerrado con llave, soporte sobre poste, conducto técnico &mdash; y el cliente recibe en el interior un módulo con teclado que muestra el saldo y acepta el token. El cliente nunca necesita acceder a la envolvente de medida, que es además la que lleva los precintos.</p>
+    <p>La versión dividida cuesta más por punto y ahorra después por tres razones: el cliente consulta su saldo sin visita técnica, la unidad de medida precintada es mucho más difícil de puentear porque el circuito de potencia no entra en la vivienda de forma accesible, y la misma unidad puede servir tras un cambio de inquilino sin tocar el cableado.</p>
+    <p>Para un arrendador único con cuatro viviendas, lo habitual es que el integrado sea lo correcto. En una promoción con los contadores agrupados en un conducto común y con inquilinos que cambian cada año, el dividido suele salir más barato a lo largo de la vida de la instalación, aunque el precio unitario sea mayor.</p>
+
+    <h2>Por qué se rechaza un token que parece válido</h2>
+    <p>Cuando un cliente avisa de que el contador no acepta un token, la causa casi nunca es el teclado. El orden de diagnóstico que resuelve más rápido la mayoría de los casos va del registro hacia el aparato:</p>
+    <ul>
+      <li><strong>Número de contador equivocado.</strong> El token se generó para el contador vecino, para un contador sustituido, o con un dígito mal tecleado en el punto de venta.</li>
+      <li><strong>Token ya utilizado.</strong> Los clientes reenvían tokens entre familiares; la segunda introducción se rechaza por diseño, no por avería.</li>
+      <li><strong>Error de tecleo.</strong> Un dígito omitido o alterado produce un fallo de verificación que el contador informa como token inválido, no como error de mecanografía.</li>
+      <li><strong>Registro desincronizado tras una sustitución.</strong> Un contador nuevo lleva claves nuevas; los tokens emitidos para el anterior nunca serán aceptados hasta que se actualice el registro.</li>
+      <li><strong>Tope de saldo en el registro.</strong> Algunas configuraciones rechazan un token que llevaría el saldo por encima de un límite parametrizado: parece un rechazo, pero es una política comercial.</li>
+    </ul>
+    <p>La lección para el comprador es que el contador es aproximadamente un tercio del proyecto. El sistema de venta y el registro cliente-contador son los otros dos tercios, y son los que generan las llamadas de soporte.</p>
+
+    <h2>Qué debe figurar en la especificación</h2>
+    <p>Una consulta que solo diga «monofásico, prepago» recibirá el artículo más barato del catálogo del proveedor, que rara vez es el adecuado. Estas son las líneas que cambian de verdad la oferta:</p>
+    <ul>
+      <li><strong>Configuración de fase y conductores</strong> &mdash; monofásico dos hilos, o trifásico cuatro hilos en acometidas comerciales.</li>
+      <li><strong>Integrado o dividido</strong> y, si es dividido, cuántos módulos con teclado por punto de medida.</li>
+      <li><strong>Visualización</strong> &mdash; pantalla LCD o digital, y si el saldo debe poder consultarse sin introducir token.</li>
+      <li><strong>Comunicaciones</strong> &mdash; ninguna, RS485/Modbus para lectura local, o GPRS para recarga y lectura remotas.</li>
+      <li><strong>Montaje</strong> &mdash; en panel frontal, sobre carril DIN dentro de un cuadro, o mural, porque esto determina la envolvente tanto como el contador.</li>
+      <li><strong>Estructura tarifaria</strong> &mdash; tarifa única, o varios registros cuando la tarifa cambia por franja horaria.</li>
+      <li><strong>Puntos de precinto</strong> &mdash; cuántos hay, quién los coloca y si el precinto lleva número de serie registrado en el mismo registro que el contador.</li>
+    </ul>
+
+    <h2>El precinto forma parte del sistema de medida, no es un accesorio</h2>
+    <p>Un contador prepago solo protege la recaudación mientras el circuito de potencia que lo atraviesa esté intacto. Por eso la tapa de bornes y la envolvente de medida llevan precintos, y por eso el número de precinto debe estar en el mismo registro de activos que el número de contador. Las distribuidoras que tratan los precintos como consumibles comprados localmente suelen descubrir la brecha en la primera auditoría, cuando el contador marca bien pero la envolvente se ha abierto de forma evidente.</p>
+    <p>YOMIN suministra precintos inviolables junto a su gama de medida precisamente por esta razón: el precinto es la pista de prueba y debe especificarse a la vez que el contador, o los dos sistemas nunca llegan a unirse.</p>
+
+    <h2>Tres preguntas que resolver antes de un piloto</h2>
+    <ul>
+      <li><strong>¿Quién es propietario del sistema de venta?</strong> Si la respuesta es «el proveedor», el cliente queda atado a una sola marca de contadores durante toda la vida del esquema.</li>
+      <li><strong>¿Quién mantiene el registro de números de contador?</strong> Es una tarea administrativa que decide si el equipo de campo pasa el día en averías o en errores de datos.</li>
+      <li><strong>¿Qué mide el piloto?</strong> Un piloto que solo comprueba si se aceptan los tokens ha probado la parte menos arriesgada del sistema. Los indicadores útiles son el saldo vendido por contador, las llamadas de soporte por cada cien clientes y el tiempo de reposición tras un token rechazado.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Qué significa STS en un contador prepago?</h3>
+    <p>STS es la Standard Transfer Specification, el estándar de tokens usado en el prepago con teclado. El token se genera para un número de contador concreto, así que un token comprado para un contador no puede abonar otro.</p>
+    <h3>¿Puede usarse dos veces un token STS?</h3>
+    <p>No. Un token lleva saldo una sola vez. Volver a introducir un token ya aceptado es rechazado por el contador, y por eso los tokens que reenvía un vecino nunca funcionan.</p>
+    <h3>¿Necesita el contador prepago STS una tarjeta SIM o conexión a internet?</h3>
+    <p>El contador con teclado no. El saldo llega como un número que se teclea, de modo que funciona donde no hay cobertura. Las versiones GPRS añaden una SIM para recarga, lectura y corte remotos, pero el recorrido del token funciona sin ella.</p>
+    <h3>¿Qué es un contador prepago dividido?</h3>
+    <p>Un contador dividido separa la unidad de medida precintada del módulo con teclado del cliente. La unidad de medida permanece en una envolvente cerrada y el cliente usa el teclado interior para introducir tokens y consultar el saldo.</p>
+    <h3>¿Es lo mismo un contador prepago que un contador inteligente?</h3>
+    <p>No. «Prepago» describe cómo paga el cliente; «inteligente» describe qué puede medir y comunicar el contador. Un contador puede ser prepago sin ninguna comunicación, y un contador inteligente puede facturarse en pospago.</p>
+    
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Busca contadores prepago STS para un despliegue?</h2>
+    <p>Indíquenos la configuración de fase, si necesita medición integrada o dividida y qué comunicaciones quiere. Fabricamos contadores prepago STS monofásicos y trifásicos con teclado en la misma línea que el resto de nuestros contadores de energía.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar presupuesto</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+<script>(function(){var M={en:'',fr:'-fr',es:'-es',ar:'-ar'};var h=location.pathname.split('/').pop()||'';var b=h.replace(/-(?:fr|es|ar)$/,'').replace(/\.html$/,'');var ext=/\.html$/.test(h)?'.html':'';document.querySelectorAll('.lopt,.mlb').forEach(function(btn){var l=btn.getAttribute('data-lang');if(!l||!(l in M))return;btn.addEventListener('click',function(ev){ev.stopImmediatePropagation();ev.preventDefault();try{localStorage.setItem('ym_lang',l)}catch(e){}location.href=b+M[l]+ext;},true);});})();</script>
+</html>

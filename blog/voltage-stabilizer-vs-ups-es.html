@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/window-current-transformer-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estabilizador de tensión o SAI: ¿cuál necesita realmente?</title>
+<meta name="description" content="Un estabilizador corrige la tensión; un SAI la sustituye durante un corte. En qué se diferencian, cuándo cada uno es la inversión correcta y cómo dimensionar un estabilizador que alimenta un SAI.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Estabilizador de tensión o SAI: ¿cuál necesita realmente?">
+<meta property="og:description" content="Un estabilizador corrige la tensión; un SAI la sustituye durante un corte. En qué se diferencian, cuándo cada uno es la inversión correcta y cómo dimensionar un estabilizador que alimenta un SAI.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-vs-ups/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Estabilizador de tensión o SAI: ¿cuál necesita realmente?",
+      "description": "Un estabilizador corrige la tensión; un SAI la sustituye durante un corte. En qué se diferencian, cuándo cada uno es la inversión correcta y cómo dimensionar un estabilizador que alimenta un SAI.",
+      "image": "https://www.yominelectric.com/assets/images/blog/voltage-stabilizer-vs-ups/hero.png",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/voltage-stabilizer-vs-ups-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puede un estabilizador sustituir a un SAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Un estabilizador no almacena energía, así que su salida cae a cero cuando cae el suministro. Corrige la tensión; no mantiene una carga durante un corte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puede un SAI sustituir a un estabilizador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo dentro de la estrecha ventana de entrada que acepta su cargador. Con un suministro que se sale ampliamente de ella, el SAI pasa a batería y se descarga, lo que acorta la vida del banco y acaba dejando la carga sin protección."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué se instala primero, el estabilizador o el SAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El estabilizador, entre la red y el SAI, para que el cargador del SAI vea siempre una entrada aceptable. Un SAI delante de un estabilizador protege al estabilizador, no a la carga."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Consume electricidad un estabilizador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todo transformador tiene pérdidas, y un modelo con servomotor consume además energía para mover su mecanismo. La comparación relevante es con el coste de las averías que evita, que en una instalación con mucha carga de motor suele ser muy superior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto dura un estabilizador comparado con un SAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un estabilizador con servomotor tiene una escobilla y un mecanismo de accionamiento que se desgastan con el uso, y son piezas de mantenimiento. Un SAI lleva una batería que se sustituye en un ciclo fijo con independencia del uso: los perfiles de mantenimiento son muy distintos."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Estabilizadores de tensión</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Estabilizador de tensión o SAI: ¿cuál necesita realmente?</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>4 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>10 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/voltage-stabilizer-vs-ups/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/voltage-stabilizer-vs-ups/hero.png" alt="Regulador automático de tensión monofásico con servomotor YOMIN junto a un estabilizador mural de relés, comparación entre AVR y SAI" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>Un estabilizador de tensión corrige la tensión que llega. Un SAI sustituye la alimentación cuando deja de llegar. Los dos protegen equipos, los dos se colocan entre la red y la carga, y los dos se venden como protección frente a una mala calidad de suministro: de ahí la confusión habitual en la fase de presupuesto.</p>
+
+    <p>Lo que decide la compra no es la elegancia técnica, sino qué falla realmente en la instalación. Si la tensión cae a 170 V cada tarde y el suministro nunca desaparece, un estabilizador resuelve el problema y un SAI solo añade coste y mantenimiento de baterías. Si el suministro desaparece veinte minutos al día, ninguna regulación sirve, porque ya no queda nada que regular.</p>
+
+    <h2>Dos equipos, dos oficios distintos</h2>
+    <p>Un estabilizador es un transformador con toma variable. Mide la tensión de entrada de forma continua y desplaza su toma de salida hasta que la carga ve el valor nominal. La carga permanece conectada a la red en todo momento; el equipo se limita a reformar lo que la red entrega.</p>
+    <p>Un SAI es una batería y un inversor. Se carga mientras hay red y asume la carga cuando la red desaparece, durante el tiempo que dure su batería. La regulación de tensión es un efecto secundario del inversor, no su finalidad.</p>
+    <p>Dicho de otro modo: un estabilizador no almacena energía y un SAI tiene un margen de regulación muy estrecho. Pedirle a uno el trabajo del otro es el error de especificación más frecuente en esta categoría, y normalmente solo aparece cuando el equipo ya se ha dañado.</p>
+
+    <h2>Qué hace un estabilizador y dónde se detiene</h2>
+    <p>La gama de YOMIN muestra las dos arquitecturas que cubren la mayor parte del mercado. Los modelos con servomotor de las series TND y SVC desplazan una escobilla de carbón sobre el devanado de un transformador, lo que da una corrección continua y una ventana de entrada amplia; son la opción habitual para cargas que permanecen encendidas durante horas. Los modelos de relés conmutan entre tomas fijas: más baratos y más rápidos de corregir, pero a escalones y no de forma continua, por lo que encajan en cargas domésticas y de pequeño terciario.</p>
+    <p>Los modelos trifásicos siguen la misma lógica a mayor escala. La serie 4SVC TNS es un equipo trifásico pensado para proteger una instalación completa cuando el suministro es trifásico y la carga está repartida entre fases.</p>
+    <p>Lo que ninguno hace es mantener la carga durante una interrupción. En el momento en que la red llega a cero, la salida llega a cero con ella. Un estabilizador de ventana muy amplia puede mantener la salida con 100 V de entrada, pero no puede mantenerla con 0 V.</p>
+
+    <h2>Qué hace un SAI y dónde se detiene</h2>
+    <p>Un SAI convierte energía continua almacenada en corriente alterna. Su capacidad está limitada por dos elementos que nada tienen que ver con la tensión: la capacidad de la batería y el tiempo que la carga debe sobrevivir. Duplicar la autonomía significa más batería, no un inversor mayor.</p>
+    <p>La debilidad que importa en redes frágiles es la tolerancia de entrada. Un SAI carga su batería desde la red a través de un rectificador, y ese rectificador tiene una ventana de entrada limitada. Con un suministro que se sale de esa ventana, el SAI deja de cargar, pasa a batería aunque la red siga técnicamente presente y se descarga. Los propietarios entonces dicen que el SAI «no aguanta», cuando en realidad hace exactamente aquello para lo que fue diseñado frente a una entrada para la que nunca se especificó.</p>
+
+    <h2>Comparación directa</h2>
+    <table>
+      <thead>
+        <tr><th></th><th>Estabilizador (AVR)</th><th>SAI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Función principal</td><td>Mantener la tensión de salida en el valor nominal</td><td>Alimentar la carga cuando falla la red</td></tr>
+        <tr><td>Energía almacenada</td><td>Ninguna</td><td>Banco de baterías, dimensionado en minutos de autonomía</td></tr>
+        <tr><td>Comportamiento en un corte</td><td>La salida se hunde con la entrada</td><td>La salida continúa hasta agotar la batería</td></tr>
+        <tr><td>Corrección de sobretensión o subtensión sostenida</td><td>Continua, en toda la ventana de entrada</td><td>Limitada a la ventana de entrada del cargador</td></tr>
+        <tr><td>Cargas típicas</td><td>Motores, compresores, CNC, climatización, soldadura, iluminación</td><td>Servidores, puntos de venta, medicina, seguridad, telecomunicaciones</td></tr>
+        <tr><td>Se dimensiona en</td><td>kVA de paso, con margen de arranque de motor</td><td>kVA de carga más kWh de batería</td></tr>
+        <tr><td>Elemento de desgaste</td><td>Escobilla y mecanismo de servomotor en los modelos servo</td><td>Batería, sustituida en un ciclo fijo</td></tr>
+        <tr><td>Factor de coste</td><td>Capacidad de paso</td><td>Autonomía y tecnología de batería</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Cuándo basta con un estabilizador</h2>
+    <p>La carga está accionada por motores, el suministro existe pero es malo, y el coste de una parada se mide en producción estropeada y no en transacciones perdidas. Es la situación de la mayoría de las instalaciones industriales y agrícolas en redes frágiles, y es donde un estabilizador justifica su precio cada día.</p>
+    <ul>
+      <li><strong>Compresores, bombas y climatización.</strong> Un motor de inducción consume más corriente a baja tensión, se calienta y falla antes. Regular el suministro sale más barato que reponer motores.</li>
+      <li><strong>CNC y máquinas herramienta.</strong> Los variadores y controles son sensibles a la subtensión sostenida, y un variador en falta detiene un turno entero.</li>
+      <li><strong>Soldadura y calderería.</strong> La carga es intermitente y grande; un estabilizador mantiene el arco estable y protege el transformador.</li>
+      <li><strong>Instalaciones de iluminación.</strong> Una sobretensión sostenida acorta la vida de las lámparas de toda una planta a la vez.</li>
+    </ul>
+    <p>En estas aplicaciones un SAI sería un mal uso del presupuesto: la carga se cuenta en decenas de kVA y hacerla funcionar con baterías durante horas no es ni práctico ni asequible.</p>
+
+    <h2>Cuándo el SAI no es opcional</h2>
+    <p>La carga mantiene un estado que no se puede recrear, o una parada cuesta más que la batería. Servidores, terminales de punto de venta, instrumentos de laboratorio en mitad de un ensayo, control de accesos y nodos de telecomunicaciones entran aquí. En estos casos la pregunta no es si comprar un SAI, sino cuántos minutos de autonomía tolera la operación.</p>
+    <p>Lo que esa instalación también debería preguntarse es qué alimenta al SAI. Un SAI conectado a un suministro fuera de su ventana de entrada pasará la vida en batería, y el banco se sustituirá mucho más a menudo de lo que suponía el cálculo de autonomía.</p>
+
+    <h2>La configuración a la que llegan casi todas las instalaciones</h2>
+    <p>Primero el estabilizador, después el SAI. El estabilizador toma el suministro de entrada y lo mantiene dentro de la ventana que acepta el cargador del SAI, de modo que este carga siempre que hay red y solo usa batería cuando la red se ha ido de verdad. El orden importa: un SAI colocado antes de un estabilizador no protege nada, porque el estabilizador sigue viendo el suministro en bruto.</p>
+    <p>Dos detalles deciden si esto funciona. El estabilizador debe dimensionarse por la corriente de entrada del SAI, incluida la aportación del cargador y la punta de arranque del propio SAI, y no por la potencia de salida de este. Y la ventana de salida del estabilizador debe quedar cómodamente dentro de la ventana de entrada del SAI, o los dos equipos se pasarán la carga y ninguno se comportará de forma previsible.</p>
+
+    <h2>Dimensionar sin inventar cifras</h2>
+    <p>Tres reglas cubren la mayoría de los errores. Primera, dimensionar por la corriente real que consume la carga, no por los kVA de placa de un solo aparato. Segunda, añadir margen para el arranque de motores, porque un compresor que consume 8 A en régimen puede pedir varias veces más durante un segundo o dos. Tercera, en suministros trifásicos, comprobar el equilibrio de fases antes de elegir el equipo: un estabilizador regula fase a fase y un cuadro mal equilibrado llevará una fase al límite mientras las otras van de vacío.</p>
+    <p>Los modelos monofásicos con servomotor de YOMIN se fabrican en potencias como 10 kW / 15 kVA, con variantes de 110 V y 230 V, y la gama se extiende a los modelos trifásicos TNS, de modo que la capacidad de paso necesaria para un taller o un edificio pequeño se cubre sin apilar varios equipos domésticos en paralelo.</p>
+
+    <h2>Qué debe incluir la consulta</h2>
+    <ul>
+      <li><strong>Qué falla primero</strong> &mdash; el equipo o el propio suministro. Esta sola respuesta decide entre los dos productos.</li>
+      <li><strong>El rango de tensión de entrada medido en sitio</strong>, a lo largo de un día completo, no una sola lectura a mediodía.</li>
+      <li><strong>La lista de cargas con corriente de régimen y de arranque</strong>, y si alguna carga es trifásica.</li>
+      <li><strong>Si hay un SAI instalado o previsto</strong>, y su ventana de entrada en tal caso.</li>
+      <li><strong>Las condiciones ambientales</strong>, porque un estabilizador en un local sin acondicionar se ve afectado por el mismo calor que castiga a la carga.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Puede un estabilizador sustituir a un SAI?</h3>
+    <p>No. Un estabilizador no almacena energía, así que su salida cae a cero cuando cae el suministro. Corrige la tensión; no mantiene una carga durante un corte.</p>
+    <h3>¿Puede un SAI sustituir a un estabilizador?</h3>
+    <p>Solo dentro de la estrecha ventana de entrada que acepta su cargador. Con un suministro que se sale ampliamente de ella, el SAI pasa a batería y se descarga, lo que acorta la vida del banco y acaba dejando la carga sin protección.</p>
+    <h3>¿Qué se instala primero, el estabilizador o el SAI?</h3>
+    <p>El estabilizador, entre la red y el SAI, para que el cargador del SAI vea siempre una entrada aceptable. Un SAI delante de un estabilizador protege al estabilizador, no a la carga.</p>
+    <h3>¿Consume electricidad un estabilizador?</h3>
+    <p>Todo transformador tiene pérdidas, y un modelo con servomotor consume además energía para mover su mecanismo. La comparación relevante es con el coste de las averías que evita, que en una instalación con mucha carga de motor suele ser muy superior.</p>
+    <h3>¿Cuánto dura un estabilizador comparado con un SAI?</h3>
+    <p>Un estabilizador con servomotor tiene una escobilla y un mecanismo de accionamiento que se desgastan con el uso, y son piezas de mantenimiento. Un SAI lleva una batería que se sustituye en un ciclo fijo con independencia del uso: los perfiles de mantenimiento son muy distintos.</p>
+    
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Está definiendo un estabilizador para una red frágil?</h2>
+    <p>Indíquenos el rango de tensión de entrada medido, la lista de cargas con sus corrientes de arranque y si aguas abajo hay un SAI. Fabricamos estabilizadores monofásicos con servomotor y de relés, y modelos trifásicos TNS, precisamente para este servicio.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar presupuesto</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+<script>(function(){var M={en:'',fr:'-fr',es:'-es',ar:'-ar'};var h=location.pathname.split('/').pop()||'';var b=h.replace(/-(?:fr|es|ar)$/,'').replace(/\.html$/,'');var ext=/\.html$/.test(h)?'.html':'';document.querySelectorAll('.lopt,.mlb').forEach(function(btn){var l=btn.getAttribute('data-lang');if(!l||!(l in M))return;btn.addEventListener('click',function(ev){ev.stopImmediatePropagation();ev.preventDefault();try{localStorage.setItem('ym_lang',l)}catch(e){}location.href=b+M[l]+ext;},true);});})();</script>
+</html>
