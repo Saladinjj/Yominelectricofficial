@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/solid-core-current-transformer/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformateur de courant à noyau plein : définition, symbole et schéma</title>
+<meta name="description" content="Ce qu'est un transformateur de courant à noyau plein, ce qui le distingue des modèles ouvrants et à passage, comment lire son symbole et son schéma de câblage, et comment spécifier rapport, classe et puissance de charge.">
+<meta property="og:title" content="Transformateur de courant à noyau plein : définition, symbole et schéma">
+<meta property="og:description" content="Ce qu'est un transformateur de courant à noyau plein, ce qui le distingue des modèles ouvrants et à passage, comment lire son symbole et son schéma de câblage, et comment spécifier rapport, classe et puissance de charge.">
+<meta property="og:url" content="https://www.yominelectric.com/blog/solid-core-current-transformer-fr">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/solid-core-current-transformer/card.png">
+<meta property="og:site_name" content="Yomin Electric">
+<meta property="og:locale" content="fr">
+<link rel="canonical" href="https://www.yominelectric.com/blog/solid-core-current-transformer-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/solid-core-current-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/solid-core-current-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/solid-core-current-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/solid-core-current-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/solid-core-current-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Transformateur de courant à noyau plein : définition, symbole et schéma",
+    "description": "Ce qu'est un transformateur de courant à noyau plein, ce qui le distingue des modèles ouvrants et à passage, comment lire son symbole et son schéma de câblage, et comment spécifier rapport, classe et puissance de charge.",
+    "image": "https://www.yominelectric.com/assets/images/blog/solid-core-current-transformer/hero.png",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "inLanguage": "fr",
+    "author": {
+      "@type": "Organization",
+      "name": "YOMIN Electric Co., Ltd."
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "YOMIN Electric Co., Ltd.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.yominelectric.com/assets/images/logo.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.yominelectric.com/blog/solid-core-current-transformer-fr"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "fr",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quelle différence entre un transformateur de courant à noyau plein et à noyau ouvrant ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le noyau plein forme un circuit magnétique continu : le conducteur primaire doit être déconnecté et enfilé. Le noyau ouvrant s'ouvre et se referme autour d'un câble existant. Le premier conserve plus stablement sa précision faute de joint, le second s'installe sans coupure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Peut-on installer un TC à noyau plein sur un câble sous tension ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Le circuit doit être ouvert pour faire passer le conducteur dans le noyau, ce qui suppose une fenêtre de coupure planifiée. Si elle est impossible, un modèle ouvrant est la solution adaptée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Que se passe-t-il si le secondaire d'un transformateur de courant reste ouvert ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le TC cherche à débiter tout son courant de rapport dans un circuit ouvert et développe une tension très élevée à ses propres bornes secondaires, ce qui est dangereux et peut détruire le bobinage. Gardez le shunt fermé dès que le circuit secondaire est interrompu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Un rapport plus élevé donne-t-il une meilleure mesure ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Un rapport très supérieur à la charge réelle place le point de fonctionnement en bas d'échelle, là où l'erreur relative est la plus forte. Dimensionnez le rapport sur la charge attendue pour que la mesure se situe dans la partie haute de la plage."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Accueil</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Produits <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Processus</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">À propos</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Devis</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformateurs de courant</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Transformateur de courant à noyau plein : définition, symbole et schéma</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>5 décembre 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/solid-core-current-transformer/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/solid-core-current-transformer/hero.png" alt="Transformateurs de courant toriques à noyau plein montés sur jeux de barres pour le comptage basse tension" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p><strong>Réponse courte :</strong> un transformateur de courant à noyau plein est un tore ou un bloc d'une seule pièce dans lequel le conducteur primaire doit être enfilé : le circuit doit donc être ouvert pour l'installer, ce qui le destine aux équipements neufs plutôt qu'à la rénovation. Il offre la précision la plus stable de la famille basse tension, car le noyau n'a ni joint introduisant un entrefer ni verrou susceptible de se desserrer. Les modèles ouvrants existent pour le cas inverse : un câble existant qu'on ne peut pas déconnecter.</p>
+
+    <h2>Ce que décrit réellement l'expression « noyau plein »</h2>
+    <p>Le terme désigne le circuit magnétique, non le boîtier. Dans un transformateur de courant à noyau plein, le noyau est un anneau continu — tôle laminée ou bloc moulé — autour duquel le secondaire est réparti et à travers lequel passe le primaire. Rien ne s'ouvre : le flux ne traverse jamais d'entrefer.</p>
+    <p>Ce seul détail explique l'essentiel du comportement. Un noyau continu conserve ses caractéristiques de magnétisation en température et au fil des années, si bien que l'erreur de rapport reste celle du moment de la fabrication. Un noyau avec joint évolue à mesure que les faces s'oxydent ou que le verrou se relâche, et cette évolution se manifeste d'abord par une dérive de la mesure à faible courant, non par une panne franche.</p>
+    <p>Les modèles à noyau plein sont donc retenus lorsque la mesure est l'objectif : comptage facturé, refacturation, enregistrement de qualité d'onde et entrées de protection qui doivent rester reproductibles d'un cycle de maintenance à l'autre.</p>
+    <h2>Noyau plein, noyau ouvrant et passage : même fonction, installation différente</h2>
+    <p>Les trois familles ramènent le courant primaire à une valeur secondaire mesurable. Ce qui les distingue, c'est la manière d'entourer le conducteur, et c'est ce qui décide de leur emploi.</p>
+    <table>
+      <thead><tr><th></th><th>Noyau plein</th><th>Noyau ouvrant</th><th>À passage (primaire barre)</th></tr></thead>
+      <tbody>
+        <tr><td>Installation</td><td>Conducteur à déconnecter puis à enfiler</td><td>Se referme autour d'un câble existant sans coupure</td><td>Barre ou jeu de barres traversant l'ouverture au montage</td></tr>
+        <tr><td>Continuité du noyau</td><td>Continue, sans joint</td><td>Deux demi-noyaux qui se rejoignent et se verrouillent</td><td>Continue</td></tr>
+        <tr><td>Stabilité de la précision</td><td>Stable dans le temps, aucun joint à se dégrader</td><td>Dépend de la propreté et du serrage des faces de joint</td><td>Stable, souvent le rapport le plus élevé</td></tr>
+        <tr><td>Emploi typique</td><td>Armoires neuves, comptage facturé et refacturation</td><td>Rénovation, audits énergétiques, tableaux existants</td><td>Appareillage, colonnes de barres, départs à fort courant</td></tr>
+        <tr><td>Contrainte</td><td>Nécessite une fenêtre de coupure</td><td>Plage de rapports et plafond de classe plus faibles</td><td>La barre doit faire partie de la construction</td></tr>
+      </tbody>
+    </table>
+    <p>Règle pratique : si l'installation peut être planifiée, retenez le noyau plein et sa meilleure précision. Si le câble est sous tension et ne peut être coupé, le noyau ouvrant n'est pas un compromis de confort : c'est la seule solution installable.</p>
+    <h2>Lire le symbole et le schéma d'un transformateur de courant</h2>
+    <p>Sur un schéma unifilaire, le transformateur de courant apparaît sous forme d'un ou deux cercles enfilés sur le conducteur primaire, portant le rapport — 500/5, 1000/5 — et la classe, par exemple 0,5. Le primaire est dessiné comme le conducteur traversant, avec les repères P1 et P2 ; le secondaire sort en S1 et S2. Le sens de ces quatre bornes détermine le signe du rapport, ce qui compte dès que deux TC partagent un compteur ou qu'un relais de protection les compare.</p>
+    <p>Un schéma complet montre trois éléments au-delà du symbole. D'abord la charge secondaire : bobine courant du compteur, entrée du relais ou borne d'essai. Ensuite le shunt de court-circuit entre S1 et S2, qui doit être fermé chaque fois que le circuit secondaire est ouvert pour un essai — un secondaire ouvert sur un TC sous tension développe une tension très élevée à ses propres bornes. Enfin la mise à la terre : un seul côté du secondaire est mis à la terre, en un seul point.</p>
+    <p>À la lecture d'un plan, vérifiez la convention de sens avant le rapport. Un P1/P2 inversé donne une valeur de bon module et de signe faux : c'est la cause classique d'un compteur qui enregistre de l'export alors que le site consomme.</p>
+    <h2>Rapport, classe et charge : les trois valeurs qui décident de l'aptitude</h2>
+    <p>Ces trois valeurs figurent sur chaque plaque et interagissent. En modifier une sans les autres, c'est commander correctement et appliquer incorrectement.</p>
+    <table>
+      <thead><tr><th>Valeur</th><th>Signification</th><th>Conséquence si elle est ignorée</th></tr></thead>
+      <tbody>
+        <tr><td>Rapport</td><td>Courant primaire sur courant secondaire, par exemple 1000/5</td><td>Un rapport très supérieur à la charge réelle place la mesure en bas d'échelle, là où l'erreur est maximale</td></tr>
+        <tr><td>Classe</td><td>La limite de précision, par exemple classe 0,5 ou 1,0</td><td>Utiliser une classe de mesure pour facturer alors qu'une classe de protection a été livrée sort la mesure de l'erreur admise</td></tr>
+        <tr><td>Charge</td><td>La puissance secondaire, en VA, que le TC peut alimenter en tenant sa classe</td><td>Ajouter un compteur, un enregistreur et du câblage secondaire long peut dépasser la charge et dégrader la précision sans défaut visible</td></tr>
+      </tbody>
+    </table>
+    <p>Dimensionnez le rapport sur la charge attendue, pas sur le calibre du disjoncteur. Un TC choisi pour un arrivée de 2000 A lira une charge de 300 A sur une faible fraction de sa plage, et l'erreur relative y est la plus défavorable.</p>
+    <h2>Les règles de pose qui décident de la justesse de la mesure</h2>
+    <ul>
+      <li><strong>Ne jamais ouvrir le secondaire en charge.</strong> Gardez le shunt fermé jusqu'au rétablissement du circuit secondaire ; un secondaire ouvert est un danger sous tension.</li>
+      <li><strong>Mettre le secondaire à la terre en un seul point.</strong> Une seconde terre crée une boucle qui fait circuler un courant parasite dans le circuit de mesure.</li>
+      <li><strong>Maintenir un câblage secondaire court et de section adaptée.</strong> Les longues distances ajoutent de la charge, et c'est la charge qui fait sortir un appareil de classe 0,5 de sa classe.</li>
+      <li><strong>Respecter le sens P1.</strong> P1 est orienté côté alimentation ; l'inverser inverse le signe mesuré.</li>
+      <li><strong>Adapter le primaire au conducteur, pas à l'ouverture.</strong> Un conducteur très inférieur à l'ouverture rend la répartition du flux inégale et le rapport légèrement faux.</li>
+    </ul>
+    <h2>Les transformateurs de courant à noyau plein de la gamme YOMIN</h2>
+    <p>YOMIN fabrique les deux familles, de sorte que le choix se fait sur l'installation et non sur la disponibilité. La série MR-85 est un transformateur de courant basse tension monophasé 5000/5 A en classe 0,5/1,0, retenu lorsqu'un rapport primaire élevé est nécessaire dans un circuit de comptage ou de surveillance. La série MES 62/30 couvre le rapport plus faible de 150/5 A en format torique, et la série RCT est une unité torique monophasée de haute précision pour réseaux 50 Hz et 60 Hz.</p>
+    <p>Lorsque le câble ne peut être coupé, la gamme ouvrable couvre la rénovation : le DP-816 est un modèle ouvrant 1000/5 A classe 0,5 pour circuits 720 V AC, et le modèle ouvrant 2000/5 A classe 0,5 couvre les départs plus puissants. L'ensemble figure sous <a href="/products/current-transformer">transformateurs de courant</a>. Pour le calcul de sélection, <a href="/blog/choosing-a-current-transformer">comment choisir un transformateur de courant</a> détaille rapport, classe et charge, et <a href="/blog/current-transformer-connection-guide">le guide de raccordement</a> reprend le détail de câblage derrière le schéma ci-dessus.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Quelle différence entre un transformateur de courant à noyau plein et à noyau ouvrant ?</h3>
+    <p>Le noyau plein forme un circuit magnétique continu : le conducteur primaire doit être déconnecté et enfilé. Le noyau ouvrant s'ouvre et se referme autour d'un câble existant. Le premier conserve plus stablement sa précision faute de joint, le second s'installe sans coupure.</p>
+    <h3>Peut-on installer un TC à noyau plein sur un câble sous tension ?</h3>
+    <p>Non. Le circuit doit être ouvert pour faire passer le conducteur dans le noyau, ce qui suppose une fenêtre de coupure planifiée. Si elle est impossible, un modèle ouvrant est la solution adaptée.</p>
+    <h3>Que se passe-t-il si le secondaire d'un transformateur de courant reste ouvert ?</h3>
+    <p>Le TC cherche à débiter tout son courant de rapport dans un circuit ouvert et développe une tension très élevée à ses propres bornes secondaires, ce qui est dangereux et peut détruire le bobinage. Gardez le shunt fermé dès que le circuit secondaire est interrompu.</p>
+    <h3>Un rapport plus élevé donne-t-il une meilleure mesure ?</h3>
+    <p>Non. Un rapport très supérieur à la charge réelle place le point de fonctionnement en bas d'échelle, là où l'erreur relative est la plus forte. Dimensionnez le rapport sur la charge attendue pour que la mesure se situe dans la partie haute de la plage.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous spécifiez des transformateurs de courant pour une armoire de comptage ?</h2>
+    <p>Indiquez le rapport primaire, la classe de précision, la charge des appareils raccordés et si le conducteur peut être déconnecté. Nous confirmerons la famille et les bornes à reporter sur le schéma.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
