@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/panel-meter-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteurs encastrables : analogique, numérique ou communicant</title>
+<meta name="description" content="Spécifier un compteur encastrable : analogique ou numérique, branchement direct ou par TC, classe de précision, et quand un compteur communicant est utile.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/panel-meter-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/panel-meter-guide-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/panel-meter-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/panel-meter-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/panel-meter-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/panel-meter-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/panel-meter-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Compteurs encastrables : analogique ou numérique, et la place du compteur communicant",
+      "description": "Spécifier un compteur encastrable : analogique ou numérique, branchement direct ou par TC, classe de précision, et quand un compteur communicant est utile.",
+      "image": "https://www.yominelectric.com/assets/images/blog/panel-meter-guide/hero.png",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/panel-meter-guide-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre un compteur encastrable et un compteur sur rail DIN ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le compteur encastrable se monte dans une découpe de porte ou de façade, afficheur face à l'opérateur. Le compteur rail DIN se clipse à l'intérieur de l'enceinte. La mesure peut être identique ; seule change la position de l'affichage et le cheminement du câblage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il un compteur à branchement direct ou par TC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le branchement direct convient jusqu'au calibre des bornes du compteur, souvent autour de 100 A. Au-delà, un transformateur de courant à secondaire 5 A ou 1 A sort le câble de puissance du compteur et devient le choix normal en départ et en tête d'installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La classe 1.0 suffit-elle pour refacturer un locataire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La classe 1.0 est la référence courante en sous-comptage et en répartition interne des coûts. Si le relevé alimente une facture commerciale ou un règlement de distributeur, spécifiez la classe 0.5S et vérifiez la réglementation métrologique applicable au site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tout compteur numérique doit-il être un compteur communicant ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Un compteur communicant ajoute la communication, souvent une tarification distante ou un coupure à distance, pour les distributeurs et les bailleurs. Dans une armoire, un compteur numérique multifonction avec afficheur local et sortie impulsion ou Modbus fournit en général la donnée utile à moindre coût."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>Compteurs d'énergie</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Compteurs encastrables : analogique ou numérique, et la place du compteur communicant</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Équipe technique ET</strong>
+      <span class="divider"></span>
+      <span>6 décembre 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lecture</span>
+    </div>
+  </section>
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/panel-meter-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/panel-meter-guide/hero.png" alt="Compteur numérique triphasé encastrable avec afficheur LCD monté en porte d'armoire" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+    <p><strong>Un compteur encastrable est un appareil monté dans une découpe de porte d'armoire ou de façade, de sorte que la lecture se fasse face à l'opérateur du tableau.</strong> Le choix se ramène à quatre questions : ce que l'afficheur doit montrer, si le circuit est raccordé directement ou par transformateur de courant, quelle classe de précision l'application exige réellement, et si le compteur doit communiquer. Analogique ou numérique, communicant ou non, sont des réponses qui découlent de ces quatre points.</p>
+
+    <p>Le compteur encastrable est la partie du tableau que l'on regarde tous les jours et que l'on spécifie en dernier. Cet ordre est inversé. Le compteur détermine la découpe, la découpe détermine la porte, et la porte est la pièce qui part en thermolaquage puis en livraison. Ce guide part donc de la mesure pour remonter vers le matériel.</p>
+
+    <h2>Ce qu'est un compteur encastrable, et ce qu'il n'est pas</h2>
+    <p>Le critère déterminant n'est pas la technologie interne mais le lieu d'installation. Un compteur encastrable occupe une découpe en face avant, de sorte que l'afficheur reste visible sans ouvrir la porte. Un compteur sur rail DIN se clipse à l'intérieur de l'enceinte et se lit en ouvrant celle-ci, ou par un système de communication qui l'interroge.</p>
+    <p>Les deux peuvent mesurer le même circuit avec la même précision. La différence est opérationnelle : qui doit voir la valeur, à quelle fréquence, et que se passe-t-il porte fermée. Un local technique visité deux fois par jour veut un afficheur à hauteur des yeux. Une armoire de comptage locatif relevée à distance veut un appareil sur rail avec sortie impulsion ou bus. La <a href="/blog/din-rail-vs-panel-meters">comparaison rail DIN et compteur encastrable</a> détaille ce choix de montage.</p>
+    <p>Parmi les compteurs encastrables, deux fonctions distinctes sont souvent confondues. L'appareil de mesure affiche une valeur instantanée — courant, tension, facteur de puissance — pour l'opérateur. Le compteur d'énergie totalise des kilowattheures pour la facturation ou le reporting. Certains appareils numériques font les deux, d'où la fréquence du terme « multifonction », mais l'exigence de précision d'une valeur affichée et celle d'une grandeur facturée ne sont pas identiques et ne doivent pas être traitées comme telles.</p>
+
+    <h2>Analogique ou numérique : les vrais compromis</h2>
+    <p>Les compteurs analogiques ne sont pas obsolètes. Sur un tableau où l'électricien doit voir d'un coup d'œil si une phase est chargée ou dérive, un appareil ferromagnétique à aiguille le fait mieux qu'un chiffre qu'il faut lire. Le numérique s'impose partout où la valeur doit être enregistrée, transmise ou comparée à une consigne.</p>
+
+    <table>
+      <thead>
+        <tr><th>Critère</th><th>Compteur analogique</th><th>Compteur numérique</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lecture à distance</td><td>Fort — position de l'aiguille et vitesse de variation visibles à travers la salle</td><td>Dépend de la taille et du contraste ; un petit LCD doit être approché</td></tr>
+        <tr><td>Tendance et fluctuation</td><td>Montre naturellement le mouvement et les dépassements</td><td>Affiche des valeurs échantillonnées ; le clignotement peut masquer les excursions courtes</td></tr>
+        <tr><td>Précision</td><td>Classe généralement plus basse, suffisante en indication</td><td>Classes plus élevées disponibles, adaptées au mesurage et à la facturation</td></tr>
+        <tr><td>Alimentation auxiliaire</td><td>Généralement aucune — autoalimenté par le circuit mesuré</td><td>Généralement nécessaire ; la perte d'alimentation éteint l'afficheur</td></tr>
+        <tr><td>Sorties</td><td>Aucune</td><td>Impulsion, RS485/Modbus, relais d'alarme sont courants</td></tr>
+        <tr><td>Grandeurs multiples</td><td>Une grandeur par appareil</td><td>Tension, courant, puissance, énergie et facteur de puissance dans un seul boîtier</td></tr>
+        <tr><td>Comportement en panne</td><td>Échec visible — l'aiguille s'arrête ou se bloque</td><td>Peut échouer silencieusement en affichant un chiffre plausible</td></tr>
+      </tbody>
+    </table>
+    <p>La dernière ligne mérite une pause. Un compteur numérique dont l'étalonnage a dérivé affiche toujours un chiffre convaincant, et personne ne s'en aperçoit avant qu'une facture ne concorde plus avec un sous-compteur. Quelle que soit la technologie, l'intervalle d'étalonnage appartient au plan de maintenance.</p>
+
+    <h2>Branchement direct ou par transformateur de courant</h2>
+    <p>C'est la décision qui impose le plus souvent une refonte, car elle change le câble, l'enceinte et parfois toute la philosophie du comptage.</p>
+
+    <table>
+      <thead>
+        <tr><th></th><th>Branchement direct</th><th>Par transformateur de courant</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Plage typique</td><td>Jusqu'au calibre des bornes du compteur, souvent environ 100 A</td><td>Toute intensité, limitée par le rapport du TC choisi</td></tr>
+        <tr><td>Cheminement du câble</td><td>Le courant de charge traverse les bornes du compteur</td><td>Le courant de charge traverse le primaire du TC ; seul le secondaire entre dans le compteur</td></tr>
+        <tr><td>Conséquence d'une panne</td><td>Un défaut du compteur peut couper le circuit</td><td>Un défaut du compteur n'interrompt pas le chemin de puissance</td></tr>
+        <tr><td>Changement de rapport</td><td>Exige un autre compteur</td><td>Exige un autre TC, ou un rapport reprogrammé</td></tr>
+        <tr><td>Contrôle à la mise en service</td><td>Couple de serrage des bornes et ordre des phases</td><td>Polarité du TC, programmation du rapport, fardeau secondaire et shunts de court-circuitage</td></tr>
+      </tbody>
+    </table>
+    <p>Au-delà d'environ 100 A, le montage par TC cesse d'être optionnel en pratique. Il évite aussi d'amener un câble lourd jusqu'à un appareil en porte, ce qui est la première raison pour laquelle un comptage de tableau est refait en fin de projet. Le <a href="/blog/commercial-metering-what-is-a-ct-operated-energy-meter">guide du compteur d'énergie à TC</a> traite le choix du rapport et le câblage secondaire.</p>
+
+    <h2>Classe de précision : ce que la classe 1.0 achète et n'achète pas</h2>
+    <p>La classe de précision s'exprime en limite d'erreur en pourcentage sur une plage de courant définie. La classe 1.0 signifie que l'erreur du compteur reste dans ±1 % de la valeur mesurée dans les conditions définies par la norme. La classe 0.5S resserre cette limite et étend la plage sur laquelle elle s'applique, ce qui compte lorsqu'un site fonctionne longtemps à faible charge.</p>
+    <p>Pour la répartition interne des coûts, le sous-comptage locatif et le reporting d'usine, la classe 1.0 est le choix d'ingénierie normal, et c'est la construction de la plupart des compteurs numériques multifonctions de cette catégorie. Le compteur numérique triphasé multifonction YEM321EI de YOMIN est spécifié en classe 1.0 pour le mesurage résidentiel, commercial et industriel, ce qui le place exactement dans ce rôle.</p>
+    <p>Lorsque le relevé devient la base d'une facture commerciale ou d'une liquidation avec un distributeur, l'exigence passe généralement en classe 0.5S et dépend des homologations nationales applicables au site. Ne supposez pas qu'un appareil de classe 1.0 puisse être « amélioré » par étalonnage : la classe est une propriété de la conception, pas un réglage. Le <a href="/blog/energy-meter-accuracy-class-guide">guide des classes de précision</a> précise les plages et les tolérances.</p>
+
+    <h2>Où le compteur communicant est pertinent, et où c'est un mauvais achat</h2>
+    <p>L'intérêt de recherche pour les compteurs communicants progresse : au Royaume-Uni, le signal de thème associé à « smart meter » a augmenté de 80 % sur les sept jours précédant le 6 décembre 2026. Cette dynamique arrive souvent dans les cahiers des charges sous forme d'exigence plutôt que de question. Il vaut donc la peine de séparer ce que fait un compteur communicant de ce dont un tableau a besoin.</p>
+    <p>Un compteur communicant ajoute la communication et, selon le marché, la gestion de tarif à distance, le pilotage de charge ou le sectionnement à distance. Ces fonctions existent pour un distributeur ou un bailleur gérant de nombreux sites. Dans une armoire industrielle unique, elles sont souvent inutilisées ou déjà assurées par la gestion technique du bâtiment qui interroge le tableau.</p>
+    <p>Trois questions tranchent le sujet :</p>
+    <ul>
+      <li><strong>Qui exploite la donnée ?</strong> Si c'est une plateforme distante qui facture ou équilibre la charge, un compteur communicant justifie son coût. Si c'est l'électricien devant la porte, un afficheur et une sortie impulsion suffisent.</li>
+      <li><strong>Le protocole est-il compatible ?</strong> Un compteur communicant qui parle un protocole que votre passerelle ignore devient un appareil d'affichage plus cher.</li>
+      <li><strong>La fonction supplémentaire est-elle approuvée pour l'usage ?</strong> Le comptage de facturation est une activité réglementée dans la plupart des marchés ; une fonction de communication ne confère aucune homologation.</li>
+    </ul>
+    <p>Pour les tableaux qui ont besoin de visibilité sans relation avec un distributeur, un compteur numérique multifonction avec afficheur local et sortie impulsion ou Modbus couvre le besoin à moindre coût et avec moins de modes de défaillance. La <a href="/blog/what-is-a-smart-panel-meter-and-how-does-it-differ-from-a-traditional-panel-meter">comparaison des compteurs de tableau communicants</a> détaille les différences fonctionnelles.</p>
+
+    <h2>Les détails de montage en façade qui décident de la réception du projet</h2>
+    <p>La plupart des problèmes de compteur encastrable à la mise en service sont mécaniques ou de câblage, pas de mesure.</p>
+    <ul>
+      <li><strong>Les dimensions de découpe viennent de la fiche technique, pas d'un mètre.</strong> Découpez la porte avant le thermolaquage et vérifiez le débord de la façade : un compteur qui entre dans le trou mais pas sous le cadre ressemble à un défaut de fabrication.</li>
+      <li><strong>La profondeur derrière la porte.</strong> Un compteur numérique multifonction est plus profond qu'un appareil analogique, et le capot de bornes exige un rayon de courbure suffisant.</li>
+      <li><strong>Ordre des phases et polarité des TC.</strong> Un secondaire de TC inversé donne une puissance négative ou absurde, qui ressemble à une panne du compteur. Le <a href="/blog/energy-meter-wiring-diagram">schéma de câblage du compteur d'énergie</a> est la référence de contrôle.</li>
+      <li><strong>Étanchéité et indice de protection.</strong> Un compteur en porte rompt l'indice de l'enceinte au niveau de la découpe si le joint n'est pas correctement en place. Sur une armoire extérieure, c'est la différence entre deux ans et dix ans de durée de vie.</li>
+      <li><strong>Étiquetez le compteur, pas seulement le circuit.</strong> Le suivant doit savoir quel rapport de TC et quel multiplicateur s'appliquent à la valeur affichée.</li>
+    </ul>
+    <p>YOMIN fournit des compteurs en façade dans les deux technologies : le compteur d'énergie actif monophasé DD862 pour les installations intérieures et extérieures classiques, et l'appareil numérique triphasé multifonction YEM321EI en classe 1.0. La gamme figure sous <a href="/products/energy-meter">compteurs d'énergie</a>.</p>
+
+    <h2>Liste de vérification</h2>
+    <ul>
+      <li><strong>Grandeurs à afficher</strong> — une seule valeur ou un jeu multifonction.</li>
+      <li><strong>Technologie d'affichage</strong> adaptée à qui lit et à quelle distance.</li>
+      <li><strong>Mode de raccordement</strong> — direct jusqu'au calibre des bornes, par TC au-delà, avec le rapport consigné.</li>
+      <li><strong>Classe de précision</strong> adaptée à l'usage : indication, répartition des coûts ou règlement.</li>
+      <li><strong>Communication</strong> seulement si quelque chose en aval l'exploite, et dans un protocole que la passerelle gère.</li>
+      <li><strong>Découpe et profondeur</strong> confirmées sur la fiche technique avant de percer la porte.</li>
+      <li><strong>Environnement</strong> — intérieur ou extérieur, et indice de protection que le joint de porte peut réellement tenir.</li>
+    </ul>
+    <p>Transmettez le courant du circuit, le mode de raccordement, la classe et la découpe : le compteur peut être confirmé sur le plan de porte plutôt qu'après perçage. Devis et fiches techniques passent par le <a href="/contact">formulaire de contact</a>.</p>
+    <h2>Questions fréquentes</h2>
+    <h3>Quelle différence entre un compteur encastrable et un compteur sur rail DIN ?</h3>
+    <p>Le compteur encastrable se monte dans une découpe de porte ou de façade, afficheur face à l'opérateur. Le compteur rail DIN se clipse à l'intérieur de l'enceinte. La mesure peut être identique ; seule change la position de l'affichage et le cheminement du câblage.</p>
+    <h3>Faut-il un compteur à branchement direct ou par TC ?</h3>
+    <p>Le branchement direct convient jusqu'au calibre des bornes du compteur, souvent autour de 100 A. Au-delà, un transformateur de courant à secondaire 5 A ou 1 A sort le câble de puissance du compteur et devient le choix normal en départ et en tête d'installation.</p>
+    <h3>La classe 1.0 suffit-elle pour refacturer un locataire ?</h3>
+    <p>La classe 1.0 est la référence courante en sous-comptage et en répartition interne des coûts. Si le relevé alimente une facture commerciale ou un règlement de distributeur, spécifiez la classe 0.5S et vérifiez la réglementation métrologique applicable au site.</p>
+    <h3>Tout compteur numérique doit-il être un compteur communicant ?</h3>
+    <p>Non. Un compteur communicant ajoute la communication, souvent une tarification distante ou un coupure à distance, pour les distributeurs et les bailleurs. Dans une armoire, un compteur numérique multifonction avec afficheur local et sortie impulsion ou Modbus fournit en général la donnée utile à moindre coût.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous spécifiez des compteurs encastrables ?</h2>
+    <p>Indiquez la découpe du panneau, le mode de branchement direct ou par TC, et la classe de précision requise. Nous fabriquons des compteurs analogiques et numériques multifonctions classe 1.0 pour montage en porte.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
