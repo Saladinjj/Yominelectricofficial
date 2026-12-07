@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="preload" as="image" href="/assets/images/blog/busbar-temperature-rise-guide/hero.png" fetchpriority="high">
+ <title>Calentamiento de barras colectoras: derrateo y IEC 61439 | Yomin Electric</title>
+ <meta name="description" content="Por qué la ampacidad es un límite de calentamiento: balance I2R, derrateo por ambiente y envolvente, puntos calientes en uniones y cómo se verifica el calentamiento.">
+ <meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/busbar-temperature-rise-guide/card.png">
+ <link rel="canonical" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-es">
+ <link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+ <link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-fr">
+ <link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-es">
+ <link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-ar">
+ <link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Calentamiento de una barra colectora: predecirlo y demostrarlo",
+      "description": "Por qué la ampacidad es un límite de calentamiento: balance I2R, derrateo por ambiente y envolvente, puntos calientes en uniones y cómo se verifica el calentamiento.",
+      "image": "https://www.yominelectric.com/assets/images/blog/busbar-temperature-rise-guide/hero.png",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/busbar-temperature-rise-guide-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Una barra más grande calienta siempre menos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A igual corriente sí, porque la resistencia baja más deprisa de lo que se pierde superficie por unidad de cobre. Pero la ganancia no es proporcional, y una barra mayor dentro de un armario cerrado puede seguir superando su límite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto derrateo debo prever por la envolvente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ningún número único es seguro para todos los armarios. El método defendible es aplicar los factores de la norma del conjunto y luego verificar la disposición real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La resistencia al cortocircuito forma parte del mismo control?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El calentamiento permanente y la resistencia al cortocircuito son dos límites distintos; hay que comprobar ambos y usar el más restrictivo."
+          }
+        }
+      ]
+    }
+  ]
+}
+ </script>
+ </head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Barras colectoras</span></div>
+    <span class="bh-tag">Guías técnicas</span>
+    <h1 class="bh-title">Calentamiento de una barra colectora: predecirlo y demostrarlo</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Equipo técnico ET</strong>
+      <span class="divider"></span>
+      <span>7 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/busbar-temperature-rise-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/busbar-temperature-rise-guide/hero.png" alt="Barras colectoras de cobre y aluminio montadas en paralelo dentro de un cuadro de baja tensión, con uniones y separación de soportes" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+<p><strong>El calentamiento de una barra colectora es la cifra que fija realmente su intensidad nominal. Una sección no transporta amperios: transporta amperios a una temperatura. Cambie el ambiente, cierre la envolvente, agrupe cuatro barras o apriete mal una unión, y el cobre que parecía suficiente en una tabla se sale de su clase.</strong> Predecir ese número y luego demostrarlo marca la diferencia entre un cuadro que pasa la verificación a la primera y otro que se rehace en obra.</p>
+
+    <h2>Por qué el valor del catálogo no es el de su cuadro</h2>
+    <p>La cifra de una ficha técnica suele darse para una barra sola al aire libre a un ambiente de referencia. Un cuadro de baja tensión es lo contrario: barras una al lado de otra, dentro de una caja de acero, por encima de aparatos que generan calor, a veces en un local mal ventilado. Cada una de esas condiciones lleva la misma barra a mayor temperatura para la misma corriente.</p>
+    <p>La pregunta útil no es nunca «cuánta intensidad soporta esta barra», sino «qué temperatura alcanzará, en esta envolvente, con esta corriente, a este ambiente». La segunda pregunta tiene respuesta y se calcula antes de cortar la chapa.</p>
+
+    <h2>El balance térmico en una línea</h2>
+    <p>El calor generado es $I^2R$ por unidad de longitud; el calor evacuado es proporcional a la superficie expuesta y a la diferencia entre la barra y el aire que la rodea. El régimen permanente es donde ambos se igualan. Todo lo práctico se deduce de ahí:</p>
+    <ul>
+      <li><strong>Duplicar la corriente cuadruplica el calor</strong>, porque la corriente va al cuadrado. Por eso el dimensionado no es lineal y una sobrecarga del 20&nbsp;% es un evento térmico serio.</li>
+      <li><strong>La resistencia baja al crecer la sección</strong>, y es la única palanca que reduce el calor generado a corriente fija.</li>
+      <li><strong>La superficie es la única palanca que aumenta la evacuación</strong> sin cambiar el conductor. De ahí la ventaja de la pletina sobre la barra redonda de igual masa, y de dos barras finas separadas frente a una gruesa con el mismo cobre.</li>
+    </ul>
+
+    <h2>Qué mueve la cifra en la práctica</h2>
+    <table>
+      <thead>
+        <tr><th>Factor</th><th>Efecto sobre el calentamiento</th><th>Qué hacer</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Temperatura ambiente</td><td>Se suma directamente; un local a 40&nbsp;&deg;C da 40&nbsp;&deg;C de ventaja</td><td>Diseñar para la temperatura real de verano, no para la media anual</td></tr>
+        <tr><td>Volumen y ventilación del armario</td><td>El aire confinado eleva la temperatura que ve la barra</td><td>Ventilar o derratear; los armarios cerrados son el peor caso</td></tr>
+        <tr><td>Número de barras en paralelo</td><td>Calentamiento mutuo entre barras próximas</td><td>Separarlas; no suponer que dos barras equivalen a dos veces una</td></tr>
+        <tr><td>Orientación</td><td>Una barra vertical y una horizontal no disipan igual</td><td>Seguir la disposición ensayada, no la más cómoda</td></tr>
+        <tr><td>Recubrimiento</td><td>Cambia emisividad superficial y resistencia de contacto</td><td>Elegir el recubrimiento por la unión, no por la estética</td></tr>
+        <tr><td>Calidad de las uniones</td><td>La resistencia de contacto es la fuente local dominante</td><td>Apretar al par especificado, con la arandela y la secuencia indicadas</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Derrateo, paso a paso</h2>
+    <ol>
+      <li><strong>Fijar la corriente permanente</strong> real, con diversidad, no la suma de cargas conectadas.</li>
+      <li><strong>Fijar el ambiente</strong> con datos de obra: máxima temperatura sostenida dentro del armario, no la media del local.</li>
+      <li><strong>Elegir una sección de partida</strong> en la tabla de ampacidad, usando el valor al aire libre solo como punto de inicio.</li>
+      <li><strong>Aplicar factores</strong> de ambiente, envolvente, agrupamiento y altitud hasta superar la corriente de servicio.</li>
+      <li><strong>Verificar el caso de defecto</strong> por separado: la resistencia al cortocircuito es otro límite y manda el más débil.</li>
+      <li><strong>Validar por ensayo o cálculo</strong> según la norma del conjunto, y registrar la disposición validada.</li>
+    </ol>
+    <p>Las tablas de ampacidad están en <a href="/blog/busbar-current-carrying-capacity">capacidad de transporte</a>; las reglas de conjunto en <a href="/blog/iec-61439-explained">IEC 61439 explicada</a>.</p>
+
+    <h2>Demostrarlo: la verificación del calentamiento</h2>
+    <p>En un conjunto de baja tensión el calentamiento no es una opinión: es una característica verificada del conjunto. El principio es simple: hacer funcionar la disposición representativa a su corriente nominal hasta que las temperaturas se estabilicen y registrar el calentamiento de barras, uniones, bornes y envolvente frente a los límites aplicables.</p>
+    <p>Tres consecuencias prácticas. La disposición ensayada es la aprobada, así que una barra de la misma sección con otro patrón de taladros no queda cubierta automáticamente. Los puntos de medida incluyen las uniones, porque una unión puede superar su límite mientras la barra detrás parece cómoda. Y el resultado pertenece al conjunto, no a la barra aislada: quien solo cita la ampacidad de la barra ha respondido a una pregunta menor.</p>
+
+    <h2>Aluminio con el mismo calentamiento</h2>
+    <p>El aluminio tiene mayor resistividad que el cobre, así que a igual corriente necesita más sección, pero pesa alrededor de un tercio menos, lo que cambia la separación de soportes, la carga del armario y la mano de obra. A igual calentamiento la comparación no es «qué metal es mejor» sino «qué conjunto pesa y cuesta menos instalar». Ver <a href="/blog/aluminum-busbar-guide">barra de aluminio</a> y <a href="/blog/copper-busbar-guide">cobre</a>.</p>
+
+    <h2>El calor está en las uniones</h2>
+    <p>Una unión es una discontinuidad deliberada y su resistencia de contacto nunca es cero. Dos superficies limpias, planas y bien apretadas dan una resistencia despreciable; una unión pintada, oxidada o poco apretada produce un punto caliente local que crece cuando el recubrimiento se degrada. La cámara térmica los encuentra en segundos en un cuadro en servicio, por eso la ruta de inspección se planifica en el diseño.</p>
+
+    <h2>Qué enviar con la consulta</h2>
+    <ul>
+      <li><strong>Corriente permanente</strong> y sobrecarga prevista, con el ciclo de servicio.</li>
+      <li><strong>Ambiente dentro del armario</strong> y si es ventilado o cerrado.</li>
+      <li><strong>Material y sección</strong> si ya están fijados; si no, corriente y espacio disponible.</li>
+      <li><strong>Detalle de unión</strong>: recubrimiento, diámetro de tornillo, par y superficie de contacto.</li>
+      <li><strong>Norma del conjunto</strong> que debe cumplirse, para integrar la verificación desde el inicio.</li>
+      <li><strong>Nivel y duración del defecto</strong>, porque el caso de cortocircuito puede mandar sobre el térmico.</li>
+    </ul>
+
+    <h2>Qué suministra YOMIN</h2>
+    <p>YOMIN Electric suministra material de medida y conexión a compañías eléctricas e industria en más de 95 países desde hace 30 años:</p>
+    <ul>
+      <li><strong>Barras rígidas de cobre y aluminio</strong>, aisladas o desnudas, cortadas, punzonadas y plegadas según plano, desde 50 piezas en barra aislada y 100 piezas en otros artículos rígidos.</li>
+      <li><strong>Barras de aluminio aisladas o desnudas</strong> para almacenamiento, campos solares y enlaces ligeros, desde 100 piezas.</li>
+      <li><strong>Barras laminadas compuestas</strong> cobre-aluminio, conjunto multicapa aislado, desde 100 piezas.</li>
+      <li><strong>Transformadores de corriente y medidores</strong>, para vigilar la barra instalada en lugar de suponerla.</li>
+    </ul>
+    <p>Como la barra se fabrica según plano, el plano lleva las hipótesis térmicas: sección, recubrimiento, patrón de taladros y separación de soportes los especifica el cliente. Ver <a href="/products/rigid-busbar">barra rígida</a> y <a href="/products/aluminum-busbar">aluminio</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Una barra más grande calienta siempre menos?</h3>
+    <p>A igual corriente sí, porque la resistencia baja más deprisa de lo que se pierde superficie por unidad de cobre. Pero la ganancia no es proporcional, y una barra mayor dentro de un armario cerrado puede seguir superando su límite por falta de aire para evacuar.</p>
+    <h3>¿Cuánto derrateo debo prever por la envolvente?</h3>
+    <p>Ningún número único es seguro para todos los armarios: depende del volumen, la ventilación, las fuentes de calor internas y el ambiente. El método defendible es aplicar los factores de la norma del conjunto y luego verificar la disposición real.</p>
+    <h3>¿La resistencia al cortocircuito forma parte del mismo control?</h3>
+    <p>No. El calentamiento permanente y la resistencia al cortocircuito son dos límites distintos. Una barra puede estar cómoda en su régimen permanente y quedarse corta para la corriente de defecto presunta y su duración.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Diseña un cuadro que debe pasar la verificación de calentamiento?</h2>
+    <p>Envíe la corriente permanente, el ambiente dentro del armario y la norma del conjunto aplicada. Fabricamos la barra según plano: sección, recubrimiento y taladros coinciden con la disposición validada.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-primary" href="https://wa.me/8619016543301" style="margin-inline-start:12px">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

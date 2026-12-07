@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="preload" as="image" href="/assets/images/blog/busbar-temperature-rise-guide/hero.png" fetchpriority="high">
+ <title>Échauffement d’un jeu de barres : déclassement et IEC 61439 | Yomin Electric</title>
+ <meta name="description" content="Pourquoi l’ampacité est une limite d’échauffement : bilan I2R, déclassement selon ambiance et enveloppe, points chauds de jonction et vérification de l’échauffement.">
+ <meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/busbar-temperature-rise-guide/card.png">
+ <link rel="canonical" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-fr">
+ <link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+ <link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-fr">
+ <link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-es">
+ <link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-ar">
+ <link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Échauffement d’un jeu de barres : le prévoir et le prouver",
+      "description": "Pourquoi l’ampacité est une limite d’échauffement : bilan I2R, déclassement selon ambiance et enveloppe, points chauds de jonction et vérification de l’échauffement.",
+      "image": "https://www.yominelectric.com/assets/images/blog/busbar-temperature-rise-guide/hero.png",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/busbar-temperature-rise-guide-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Une barre plus grosse chauffe-t-elle toujours moins ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "À courant égal, oui, car la résistance baisse plus vite que la surface ne diminue par unité de cuivre. Mais le gain n&rsquo;est pas proportionnel, et une barre plus grosse dans une armoire fermée peut encore dépasser sa limite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel déclassement prévoir pour une enveloppe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aucun chiffre unique n&rsquo;est sûr pour toutes les armoires. La méthode défendable consiste à appliquer les facteurs de la norme d&rsquo;ensemble retenue, puis à vérifier la disposition réelle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La tenue au court-circuit fait-elle partie du même contrôle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L&rsquo;échauffement en régime permanent et la tenue au court-circuit sont deux limites distinctes ; il faut vérifier les deux et retenir la plus contraignante."
+          }
+        }
+      ]
+    }
+  ]
+}
+ </script>
+ </head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>Jeux de barres</span></div>
+    <span class="bh-tag">Guides techniques</span>
+    <h1 class="bh-title">Échauffement d’un jeu de barres : le prévoir et le prouver</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Équipe technique ET</strong>
+      <span class="divider"></span>
+      <span>7 décembre 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/busbar-temperature-rise-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/busbar-temperature-rise-guide/hero.png" alt="Jeux de barres cuivre et aluminium côte à côte dans une armoire basse tension, montrant jonctions et espacement des supports" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+<p><strong>L&rsquo;échauffement d&rsquo;un jeu de barres est le chiffre qui fixe réellement son courant nominal. Une section ne transporte pas des ampères ; elle transporte des ampères à une certaine température. Changez l&rsquo;ambiance, fermez l&rsquo;enveloppe, groupez quatre barres ou serrez mal une jonction, et le cuivre qui semblait suffisant sur un tableau sort largement de sa classe.</strong> Prévoir ce chiffre, puis le prouver, fait la différence entre une armoire qui passe la vérification du premier coup et une armoire reprise sur site.</p>
+
+    <h2>Pourquoi la valeur du catalogue n&rsquo;est pas celle de votre armoire</h2>
+    <p>Une valeur de fiche technique est généralement donnée pour une barre seule en air libre à une ambiance de référence. Un tableau basse tension est l&rsquo;inverse : des barres côte à côte, dans un caisson métallique, au-dessus d&rsquo;appareils qui produisent de la chaleur, parfois dans un local mal ventilé. Chacune de ces conditions pousse la même barre plus haut pour le même courant.</p>
+    <p>La bonne question n&rsquo;est donc jamais « quel courant cette barre supporte-t-elle » mais « quelle température atteindra-t-elle, dans cette enveloppe, à ce courant, à cette ambiance ». La deuxième question a une réponse, et elle se calcule avant de découper la tôle.</p>
+
+    <h2>Le bilan thermique en une ligne</h2>
+    <p>La chaleur produite vaut $I^2R$ par unité de longueur ; la chaleur évacuée est proportionnelle à la surface exposée et à l&rsquo;écart entre la barre et l&rsquo;air ambiant. Le régime permanent est leur rencontre. Tout le reste en découle :</p>
+    <ul>
+      <li><strong>Doubler le courant quadruple la chaleur</strong>, puisque le courant est au carré. C&rsquo;est pourquoi le dimensionnement n&rsquo;est pas linéaire et pourquoi une surcharge de 20&nbsp;% est un événement thermique sérieux.</li>
+      <li><strong>La résistance baisse quand la section augmente</strong> : c&rsquo;est le seul levier qui réduit la chaleur produite à courant donné.</li>
+      <li><strong>La surface est le seul levier qui augmente l&rsquo;évacuation</strong> sans changer le conducteur. D&rsquo;où l&rsquo;avantage du plat sur le rond à masse égale, et celui de deux barres fines espacées sur une barre épaisse de même cuivre.</li>
+    </ul>
+
+    <h2>Ce qui déplace la valeur en pratique</h2>
+    <table>
+      <thead>
+        <tr><th>Facteur</th><th>Effet sur l&rsquo;échauffement</th><th>Que faire</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Température ambiante</td><td>S&rsquo;ajoute directement ; un local à 40&nbsp;&deg;C donne 40&nbsp;&deg;C d&rsquo;avance</td><td>Concevoir pour la température réelle d&rsquo;été, pas pour la moyenne annuelle</td></tr>
+        <tr><td>Volume et ventilation de l&rsquo;armoire</td><td>L&rsquo;air confiné élève la température vue par la barre</td><td>Ventiler ou déclasser ; les armoires fermées sont le pire cas</td></tr>
+        <tr><td>Nombre de barres en parallèle</td><td>Échauffement mutuel entre barres voisines</td><td>Espacer ; ne pas supposer que deux barres valent deux fois une</td></tr>
+        <tr><td>Orientation</td><td>Une barre verticale et une barre horizontale n&rsquo;évacuent pas pareil</td><td>Suivre la disposition essayée, pas la plus commode</td></tr>
+        <tr><td>Revêtement</td><td>Émissivité de surface et résistance de contact modifiées</td><td>Choisir le revêtement pour la jonction, pas pour l&rsquo;aspect</td></tr>
+        <tr><td>Qualité des jonctions</td><td>La résistance de contact est la source locale dominante</td><td>Serrer au couple prescrit, avec la rondelle et l&rsquo;ordre spécifiés</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Le déclassement, étape par étape</h2>
+    <ol>
+      <li><strong>Établir le courant permanent</strong> réel, diversité comprise, et non la somme des charges raccordées.</li>
+      <li><strong>Fixer l&rsquo;ambiance</strong> à partir des données du site : température maximale durable dans l&rsquo;armoire, pas la moyenne du local.</li>
+      <li><strong>Choisir une section de départ</strong> dans le tableau d&rsquo;ampacité, en n&rsquo;utilisant la valeur en air libre que comme point de départ.</li>
+      <li><strong>Appliquer les facteurs</strong> d&rsquo;ambiance, d&rsquo;enveloppe, de groupement et d&rsquo;altitude jusqu&rsquo;à dépasser le courant de service.</li>
+      <li><strong>Vérifier le cas de défaut</strong> séparément : la tenue au court-circuit est une autre limite, et la plus faible gouverne.</li>
+      <li><strong>Valider par essai ou par calcul</strong> selon la norme d&rsquo;ensemble, et consigner la disposition validée.</li>
+    </ol>
+    <p>Les tables d&rsquo;ampacité sont détaillées dans <a href="/blog/busbar-current-carrying-capacity">la capacité de transport</a> ; les règles d&rsquo;ensemble dans <a href="/blog/iec-61439-explained">IEC 61439 expliquée</a>.</p>
+
+    <h2>Prouver : la vérification de l&rsquo;échauffement</h2>
+    <p>Pour un ensemble basse tension, l&rsquo;échauffement n&rsquo;est pas une opinion : c&rsquo;est une caractéristique vérifiée de l&rsquo;ensemble. Le principe est simple : faire fonctionner la disposition représentative à son courant nominal jusqu&rsquo;à stabilisation, puis relever l&rsquo;échauffement des barres, des jonctions, des bornes et de l&rsquo;enveloppe au regard des limites applicables.</p>
+    <p>Trois conséquences pratiques. La disposition essayée est celle qui est approuvée : une barre de même section mais de schéma de perçage différent n&rsquo;est pas couverte d&rsquo;office. Les points de mesure incluent les jonctions, car une jonction peut dépasser sa limite alors que la barre derrière semble confortable. Et le résultat appartient à l&rsquo;ensemble, pas à la barre seule : un fournisseur qui ne cite que l&rsquo;ampacité de la barre a répondu à une question plus petite que la vôtre.</p>
+
+    <h2>L&rsquo;aluminium à échauffement égal</h2>
+    <p>L&rsquo;aluminium a une résistivité plus élevée que le cuivre : à courant égal il demande une section plus grande, mais il pèse environ un tiers de moins, ce qui change l&rsquo;espacement des supports, la charge de l&rsquo;armoire et la main-d&rsquo;œuvre. À échauffement égal, la comparaison n&rsquo;est pas « quel métal est meilleur » mais « quel ensemble est plus léger et moins cher à installer ». Voir <a href="/blog/aluminum-busbar-guide">jeu de barres aluminium</a> et <a href="/blog/copper-busbar-guide">cuivre</a>.</p>
+
+    <h2>La chaleur est dans les jonctions</h2>
+    <p>Une jonction est une discontinuité volontaire, et sa résistance de contact n&rsquo;est jamais nulle. Deux surfaces propres, planes et correctement serrées donnent une résistance négligeable ; une jonction peinte, oxydée ou sous-serrée donne un point chaud local qui s&rsquo;aggrave quand le revêtement se dégrade. La caméra thermique les trouve en quelques secondes sur une armoire en service : c&rsquo;est pourquoi le chemin d&rsquo;inspection se prévoit à la conception.</p>
+
+    <h2>Ce qu&rsquo;il faut joindre à la demande</h2>
+    <ul>
+      <li><strong>Courant permanent</strong> et surcharge prévue, avec le cycle de service.</li>
+      <li><strong>Ambiance dans l&rsquo;armoire</strong>, et caractère ventilé ou fermé.</li>
+      <li><strong>Matière et section</strong> si déjà fixées, sinon courant et espace disponible.</li>
+      <li><strong>Détails de jonction</strong> — revêtement, diamètre de boulon, couple et surface en contact.</li>
+      <li><strong>Norme d&rsquo;ensemble</strong> à satisfaire, pour intégrer la vérification dès le départ.</li>
+      <li><strong>Niveau et durée de défaut</strong>, car le cas court-circuit peut gouverner la section.</li>
+    </ul>
+
+    <h2>Ce que fournit YOMIN</h2>
+    <p>YOMIN Electric fournit du matériel de comptage et de connexion aux distributeurs et à l&rsquo;industrie dans plus de 95 pays depuis 30 ans :</p>
+    <ul>
+      <li><strong>Jeux de barres rigides cuivre et aluminium</strong>, isolés ou nus, découpés, poinçonnés et pliés sur plan, à partir de 50 pièces pour les barres isolées et de 100 pièces pour les autres articles rigides.</li>
+      <li><strong>Barres aluminium isolées ou nues</strong> pour stockage, champs solaires et liaisons légères, à partir de 100 pièces.</li>
+      <li><strong>Jeux de barres laminés composites</strong> cuivre-aluminium, ensemble multicouche isolé, à partir de 100 pièces.</li>
+      <li><strong>Transformateurs de courant et compteurs</strong>, pour surveiller la barre installée au lieu de la supposer.</li>
+    </ul>
+    <p>La barre étant fabriquée sur plan, le plan porte les hypothèses thermiques : section, revêtement, schéma de perçage et espacement des supports sont spécifiés par le client. Voir <a href="/products/rigid-busbar">jeu de barres rigide</a> et <a href="/products/aluminum-busbar">aluminium</a>.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Une barre plus grosse chauffe-t-elle toujours moins ?</h3>
+    <p>À courant égal, oui, car la résistance baisse plus vite que la surface ne diminue par unité de cuivre. Mais le gain n&rsquo;est pas proportionnel, et une barre plus grosse dans une armoire fermée peut encore dépasser sa limite, faute d&rsquo;air pour évacuer. Section et enveloppe se conçoivent ensemble.</p>
+    <h3>Quel déclassement prévoir pour une enveloppe ?</h3>
+    <p>Aucun chiffre unique n&rsquo;est sûr pour toutes les armoires : cela dépend du volume, de la ventilation, du nombre de sources de chaleur et de l&rsquo;ambiance. La méthode défendable consiste à appliquer les facteurs de la norme d&rsquo;ensemble retenue, puis à vérifier la disposition réelle.</p>
+    <h3>La tenue au court-circuit fait-elle partie du même contrôle ?</h3>
+    <p>Non. L&rsquo;échauffement en régime permanent et la tenue au court-circuit sont deux limites distinctes. Une barre peut être confortable à son courant nominal et sous-dimensionnée pour le courant de défaut présumé et sa durée.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous concevez une armoire qui doit passer la vérification d’échauffement ?</h2>
+    <p>Envoyez le courant permanent, l’ambiance dans l’armoire et la norme d’ensemble appliquée. Nous fabriquons la barre sur plan : section, revêtement et perçages correspondent à la disposition validée.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn btn-primary" href="https://wa.me/8619016543301" style="margin-inline-start:12px">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

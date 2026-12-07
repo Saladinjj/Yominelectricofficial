@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="preload" as="image" href="/assets/images/blog/data-center-busbar-guide/hero.png" fetchpriority="high">
+ <title>Data Center Power Distribution: Busbar for High-Density Racks | Yomin Electric</title>
+ <meta name="description" content="How busbar-based data center power distribution works: where cable stops scaling, rigid versus laminated versus flexible bar, temperature rise, grounding and what to specify.">
+ <meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/data-center-busbar-guide/card.png">
+ <link rel="canonical" href="https://www.yominelectric.com/blog/data-center-busbar-guide">
+ <link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/data-center-busbar-guide">
+ <link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/data-center-busbar-guide-fr">
+ <link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/data-center-busbar-guide-es">
+ <link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/data-center-busbar-guide-ar">
+ <link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/data-center-busbar-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Data Center Power Distribution: Busbar for High-Density Racks",
+      "description": "How busbar-based data center power distribution works: where cable stops scaling, rigid versus laminated versus flexible bar, temperature rise, grounding and what to specify.",
+      "image": "https://www.yominelectric.com/assets/images/blog/data-center-busbar-guide/hero.png",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/data-center-busbar-guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is busbar cheaper than cable in a data center?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not per metre of conductor, and usually not on the first installation. It becomes cheaper to own once circuits are added: a tap is a bolt, not a new run with two terminations and a test. Whether it wins on a specific project depends on copper mass, joint count, labour rates and how often the layout is expected to change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can standard rigid busbar be used inside battery racks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and it commonly is, provided the rack geometry is fixed and the bar is supported against vibration. Where two fixed points cannot be aligned within tolerance, a flexible laminated bar or a purpose-made energy-storage connector is the better answer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What fault current must the bar withstand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The prospective short-circuit current at the point of installation, for the time the upstream protection takes to clear it. That figure comes from the short-circuit study, not from the load current, and it should be stated on the enquiry together with the duration."
+          }
+        }
+      ]
+    }
+  ]
+}
+ </script>
+ </head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Busbars</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">Data Center Power Distribution: Busbar for High-Density Racks</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 7, 2026</span>
+      <span class="divider"></span>
+      <span>10 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/data-center-busbar-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/data-center-busbar-guide/hero.png" alt="YOMIN rigid copper busbars, cut, punched and plated for a high-current low-voltage distribution assembly" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+<p><strong>Data center power distribution is the path from the utility intake, through switchgear and UPS, to the row and the rack. Once a hall moves past a few kilowatts per rack, the last part of that path stops being a cable problem and becomes a busbar problem.</strong> Not because bar is fashionable, but because at high current density a bundle of parallel cables cannot be bent, supported, tapped and inspected inside the space a rack row actually leaves you.</p>
+
+    <h2>What data center power distribution covers</h2>
+    <p>The chain has five links, and each one has a different failure mode. The utility intake and the main low-voltage board decide the fault level the site must survive. The UPS decides how long the load rides through a transfer. The power distribution unit or remote power panel decides how many final circuits exist and how they are protected. The row distribution — overhead busway, underfloor bar or a rack-mounted bar — decides how a circuit is added or removed. The rack itself decides the connector, the tail and the tap pattern.</p>
+    <p>YOMIN operates in the fourth and fifth links: rigid, laminated and flexible busbar, battery and energy-storage connectors, and the current transformers and meters that make the load visible. That is a narrow slice of the chain, but it is the slice where a design change late in the project is most expensive.</p>
+
+    <h2>Why cable stops scaling before busbar does</h2>
+    <p>A cable is sized for one circuit. When the load doubles, you add a second run, then a third, and the bundle grows in a tray that was dimensioned for the first. A busbar is sized for the whole row, and the load is added by bolting a tap onto it. That single difference drives most of the practical argument.</p>
+    <table>
+      <thead>
+        <tr><th>Criterion</th><th>Parallel cable runs</th><th>Busbar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Adding a circuit</td><td>New run, new gland, new termination at both ends</td><td>Bolt a tap-off or plug in at a prepared point</td></tr>
+        <tr><td>Space at high current</td><td>Bend radius and tray width grow with every run</td><td>One bar replaces the bundle</td></tr>
+        <tr><td>Heat removal</td><td>Trapped inside insulation and bundled together</td><td>Exposed surface area dissipates directly</td></tr>
+        <tr><td>Inspection</td><td>Hidden in conduit or trunking</td><td>Visible, torque-checkable, thermal-camera friendly</td></tr>
+        <tr><td>Change of layout</td><td>Re-cut, re-terminate, re-test</td><td>Re-tap the same bar</td></tr>
+      </tbody>
+    </table>
+    <p>The trade-off is real and worth stating plainly: busbar demands a proper short-circuit study and a proper support design up front, and it is far less forgiving of a badly torqued joint than a cable lug. If the design is still moving weekly, cable is the more tolerant choice. If the rack count is fixed and the load per rack is known, bar is cheaper to own.</p>
+
+    <h2>Rigid, laminated or flexible: three different jobs</h2>
+    <p>The three families are not grades of the same product. They solve different mechanical problems, and a data hall usually needs more than one of them.</p>
+    <table>
+      <thead>
+        <tr><th>Family</th><th>Construction in the YOMIN range</th><th>Where it fits</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Rigid bar</td><td>Solid copper or aluminium strip, insulated or bare, cut, punched and bent to drawing</td><td>Switchgear, panelboards and fixed runs where the geometry will not change</td></tr>
+        <tr><td>Composite laminated</td><td>Copper and aluminium layers bonded with insulation into one compact assembly</td><td>High-voltage distribution, EV and rail equipment, low-inductance links in tight spaces</td></tr>
+        <tr><td>Flexible laminated</td><td>A stack of thin foils that bends in the plane of the bar</td><td>Battery packs and enclosures where tolerance stack-up between two fixed points has to be absorbed</td></tr>
+      </tbody>
+    </table>
+    <p>In a data hall the rigid bar does the distribution work and the flexible stack does the connection work — the last 200 mm between a bar and a device that was never modelled to the millimetre. Choosing a flexible bar where a rigid one would do adds cost; choosing a rigid one where the tolerance demands movement adds stress at the joint, and the joint is what fails.</p>
+
+    <h2>Current rating is a temperature-rise limit, not a millimetre limit</h2>
+    <p>The number people quote for a busbar is amps, but the number that actually governs it is a temperature rise inside an enclosure. A bar rated at a given current in free air will not carry that current in a sealed cabinet at 45 °C ambient with three other bars beside it. Ambient temperature, enclosure volume, mounting orientation, plating and joint quality all move the answer, which is why the same cross-section appears with different ratings in different datasheets.</p>
+    <p>Two consequences matter for a data center. First, derating must be applied before the bar size is fixed, not after the panel is built. Second, the bar and the enclosure have to be designed together: a bar that is thermally fine in open air can fail a temperature-rise verification once it is closed into a 600 mm cabinet. The ampacity table and the calculation method are covered separately in <a href="/blog/busbar-current-carrying-capacity">busbar current carrying capacity</a> and <a href="/blog/busbar-temperature-rise-guide">busbar temperature rise</a>.</p>
+
+    <h2>Grounding is a separate design, not an afterthought</h2>
+    <p>The phase bars carry load current; the protective conductor carries fault current, and for a few cycles that current is far larger. A grounding bar sized from the load current is a common and expensive mistake. The protective conductor has to be sized from the prospective fault current and its duration, bonded to the enclosure at defined points, and kept electrically continuous across every joint in the run.</p>
+    <p>In a raised-floor or overhead-busway layout, the bonding jumpers between sections are the parts most often left out of the drawing. They are also the parts an inspector looks for first.</p>
+
+    <h2>Making the load visible</h2>
+    <p>A busbar distributes power but tells you nothing about it. Row-level and branch-level metering is what turns the distribution design into an operating tool: which row is running hot, which rack is drawing more than its allocation, where the capacity actually is. That means current transformers on the branch, meters that log and communicate, and a data path that survives a network outage long enough to keep the history.</p>
+    <p>Split-core and solid-core transformers, DIN-rail meters and Modbus or pulse output are all part of the YOMIN range; the selection logic is set out in <a href="/blog/power-meter-with-ct-guide">power meter with CT</a> and <a href="/blog/branch-circuit-monitoring">branch circuit monitoring</a>.</p>
+
+    <h2>What to put on the enquiry</h2>
+    <ul>
+      <li><strong>System</strong> — AC or DC, nominal voltage, frequency, and whether the bar sits before or after the UPS.</li>
+      <li><strong>Continuous current</strong> per bar and per tap, plus the diversity you actually expect.</li>
+      <li><strong>Fault level</strong> — prospective short-circuit current and its duration, which sets both the bar and the protective conductor.</li>
+      <li><strong>Environment</strong> — ambient temperature, enclosure volume, IP requirement and altitude.</li>
+      <li><strong>Geometry</strong> — bar cross-section or the current it must carry, bend drawings, tap-off pattern and spacing.</li>
+      <li><strong>Finish</strong> — bare, tin-plated, nickel-plated or insulated, and the insulation colour code the site uses.</li>
+      <li><strong>Quantity and destination</strong>, because packing and shipping terms change the landed cost more than the bar does.</li>
+    </ul>
+    <p>A drawing with those seven items on it can be quoted without a design review. Without them, every supplier guesses differently and the comparison is meaningless.</p>
+
+    <h2>What YOMIN supplies for this work</h2>
+    <p>YOMIN Electric has supplied energy metering and connection hardware to utilities and industry in more than 95 countries over 30 years. For distribution work the relevant lines are:</p>
+    <ul>
+      <li><strong>Rigid copper and aluminium busbar</strong>, insulated or bare, for fixed installations, battery packs and switchgear, from 50 pieces (insulated copper and aluminium bar) or 100 pieces depending on the item.</li>
+      <li><strong>Copper and aluminium composite laminated busbar</strong>, a multi-layer assembly with insulation between conductive layers, from 100 pieces, aimed at high-voltage distribution, EV and rail equipment.</li>
+      <li><strong>DC battery and energy-storage connectors</strong> rated 120–500 A at 1500 V in single-pole form, available from one piece, for containerised storage and commercial battery systems.</li>
+      <li><strong>Insulated and bare aluminium bar</strong> for energy storage, solar arrays and lightweight power links, from 100 pieces.</li>
+      <li><strong>Current transformers and energy meters</strong> for the metering layer described above.</li>
+    </ul>
+    <p>Bar is made to drawing: cross-section, length, hole pattern, plating and insulation are all specified by the customer, so the drawing is the specification. See the <a href="/products/rigid-busbar">rigid busbar</a>, <a href="/products/composite-laminated-busbar">composite laminated busbar</a> and <a href="/products/energy-storage-busbar">energy storage busbar</a> ranges for the current list.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Is busbar cheaper than cable in a data center?</h3>
+    <p>Not per metre of conductor, and usually not on the first installation. It becomes cheaper to own once circuits are added: a tap is a bolt, not a new run with two terminations and a test. Whether it wins on a specific project depends on copper mass, joint count, labour rates and how often the layout is expected to change, so it has to be compared on the actual bill of quantities rather than a rule of thumb.</p>
+    <h3>Can standard rigid busbar be used inside battery racks?</h3>
+    <p>Yes, and it commonly is, provided the rack geometry is fixed and the bar is supported against vibration. Where two fixed points cannot be aligned within tolerance, a flexible laminated bar or a purpose-made energy-storage connector is the better answer, because it absorbs the movement instead of loading the joint.</p>
+    <h3>What fault current must the bar withstand?</h3>
+    <p>The prospective short-circuit current at the point of installation, for the time the upstream protection takes to clear it. That figure comes from the short-circuit study, not from the load current, and it should be stated on the enquiry together with the duration.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Sourcing busbar for a data hall or a battery rack?</h2>
+    <p>Send the system voltage, continuous current, fault level and a bend drawing. We make rigid, laminated and flexible bar to drawing and quote against the actual arrangement.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-primary" href="https://wa.me/8619016543301" style="margin-inline-start:12px">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

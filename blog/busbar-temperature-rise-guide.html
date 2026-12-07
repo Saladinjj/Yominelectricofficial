@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="preload" as="image" href="/assets/images/blog/busbar-temperature-rise-guide/hero.png" fetchpriority="high">
+ <title>Busbar Temperature Rise: Derating and IEC 61439 Verification | Yomin Electric</title>
+ <meta name="description" content="Why busbar current rating is really a temperature-rise limit: the I2R balance, derating for ambient and enclosure, joint hot spots, and how temperature rise is verified.">
+ <meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/busbar-temperature-rise-guide/card.png">
+ <link rel="canonical" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+ <link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+ <link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-fr">
+ <link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-es">
+ <link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide-ar">
+ <link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/busbar-temperature-rise-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Busbar Temperature Rise: How to Predict It and Prove It",
+      "description": "Why busbar current rating is really a temperature-rise limit: the I2R balance, derating for ambient and enclosure, joint hot spots, and how temperature rise is verified.",
+      "image": "https://www.yominelectric.com/assets/images/blog/busbar-temperature-rise-guide/hero.png",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/busbar-temperature-rise-guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a bigger bar always run cooler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the same current, yes, because resistance falls faster than surface area is lost per unit of copper. But the gain is not proportional, and a larger bar inside a sealed cabinet can still exceed its limit because the air around it has nowhere to go."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much derating should I allow for an enclosure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single safe number for every cabinet. It depends on volume, ventilation, the number of heat sources inside and the ambient. Follow the derating factors of the assembly standard being applied, then verify the actual arrangement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is short-circuit withstand part of the same check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Continuous temperature rise and short-circuit withstand are two separate limits. A bar can be comfortable at its continuous rating and still be undersized for the prospective fault current and its duration, so both must be checked."
+          }
+        }
+      ]
+    }
+  ]
+}
+ </script>
+ </head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img width="16" height="12" loading="lazy" decoding="async" src="/assets/images/flags/16x12-es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Busbars</span></div>
+    <span class="bh-tag">Technical Guides</span>
+    <h1 class="bh-title">Busbar Temperature Rise: How to Predict It and Prove It</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 7, 2026</span>
+      <span class="divider"></span>
+      <span>9 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/busbar-temperature-rise-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/busbar-temperature-rise-guide/hero.png" alt="Copper and aluminium busbars mounted side by side inside a low-voltage panel, showing joint and support spacing" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+<p><strong>Busbar temperature rise is the number that actually sets a bar&rsquo;s current rating. A cross-section does not carry amps; it carries amps at a temperature. Change the ambient, close the enclosure, bundle four bars together or fit a badly torqued joint, and the same copper that looked adequate on a chart runs well outside its class.</strong> Predicting that number, and then proving it, is the difference between a panel that passes verification first time and one that is rebuilt on site.</p>
+
+    <h2>Why the chart value is not the value in your panel</h2>
+    <p>A datasheet figure is normally stated for a single bar in free air at a reference ambient. A switchboard is the opposite of that: bars run side by side, inside a steel box, above heat-producing devices, sometimes in a room that is itself poorly ventilated. Each of those conditions pushes the same bar to a higher temperature for the same current.</p>
+    <p>So the useful question is never &ldquo;what is this bar rated at&rdquo; but &ldquo;what temperature will this bar reach, in this enclosure, at this current, at this ambient&rdquo;. The second question has an answer, and it can be calculated before steel is cut.</p>
+
+    <h2>The heat balance in one line</h2>
+    <p>Heat generated is $I^2R$ per unit length; heat removed is proportional to the exposed surface area and to the difference between bar temperature and surrounding air. Steady state is where the two meet. Everything practical follows from that one identity:</p>
+    <ul>
+      <li><strong>Doubling the current quadruples the heat</strong>, because the current is squared. This is why busbar sizing is not linear and why a 20&nbsp;% overload is a serious thermal event rather than a mild one.</li>
+      <li><strong>Resistance falls as the section grows</strong>, which is the only lever that reduces generated heat at a fixed current.</li>
+      <li><strong>Surface area is the only lever that increases heat removal</strong> without changing the conductor. That is why a flat bar beats a round bar of the same mass, and why two thinner bars spaced apart can run cooler than one thick bar of equal copper.</li>
+    </ul>
+
+    <h2>What moves the number in practice</h2>
+    <table>
+      <thead>
+        <tr><th>Factor</th><th>Effect on temperature rise</th><th>What to do</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ambient temperature</td><td>Adds directly; a 40&nbsp;&deg;C room gives a 40&nbsp;&deg;C head start</td><td>Design to the real room temperature in summer, not the annual average</td></tr>
+        <tr><td>Enclosure volume and ventilation</td><td>Trapped air raises the air temperature the bar sees</td><td>Ventilate, or derate; sealed cabinets are the worst case</td></tr>
+        <tr><td>Number of parallel bars</td><td>Mutual heating between adjacent bars</td><td>Space bars apart; do not assume two bars equal twice one bar</td></tr>
+        <tr><td>Bar orientation</td><td>Vertical and horizontal bars do not shed heat identically</td><td>Follow the tested arrangement, not a convenient one</td></tr>
+        <tr><td>Plating</td><td>Tin and nickel change surface emissivity and joint resistance</td><td>Specify plating for the joint, not for appearance</td></tr>
+        <tr><td>Joint quality</td><td>Contact resistance is the dominant local heat source</td><td>Torque to specification, use the specified washer and sequence</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Derating, step by step</h2>
+    <ol>
+      <li><strong>Establish the continuous current</strong> the bar must carry, including diversity, not the sum of connected loads.</li>
+      <li><strong>Fix the ambient</strong> from site data &mdash; the maximum sustained temperature inside the enclosure, not the room average.</li>
+      <li><strong>Choose a starting section</strong> from the ampacity table for the material, using the free-air value only as a starting point.</li>
+      <li><strong>Apply derating</strong> for ambient, enclosure, grouping and altitude until the resulting current exceeds the duty.</li>
+      <li><strong>Check the fault case</strong> separately: short-circuit withstand is a different limit from continuous temperature rise, and the weaker of the two governs.</li>
+      <li><strong>Verify by test or by calculation</strong> against the assembly standard, and record the arrangement that was verified.</li>
+    </ol>
+    <p>The ampacity tables and the amps-per-square-millimetre method are set out in <a href="/blog/busbar-current-carrying-capacity">busbar current carrying capacity</a>; the assembly rules and verification regime are summarised in <a href="/blog/iec-61439-explained">IEC 61439 explained</a>.</p>
+
+    <h2>Proving it: the temperature-rise verification</h2>
+    <p>For a low-voltage assembly, temperature rise is not a matter of opinion &mdash; it is a type-tested or verified characteristic of the assembly. The principle is simple: run the representative arrangement at its rated current until temperatures stabilise, and record the rise of bars, joints, terminals and enclosure against the limits for the relevant part and material.</p>
+    <p>Three practical consequences follow. The arrangement that was tested is the arrangement that is approved, so a substitute bar of the same section but a different joint pattern is not automatically covered. The measurement points include the joints, because a joint can exceed its limit while the bar behind it looks comfortable. And the result belongs to the assembly, not to the bar in isolation &mdash; which is why a supplier who quotes only bar ampacity has answered a smaller question than the one that matters.</p>
+
+    <h2>Aluminium at the same temperature rise</h2>
+    <p>Aluminium has higher resistivity than copper, so for the same current it needs a larger section &mdash; but it is also roughly a third of the weight, which changes support spacing, enclosure loading and installation labour. At the same temperature rise the comparison is not &ldquo;which metal is better&rdquo; but &ldquo;which total assembly is lighter and cheaper to install for the same verified rise&rdquo;. The material comparison is covered in <a href="/blog/aluminum-busbar-guide">aluminium busbar</a> and <a href="/blog/copper-busbar-guide">copper busbar</a>.</p>
+
+    <h2>Joints are where the heat is</h2>
+    <p>A joint is a deliberate discontinuity, and its contact resistance is never zero. Two clean, flat, correctly torqued surfaces give a resistance low enough to be negligible; a painted, oxidised or under-torqued joint gives a local hot spot that grows as the plating degrades. Thermal imaging finds these in seconds on a live board, which is why the inspection route should be planned at design stage rather than after the first failure.</p>
+
+    <h2>What to send with the enquiry</h2>
+    <ul>
+      <li><strong>Continuous current</strong> and expected overload, with the duty cycle.</li>
+      <li><strong>Ambient inside the enclosure</strong>, and whether the cabinet is ventilated or sealed.</li>
+      <li><strong>Material and section</strong> if already fixed, or the current and the space available if not.</li>
+      <li><strong>Joint details</strong> &mdash; plating, bolt size, torque and the mating surface.</li>
+      <li><strong>Assembly standard</strong> the panel must satisfy, so verification is designed in from the start.</li>
+      <li><strong>Fault level and duration</strong>, because the short-circuit case may govern the section instead of the thermal case.</li>
+    </ul>
+
+    <h2>What YOMIN supplies</h2>
+    <p>YOMIN Electric has supplied energy metering and connection hardware to utilities and industry in more than 95 countries over 30 years. For thermal design work the relevant lines are:</p>
+    <ul>
+      <li><strong>Rigid copper and aluminium busbar</strong>, insulated or bare, cut, punched and bent to drawing, for fixed installations, battery packs and switchgear &mdash; from 50 pieces for insulated copper and aluminium bar, 100 pieces for other rigid items.</li>
+      <li><strong>Insulated and bare aluminium bar</strong> for energy storage, solar arrays and lightweight power links, from 100 pieces.</li>
+      <li><strong>Copper and aluminium composite laminated busbar</strong>, a multi-layer insulated assembly from 100 pieces, for high-voltage distribution, EV and rail equipment.</li>
+      <li><strong>Current transformers and energy meters</strong>, so the installed bar can be monitored rather than assumed.</li>
+    </ul>
+    <p>Because bar is made to drawing, the drawing carries the thermal assumptions: section, plating, joint pattern and support spacing are all customer-specified. See the <a href="/products/rigid-busbar">rigid busbar</a> and <a href="/products/aluminum-busbar">aluminium busbar</a> ranges.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Does a bigger bar always run cooler?</h3>
+    <p>At the same current, yes, because resistance falls faster than surface area is lost per unit of copper. But the gain is not proportional, and a larger bar inside a sealed cabinet can still exceed its limit because the air around it has nowhere to go. Section and enclosure have to be designed together.</p>
+    <h3>How much derating should I allow for an enclosure?</h3>
+    <p>There is no single number that is safe for every cabinet. It depends on volume, ventilation, the number of heat sources inside and the ambient. The defensible method is to follow the derating factors of the assembly standard being applied, then verify the actual arrangement &mdash; not to apply a rule of thumb and hope.</p>
+    <h3>Is short-circuit withstand part of the same check?</h3>
+    <p>No. Continuous temperature rise and short-circuit withstand are two separate limits. A bar can be comfortable at its continuous rating and still be undersized for the prospective fault current and its duration, so both have to be checked and the governing one used.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Designing a panel that must pass temperature-rise verification?</h2>
+    <p>Send the continuous current, the ambient inside the enclosure and the assembly standard you are working to. We make bar to drawing, so the section, plating and joint pattern match the arrangement you verify.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-primary" href="https://wa.me/8619016543301" style="margin-inline-start:12px">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script fetchpriority="low" defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
