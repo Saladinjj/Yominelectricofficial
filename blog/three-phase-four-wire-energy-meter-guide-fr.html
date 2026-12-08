@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur triphasé quatre fils : câblage et choix du modèle | Yomin Electric</title>
+<meta name="description" content="Comment spécifier un compteur triphasé quatre fils : 3P4W contre 3P3W, le rôle du neutre, raccordement direct ou via TC, encombrement sur rail DIN et contrôles avant mise sous tension.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/three-phase-four-wire-energy-meter-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Compteur triphasé quatre fils : câblage et choix du modèle",
+      "description": "Comment spécifier un compteur triphasé quatre fils : 3P4W contre 3P3W, le rôle du neutre, raccordement direct ou via TC, encombrement sur rail DIN et contrôles avant mise sous tension.",
+      "image": "https://www.yominelectric.com/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre triphasé quatre fils et triphasé trois fils ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un système à quatre fils comporte un neutre en plus des trois phases : il peut alimenter des charges monophasées comme triphasées, et le compteur mesure chaque tension phase-neutre. Un système à trois fils n'a pas de neutre et se mesure entre phases, ce qui rend les deux compteurs non interchangeables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi le neutre compte-t-il sur un compteur quatre fils ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans une installation déséquilibrée, le neutre transporte la différence entre les courants de phase ; avec des charges électroniques, il transporte aussi des harmoniques de rang 3 et multiples qui s'additionnent au lieu de s'annuler. Un compteur câblé en quatre fils fournit des valeurs par phase qu'un montage trois fils ne peut pas produire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il un compteur à raccordement direct ou via TC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le raccordement direct est plus simple lorsque le courant de charge reste dans la plage propre du compteur. Au-delà, on utilise un compteur sur TC avec un jeu de transformateurs séparé, et les relevés sont alors mis à l'échelle du rapport de transformation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un compteur quatre fils peut-il servir sur un réseau trois fils ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas en remplacement. Les entrées tension et les références de mesure internes sont configurées pour un neutre : un compteur quatre fils sur une alimentation trois fils ne mesurera pas correctement, même s'il s'allume."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Accueil</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">Produits <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-name">Compteurs d'énergie</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-name">Stabilisateurs de tension</span></a>
+        <a href="/products/current-transformer"><span class="mega-name">Transformateurs de courant</span></a>
+        <a href="/products/variac-transformer"><span class="mega-name">Transformateurs variac</span></a>
+        <a href="/products/screw-machine"><span class="mega-name">Machines à visser</span></a>
+        <a href="/products/terminal-connector"><span class="mega-name">Bornes et connecteurs</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-name">Produits solaires PV</span></a>
+        <a href="/products/fuse-protection"><span class="mega-name">Fusibles et protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-name">Prises et câblage</span></a>
+        <a href="/products/tools-hardware"><span class="mega-name">Outils et quincaillerie</span></a>
+        <a href="/products/security-seal"><span class="mega-name">Scellés de sécurité</span></a>
+        <a href="/products/other"><span class="mega-name">Autres produits</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-name">Tous les produits &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem">Processus</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem">À propos</a></li>
+    <li role="none"><a href="/contact" role="menuitem">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta">Devis</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Accueil</a>
+  <a href="/products">Produits</a>
+  <a href="/solutions">Solutions</a>
+  <a href="/process">Processus</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about">À propos</a>
+  <a href="/contact">Contact</a>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>Compteurs d'énergie</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Compteur triphasé quatre fils : câblage et choix du modèle</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Équipe technique ET</strong>
+      <span class="divider"></span>
+      <span>8 décembre 2026</span>
+      <span class="divider"></span>
+      <span>7 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png" alt="Compteur triphasé quatre fils YOMIN DTSD666 à écran LCD monté sur rail DIN" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>Un compteur triphasé quatre fils est l'instrument standard de toute installation comportant un neutre : commerces, bureaux, ateliers, immeubles et tableaux mixtes. Il mesure trois tensions phase-neutre et trois courants de ligne, puis en déduit l'énergie active et réactive. Les questions de spécification qui décident de son bon fonctionnement sont plus étroites qu'elles n'y paraissent, et la plupart se tranchent dans le tableau, pas dans la fiche technique.</p>
+    <p>Ce guide parcourt les quatre décisions qui changent réellement la commande : le régime de neutre et le nombre de fils, le mode de raccordement, la place sur le rail, et la classe de précision que vous pouvez justifier.</p>
+    <h2>Quatre fils ou trois fils : la décision préalable</h2>
+    <p>Les deux compteurs ne sont pas interchangeables, et l'erreur se commet en amont, lorsqu'une nomenclature est recopiée depuis un projet dont la mise à la terre n'est pas la même.</p>
+    <table>
+      <caption>Comptage triphasé quatre fils et trois fils</caption>
+      <thead>
+        <tr><th></th><th>Triphasé quatre fils (3P4W)</th><th>Triphasé trois fils (3P3W)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nombre de conducteurs</td><td>Trois phases et le neutre</td><td>Trois phases, sans neutre</td></tr>
+        <tr><td>Tension mesurée</td><td>Phase à neutre</td><td>Phase à phase</td></tr>
+        <tr><td>Charges monophasées</td><td>Prises en charge naturellement</td><td>Non alimentées depuis le circuit compté</td></tr>
+        <tr><td>Installation type</td><td>Tableaux tertiaires, lots multiples, bâtiments</td><td>Départs moteurs, liaisons transformateur, charges industrielles équilibrées</td></tr>
+        <tr><td>Courant de neutre</td><td>Mesuré ou au moins transité</td><td>Absent</td></tr>
+      </tbody>
+    </table>
+    <p>Si le tableau alimente un seul circuit terminal monophasé &mdash; éclairage, prises, petit bureau &mdash; l'installation est en quatre fils et le compteur doit correspondre. Choisir un comptage trois fils sur un tableau quatre fils donne des relevés plausibles et faux, ce qui est pire que pas de relevé du tout.</p>
+    <h2>Ce que transporte réellement le neutre</h2>
+    <p>Deux choses circulent dans le neutre d'une installation à quatre fils, et les deux méritent d'être comprises avant de dimensionner quoi que ce soit. La première est le déséquilibre entre phases : sur une charge parfaitement équilibrée le courant de neutre est proche de zéro, et dans un bâtiment réel il l'est rarement. La seconde est le courant harmonique des charges électroniques &mdash; alimentations à découpage, drivers LED, onduleurs &mdash; dont les harmoniques de rang 3 et multiples s'additionnent dans le neutre au lieu de s'annuler.</p>
+    <p>C'est pourquoi le neutre est parfois spécifié à la section complète d'une phase dans le tertiaire, et pourquoi le comptage quatre fils est le choix honnête dès que le mix de charges est électronique. Un montage trois fils ne peut tout simplement pas rendre compte de ce que fait le neutre.</p>
+    <h2>Raccordement direct ou transformateurs de courant</h2>
+    <p>La deuxième décision découle du courant de charge. Un compteur à raccordement direct fait passer toute la charge par ses propres bornes, ce qui simplifie l'installation et supprime une mise à l'échelle sur chaque relevé. La gamme triphasée quatre fils de YOMIN comprend des modèles à raccordement direct dans cette classe, comme le compteur sur rail DIN 5&ndash;80&nbsp;A, 380&nbsp;V CA, 50&nbsp;Hz à rétro-éclairage LCD.</p>
+    <p>Au-delà de la plage directe, le compteur est alimenté par un jeu de transformateurs de courant et les relevés sont mis à l'échelle du rapport. Un modèle sur TC est construit pour cela : le compteur triphasé quatre fils sur rail DIN à raccordement par TC et affichage LCD en est un exemple dans la même gamme. L'arbitrage est simple &mdash; on gagne de la plage, on perd la simplicité d'une lecture directe, et on ajoute la chaîne de précision du TC au budget d'erreur.</p>
+    <table>
+      <caption>Comptage à raccordement direct et comptage sur TC</caption>
+      <thead>
+        <tr><th></th><th>Raccordement direct</th><th>Sur TC</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Courant de charge</td><td>Dans la plage propre du compteur</td><td>Au-delà, ou quand le câble n'entre pas dans les bornes</td></tr>
+        <tr><td>Composants supplémentaires</td><td>Aucun</td><td>Trois TC, bornier de court-circuitage, câblage secondaire</td></tr>
+        <tr><td>Relevé</td><td>Tel qu'affiché</td><td>Mis à l'échelle du rapport de TC</td></tr>
+        <tr><td>Budget d'erreur</td><td>Classe du compteur seule</td><td>Classe compteur + classe TC + charge secondaire</td></tr>
+        <tr><td>Usage privilégié</td><td>Tableaux tertiaires petits et moyens</td><td>Arrivées principales, lots, ateliers de taille</td></tr>
+      </tbody>
+    </table>
+    <h2>La place sur le rail est un critère de spécification</h2>
+    <p>Un compteur triphasé quatre fils est un appareil large. Quatre entrées de tension, trois circuits de courant, l'afficheur et les bornes doivent tenir dans un boîtier modulaire, et la largeur est imposée par le nombre de modules, pas par le goût. Avant commande, mesurez la longueur de rail libre, prévoyez la protection amont et les cache-bornes, et vérifiez que la porte de l'armoire ferme avec l'afficheur à une hauteur lisible.</p>
+    <p>Le montage sur rail DIN est le choix habituel en sous-comptage : il garde le compteur dans le tableau, au plus près des circuits, plutôt que dans une armoire séparée. Les compteurs quatre fils de YOMIN, dont le DTSD666 multifonction et le compteur kWh de la même gamme, sont prévus pour ce montage précisément pour cette raison.</p>
+    <h2>Classe de précision et registres nécessaires</h2>
+    <p>La classe 1,0 est la spécification courante en sous-comptage tertiaire et pour la répartition interne des coûts ; c'est la classe du DTSD666 multifonction triphasé quatre fils, prévu pour le comptage résidentiel, commercial et industriel. La classe 0,5S s'utilise lorsque le relevé sert de base à la facturation, car elle tient la précision sur une plage de courant plus large et à faible charge.</p>
+    <p>Viennent ensuite les registres. Demandez au minimum l'énergie active soutirée ; ajoutez l'injectée s'il y a de la production sur site, l'énergie réactive si le tarif pénalise le facteur de puissance, et les registres multi-tarifs ou à plages horaires si le site est facturé sur une tarification à périodes. Un compteur commandé sans le registre nécessaire ne pourra pas être complété par paramétrage.</p>
+    <h2>Contrôles avant mise sous tension</h2>
+    <ul>
+      <li><strong>Ordre et rotation des phases.</strong> Vérifiez l'ordre d'arrivée par rapport au repérage des bornes du compteur, sans supposer de gauche à droite.</li>
+      <li><strong>Neutre raccordé, non bouclé.</strong> La référence de tension de chaque phase dépend d'une connexion de neutre saine au compteur.</li>
+      <li><strong>Polarité des TC lorsqu'il y en a.</strong> S1 vers l'entrée courant du compteur, S2 vers le point neutre, secondaire mis à la terre en un seul point.</li>
+      <li><strong>Couple de serrage.</strong> Une borne de courant desserrée chauffe en charge et dérive ; contrôlez au couple indiqué dans la notice, pas au feeling.</li>
+      <li><strong>Plomber et consigner.</strong> Plombez le capot de bornes, photographiez le relevé à la mise en service et archivez le rapport de TC avec le numéro de série.</li>
+    </ul>
+    <h2>La liste de commande</h2>
+    <p>Six lignes lèvent la plupart des ambiguïtés : tension et fréquence du réseau, régime de fils (3P4W ou 3P3W), courant de charge et mode de raccordement direct ou par TC, classe de précision, registres nécessaires, et montage avec la longueur de rail disponible. Ajoutez le type d'afficheur et toute exigence de communication &mdash; RS485 ou sortie impulsionnelle &mdash; si les relevés alimentent un système de supervision.</p>
+    <p>Un compteur triphasé quatre fils est un produit courant jusqu'au moment où la liste de registres ou le mode de raccordement est faux : il devient alors un retour. Écrire ces six lignes dans la demande est la partie la moins coûteuse du projet.</p>
+    <h2>Sa place dans l'installation</h2>
+    <p>Le compteur est un maillon d'une chaîne qui commence au transformateur de courant ou aux bornes directes et se termine par le chiffre utilisé pour répartir un coût. C'est en fixant correctement le régime de fils et le mode de raccordement dès la spécification que le reste de cette chaîne mérite d'être construit.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Quelle différence entre triphasé quatre fils et triphasé trois fils ?</h3>
+    <p>Un système à quatre fils comporte un neutre en plus des trois phases : il peut alimenter des charges monophasées comme triphasées, et le compteur mesure chaque tension phase-neutre. Un système à trois fils n'a pas de neutre et se mesure entre phases, ce qui rend les deux compteurs non interchangeables.</p>
+    <h3>Pourquoi le neutre compte-t-il sur un compteur quatre fils ?</h3>
+    <p>Dans une installation déséquilibrée, le neutre transporte la différence entre les courants de phase ; avec des charges électroniques, il transporte aussi des harmoniques de rang 3 et multiples qui s'additionnent au lieu de s'annuler. Un compteur câblé en quatre fils fournit des valeurs par phase qu'un montage trois fils ne peut pas produire.</p>
+    <h3>Faut-il un compteur à raccordement direct ou via TC ?</h3>
+    <p>Le raccordement direct est plus simple lorsque le courant de charge reste dans la plage propre du compteur. Au-delà, on utilise un compteur sur TC avec un jeu de transformateurs séparé, et les relevés sont alors mis à l'échelle du rapport de transformation.</p>
+    <h3>Un compteur quatre fils peut-il servir sur un réseau trois fils ?</h3>
+    <p>Pas en remplacement. Les entrées tension et les références de mesure internes sont configurées pour un neutre : un compteur quatre fils sur une alimentation trois fils ne mesurera pas correctement, même s'il s'allume.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous choisissez un compteur triphasé quatre fils pour un projet ?</h2>
+    <p>Indiquez la plage de courant, le mode de raccordement (direct ou via TC) et la place disponible sur rail DIN. Nous adapterons la version à votre tableau.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" rel="noopener">Discuter sur WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p>Zhejiang Yomin Electric Co., Ltd. &#8212; solutions de comptage d'énergie de précision utilisées par des services publics et des industriels dans plus de 95 pays depuis 30 ans.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl">Produits</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Société</span><ul><li><a href="/about">À propos</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Notre processus</a></li><li><a href="/solutions">Solutions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Assistance</span><ul><li><a href="/privacy-policy">Politique de confidentialité</a></li><li><a href="/shipping-policy">Politique d'expédition</a></li><li><a href="/return-policy">Politique de retour</a></li><li><a href="/terms-and-conditions">Conditions générales</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Contact</span><ul><li><a href="/contact">Demander un devis</a></li><li><a href="/contact">Écrire aux ventes</a></li><li><a href="https://yomin.en.alibaba.com/">Boutique Alibaba</a></li><li><a href="/contact">Formulaire de contact</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>

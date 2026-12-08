@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Phase Four Wire Energy Meter: Wiring and Selection Guide | Yomin Electric</title>
+<meta name="description" content="How to specify a three phase four wire energy meter: 3P4W versus 3P3W, what the neutral carries, direct connection against CT operation, DIN rail space and the wiring checks before energising.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/three-phase-four-wire-energy-meter-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Three Phase Four Wire Energy Meter: Wiring and Selection Guide",
+      "description": "How to specify a three phase four wire energy meter: 3P4W versus 3P3W, what the neutral carries, direct connection against CT operation, DIN rail space and the wiring checks before energising.",
+      "image": "https://www.yominelectric.com/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between three phase four wire and three phase three wire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A four wire system carries a neutral alongside the three phases, so it can supply single-phase loads as well as three-phase ones, and the meter measures each phase voltage to neutral. A three wire system has no neutral and is metered phase to phase, which is why the two meters are not interchangeable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the neutral matter on a four wire meter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In an unbalanced installation the neutral carries the difference between phase currents, and in installations with electronic loads it also carries triplen harmonic currents that add rather than cancel. A meter wired for four wire measurement reports per-phase values that a three wire connection cannot produce."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I choose a direct connected or a CT operated meter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Direct connected meters are the simpler choice where the load current falls inside the meter's own current range. Above that, a CT operated meter with a separate current transformer set is used, and the readings are then scaled by the CT ratio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a four wire meter be used on a three wire system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as a substitute. The voltage inputs and the internal measurement references are configured for a neutral, so a four wire meter on a three wire supply will not measure correctly even if it powers up."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products">Products</a>
+  <a href="/solutions">Solutions</a>
+  <a href="/process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Energy Meters</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">Three Phase Four Wire Energy Meter: Wiring and Selection Guide</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 8, 2026</span>
+      <span class="divider"></span>
+      <span>7 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png" alt="YOMIN DTSD666 three phase four wire energy meter with LCD display mounted on a DIN rail" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>A three phase four wire energy meter is the standard instrument for any installation that has a neutral: shops, offices, workshops, apartment blocks and mixed commercial boards. It measures three phase voltages to neutral and three line currents, then derives active and reactive energy from them. The specification questions that decide whether it works are narrower than they look, and most of them are answered by the distribution board rather than by the meter datasheet.</p>
+    <p>This guide walks through the four decisions that actually change the order: the wiring system, the connection method, the space on the rail, and the accuracy class you can defend.</p>
+    <h2>Four wire or three wire: the decision that comes first</h2>
+    <p>The two meters are not interchangeable, and the mistake is usually made upstream when someone copies a bill of materials from a project with a different earthing arrangement.</p>
+    <table>
+      <caption>Three phase four wire against three phase three wire metering</caption>
+      <thead>
+        <tr><th></th><th>Three phase four wire (3P4W)</th><th>Three phase three wire (3P3W)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Conductor count</td><td>Three phases plus neutral</td><td>Three phases, no neutral</td></tr>
+        <tr><td>Voltage measured</td><td>Phase to neutral</td><td>Phase to phase</td></tr>
+        <tr><td>Single-phase loads</td><td>Supported naturally</td><td>Not supported from the metered circuit</td></tr>
+        <tr><td>Typical installation</td><td>Commercial boards, mixed tenant supplies, buildings</td><td>Motor circuits, transformer feeders, balanced industrial loads</td></tr>
+        <tr><td>Neutral current</td><td>Measured or at least carried</td><td>Not present</td></tr>
+      </tbody>
+    </table>
+    <p>If the board feeds any single-phase final circuit &mdash; lighting, sockets, a small office supply &mdash; it is a four wire installation and the meter has to match. Choosing three wire metering on a four wire board produces readings that look plausible and are wrong, which is worse than no reading at all.</p>
+    <h2>What the neutral is actually carrying</h2>
+    <p>Two things travel in the neutral of a four wire installation, and both are worth understanding before you size anything. The first is the imbalance between phases: in a perfectly balanced load the neutral current is near zero, and in a real building it rarely is. The second is harmonic current from electronic loads &mdash; switched-mode supplies, LED drivers, inverters &mdash; where third-order and multiples add in the neutral instead of cancelling.</p>
+    <p>That second effect is why a neutral is sometimes specified at full phase cross-section in commercial buildings, and why four wire metering is the honest choice wherever the load mix is electronic. A three wire connection simply cannot report what the neutral is doing.</p>
+    <h2>Direct connection or current transformers</h2>
+    <p>The second decision follows from the load current. A direct connected meter carries the whole load through its own terminals, which keeps the installation simple and removes a scaling step from every reading. YOMIN's three phase four wire range includes direct connected models in this class, such as the 5&ndash;80&nbsp;A, 380&nbsp;V AC, 50&nbsp;Hz DIN rail meter with LCD backlight.</p>
+    <p>Above the direct range, the meter is fed from a current transformer set and the readings are scaled by the CT ratio. A CT operated model is built for that job: the CT-connect three phase four wire DIN rail meter with LCD display is an example in the same range. The trade is straightforward &mdash; you gain range and lose the simplicity of a direct reading, and you add the CT accuracy chain to your error budget.</p>
+    <table>
+      <caption>Direct connected against CT operated metering</caption>
+      <thead>
+        <tr><th></th><th>Direct connected</th><th>CT operated</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Load current</td><td>Within the meter's own current range</td><td>Above it, or where the cable will not fit the terminals</td></tr>
+        <tr><td>Extra components</td><td>None</td><td>Three current transformers, shorting terminal block, secondary wiring</td></tr>
+        <tr><td>Reading</td><td>As displayed</td><td>Scaled by the CT ratio</td></tr>
+        <tr><td>Error budget</td><td>Meter class only</td><td>Meter class plus CT class plus secondary burden</td></tr>
+        <tr><td>Best for</td><td>Small and medium commercial boards</td><td>Main incomers, tenant supplies, larger workshops</td></tr>
+      </tbody>
+    </table>
+    <h2>Space on the rail is a specification item</h2>
+    <p>A three phase four wire meter is a wide device. Four voltage inputs, three current circuits, the display and the terminals all have to fit into a modular body, and the width is dictated by the pole count rather than by preference. Before the order is placed, measure the free rail length, allow for the upstream protection and the terminal covers, and check that the enclosure door closes with the meter's display at a readable height.</p>
+    <p>DIN rail mounting is the usual choice for sub-metering because it keeps the meter inside the board where the circuits are, instead of in a separate cabinet. YOMIN's four wire meters, including the DTSD666 multi-function model and the factory-wholesale kWh meter in the same range, are built for DIN rail mounting for exactly that reason.</p>
+    <h2>Accuracy class and the registers you need</h2>
+    <p>Class 1.0 is the usual specification for commercial sub-metering and internal cost allocation, and it is the class of the DTSD666 multi-function three phase four wire meter, which is rated for residential, commercial and industrial energy measurement. Class 0.5S is used where the reading supports billing, because it holds accuracy across a wider current range and at low load.</p>
+    <p>Then there are the registers. Ask for active energy import at minimum; add export if there is generation on site, reactive energy if the tariff penalises power factor, and multi-rate or time-of-use registers if the site is billed on a tariff with periods. A meter ordered without the register you need cannot be upgraded later by configuration.</p>
+    <h2>Checks before the board is energised</h2>
+    <ul>
+      <li><strong>Phase sequence and rotation.</strong> Confirm the incoming order against the meter's terminal marking rather than assuming left to right.</li>
+      <li><strong>Neutral landed, not looped.</strong> The voltage reference for every phase depends on a sound neutral connection at the meter.</li>
+      <li><strong>CT polarity where CTs are used.</strong> S1 to the meter's current input, S2 back to the star point, with the secondary earthed at one point only.</li>
+      <li><strong>Terminal torque.</strong> A loose current terminal heats under load and drifts; check it with the torque figure in the manual, not by feel.</li>
+      <li><strong>Seal and record.</strong> Seal the terminal cover, photograph the reading at commissioning and file the CT ratio with the meter serial number.</li>
+    </ul>
+    <h2>The ordering checklist</h2>
+    <p>Six lines settle most of the ambiguity: system voltage and frequency, wiring system (3P4W or 3P3W), load current and whether the connection is direct or through CTs, accuracy class, the registers required, and the mounting with the rail length available. Add the display type and any communication requirement &mdash; RS485 or pulse output &mdash; if the readings are going into a monitoring system.</p>
+    <p>A three phase four wire energy meter is a commodity item until the register list or the connection method is wrong, at which point it becomes a return. Writing those six lines on the enquiry is the cheapest part of the project.</p>
+    <h2>Where it fits</h2>
+    <p>The meter is one link in a chain that starts at the current transformer or the direct terminals and ends at the number someone uses to allocate cost. Getting the wiring system and the connection method right at specification stage is what makes the rest of that chain worth building.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>What is the difference between three phase four wire and three phase three wire?</h3>
+    <p>A four wire system carries a neutral alongside the three phases, so it can supply single-phase loads as well as three-phase ones, and the meter measures each phase voltage to neutral. A three wire system has no neutral and is metered phase to phase, which is why the two meters are not interchangeable.</p>
+    <h3>Why does the neutral matter on a four wire meter?</h3>
+    <p>In an unbalanced installation the neutral carries the difference between phase currents, and in installations with electronic loads it also carries triplen harmonic currents that add rather than cancel. A meter wired for four wire measurement reports per-phase values that a three wire connection cannot produce.</p>
+    <h3>Should I choose a direct connected or a CT operated meter?</h3>
+    <p>Direct connected meters are the simpler choice where the load current falls inside the meter's own current range. Above that, a CT operated meter with a separate current transformer set is used, and the readings are then scaled by the CT ratio.</p>
+    <h3>Can a four wire meter be used on a three wire system?</h3>
+    <p>Not as a substitute. The voltage inputs and the internal measurement references are configured for a neutral, so a four wire meter on a three wire supply will not measure correctly even if it powers up.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Choosing a three phase four wire energy meter for a project?</h2>
+    <p>Tell us the current range, whether the meter connects directly or through CTs, and the DIN rail space you have. We will match the build to your distribution board.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" rel="noopener">Chat on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p>Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>

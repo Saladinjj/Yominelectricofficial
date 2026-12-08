@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="preload" as="image" href="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png" fetchpriority="high">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medidor trifásico de cuatro hilos: cableado y selección | Yomin Electric</title>
+<meta name="description" content="Cómo especificar un medidor trifásico de cuatro hilos: 3P4W frente a 3P3W, qué lleva el neutro, conexión directa o por TC, espacio en carril DIN y comprobaciones antes de energizar.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/three-phase-four-wire-energy-meter-guide/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Medidor trifásico de cuatro hilos: cableado y selección",
+      "description": "Cómo especificar un medidor trifásico de cuatro hilos: 3P4W frente a 3P3W, qué lleva el neutro, conexión directa o por TC, espacio en carril DIN y comprobaciones antes de energizar.",
+      "image": "https://www.yominelectric.com/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/three-phase-four-wire-energy-meter-guide-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia entre trifásico de cuatro hilos y de tres hilos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un sistema de cuatro hilos lleva neutro junto a las tres fases, por lo que puede alimentar cargas monofásicas y trifásicas, y el medidor mide cada tensión fase-neutro. Un sistema de tres hilos no tiene neutro y se mide entre fases, de modo que los dos medidores no son intercambiables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué importa el neutro en un medidor de cuatro hilos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En una instalación desequilibrada el neutro lleva la diferencia entre corrientes de fase, y con cargas electrónicas también lleva armónicos de orden triple que se suman en lugar de cancelarse. Un medidor cableado a cuatro hilos entrega valores por fase que una conexión de tres hilos no puede producir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Conviene un medidor de conexión directa o por TC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La conexión directa es más sencilla cuando la corriente de carga cae dentro del rango propio del medidor. Por encima de ese rango se usa un medidor por TC con un juego de transformadores independiente, y las lecturas se escalan según la relación de transformación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puede usarse un medidor de cuatro hilos en un sistema de tres hilos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No como sustituto. Las entradas de tensión y las referencias internas de medida están configuradas para neutro, así que un medidor de cuatro hilos en una alimentación de tres hilos no medirá correctamente aunque encienda."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Inicio</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">Productos <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-name">Medidores de energía</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-name">Estabilizadores de tensión</span></a>
+        <a href="/products/current-transformer"><span class="mega-name">Transformadores de corriente</span></a>
+        <a href="/products/variac-transformer"><span class="mega-name">Transformadores variac</span></a>
+        <a href="/products/screw-machine"><span class="mega-name">Máquinas atornilladoras</span></a>
+        <a href="/products/terminal-connector"><span class="mega-name">Bornes y conectores</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-name">Productos solares FV</span></a>
+        <a href="/products/fuse-protection"><span class="mega-name">Fusibles y protección</span></a>
+        <a href="/products/socket-wiring"><span class="mega-name">Tomas y cableado</span></a>
+        <a href="/products/tools-hardware"><span class="mega-name">Herramientas y ferretería</span></a>
+        <a href="/products/security-seal"><span class="mega-name">Precintos de seguridad</span></a>
+        <a href="/products/other"><span class="mega-name">Otros productos</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-name">Ver todos los productos &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem">Soluciones</a></li>
+    <li role="none"><a href="/process" role="menuitem">Proceso</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem">Nosotros</a></li>
+    <li role="none"><a href="/contact" role="menuitem">Contacto</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta">Cotizar</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Inicio</a>
+  <a href="/products">Productos</a>
+  <a href="/solutions">Soluciones</a>
+  <a href="/process">Proceso</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about">Nosotros</a>
+  <a href="/contact">Contacto</a>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Inicio</a> &middot; <a href="/blog">Blog</a> &middot; <span>Medidores de energía</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Medidor trifásico de cuatro hilos: cableado y selección</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Equipo técnico ET</strong>
+      <span class="divider"></span>
+      <span>8 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>7 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/three-phase-four-wire-energy-meter-guide/hero.png" alt="Medidor trifásico de cuatro hilos YOMIN DTSD666 con pantalla LCD montado en carril DIN" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>Un medidor trifásico de cuatro hilos es el instrumento estándar de toda instalación que tenga neutro: comercios, oficinas, talleres, edificios y cuadros mixtos. Mide tres tensiones fase-neutro y tres corrientes de línea, y de ahí obtiene la energía activa y reactiva. Las cuestiones de especificación que deciden si funciona son más estrechas de lo que parecen, y la mayoría se resuelve en el cuadro, no en la hoja de datos.</p>
+    <p>Esta guía recorre las cuatro decisiones que cambian realmente el pedido: el sistema de cableado, el método de conexión, el espacio en el carril y la clase de precisión que se puede defender.</p>
+    <h2>Cuatro hilos o tres hilos: la decisión previa</h2>
+    <p>Los dos medidores no son intercambiables, y el error suele cometerse aguas arriba, cuando se copia una lista de materiales de un proyecto con otra disposición de puesta a tierra.</p>
+    <table>
+      <caption>Medición trifásica de cuatro hilos frente a tres hilos</caption>
+      <thead>
+        <tr><th></th><th>Trifásico cuatro hilos (3P4W)</th><th>Trifásico tres hilos (3P3W)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Número de conductores</td><td>Tres fases más neutro</td><td>Tres fases, sin neutro</td></tr>
+        <tr><td>Tensión medida</td><td>Fase a neutro</td><td>Fase a fase</td></tr>
+        <tr><td>Cargas monofásicas</td><td>Se alimentan con normalidad</td><td>No se alimentan desde el circuito medido</td></tr>
+        <tr><td>Instalación típica</td><td>Cuadros comerciales, suministros por local, edificios</td><td>Circuitos de motor, alimentadores de transformador, cargas industriales equilibradas</td></tr>
+        <tr><td>Corriente de neutro</td><td>Medida o al menos transportada</td><td>No existe</td></tr>
+      </tbody>
+    </table>
+    <p>Si el cuadro alimenta un solo circuito terminal monofásico &mdash; alumbrado, tomas, una pequeña oficina &mdash; la instalación es de cuatro hilos y el medidor debe corresponder. Elegir medición de tres hilos en un cuadro de cuatro hilos produce lecturas verosímiles y falsas, lo que es peor que no tener lectura.</p>
+    <h2>Qué transporta realmente el neutro</h2>
+    <p>Dos cosas circulan por el neutro de una instalación de cuatro hilos, y ambas conviene entenderlas antes de dimensionar nada. La primera es el desequilibrio entre fases: con carga perfectamente equilibrada la corriente de neutro es casi nula, y en un edificio real rara vez lo es. La segunda es la corriente armónica de las cargas electrónicas &mdash; fuentes conmutadas, drivers LED, inversores &mdash; cuyos armónicos de orden triple y múltiplos se suman en el neutro en lugar de cancelarse.</p>
+    <p>Ese segundo efecto explica por qué a veces se especifica el neutro con la sección completa de fase en edificios comerciales, y por qué la medición de cuatro hilos es la opción honesta cuando la mezcla de cargas es electrónica. Una conexión de tres hilos sencillamente no puede informar de lo que hace el neutro.</p>
+    <h2>Conexión directa o transformadores de corriente</h2>
+    <p>La segunda decisión se deriva de la corriente de carga. Un medidor de conexión directa hace pasar toda la carga por sus bornas, lo que simplifica la instalación y elimina un factor de escala en cada lectura. La gama trifásica de cuatro hilos de YOMIN incluye modelos de conexión directa en esta clase, como el medidor de carril DIN de 5&ndash;80&nbsp;A, 380&nbsp;V CA y 50&nbsp;Hz con retroiluminación LCD.</p>
+    <p>Por encima de ese rango, el medidor se alimenta de un juego de transformadores de corriente y las lecturas se escalan según la relación. Un modelo para TC está construido para eso: el medidor trifásico de cuatro hilos de carril DIN con conexión por TC y pantalla LCD es un ejemplo de la misma gama. El intercambio es claro &mdash; se gana rango, se pierde la sencillez de la lectura directa y se añade la cadena de precisión del TC al presupuesto de error.</p>
+    <table>
+      <caption>Medición de conexión directa frente a medición por TC</caption>
+      <thead>
+        <tr><th></th><th>Conexión directa</th><th>Conexión por TC</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Corriente de carga</td><td>Dentro del rango propio del medidor</td><td>Por encima, o cuando el cable no entra en las bornas</td></tr>
+        <tr><td>Componentes adicionales</td><td>Ninguno</td><td>Tres TC, bloque de cortocircuito y cableado secundario</td></tr>
+        <tr><td>Lectura</td><td>Tal como se muestra</td><td>Escalada por la relación del TC</td></tr>
+        <tr><td>Presupuesto de error</td><td>Solo la clase del medidor</td><td>Clase del medidor + clase del TC + carga secundaria</td></tr>
+        <tr><td>Uso recomendado</td><td>Cuadros comerciales pequeños y medianos</td><td>Acometidas principales, suministros por local, talleres grandes</td></tr>
+      </tbody>
+    </table>
+    <h2>El espacio en el carril es un criterio de especificación</h2>
+    <p>Un medidor trifásico de cuatro hilos es un equipo ancho. Cuatro entradas de tensión, tres circuitos de corriente, la pantalla y las bornas deben caber en una envolvente modular, y la anchura la impone el número de módulos, no la preferencia. Antes de pedir, mida la longitud libre de carril, reserve la protección aguas arriba y las tapas de bornas, y compruebe que la puerta del cuadro cierra con la pantalla a una altura legible.</p>
+    <p>El montaje en carril DIN es la opción habitual en submedición porque mantiene el medidor dentro del cuadro, junto a los circuitos, en lugar de en un armario aparte. Los medidores de cuatro hilos de YOMIN, incluido el DTSD666 multifunción y el medidor kWh de la misma gama, están previstos para ese montaje precisamente por ello.</p>
+    <h2>Clase de precisión y registros necesarios</h2>
+    <p>La clase 1,0 es la especificación habitual en submedición comercial y para el reparto interno de costes; es la clase del DTSD666 multifunción trifásico de cuatro hilos, previsto para medición residencial, comercial e industrial. La clase 0,5S se emplea cuando la lectura sirve de base para facturar, porque mantiene la precisión en un rango de corriente más amplio y a baja carga.</p>
+    <p>Después están los registros. Pida como mínimo energía activa consumida; añada la entregada si hay generación en el sitio, energía reactiva si la tarifa penaliza el factor de potencia, y registros multitarifa o por franjas si el suministro se factura con periodos. Un medidor pedido sin el registro necesario no se puede completar después por configuración.</p>
+    <h2>Comprobaciones antes de energizar el cuadro</h2>
+    <ul>
+      <li><strong>Orden y rotación de fases.</strong> Confirme el orden de llegada contra el marcado de bornas del medidor, sin suponer de izquierda a derecha.</li>
+      <li><strong>Neutro conectado, no en bucle.</strong> La referencia de tensión de cada fase depende de una conexión de neutro firme en el medidor.</li>
+      <li><strong>Polaridad de los TC cuando se usan.</strong> S1 a la entrada de corriente del medidor, S2 al punto común, con el secundario puesto a tierra en un solo punto.</li>
+      <li><strong>Par de apriete.</strong> Una borna de corriente floja se calienta con carga y deriva; compruébela con el par indicado en el manual, no al tacto.</li>
+      <li><strong>Precintar y registrar.</strong> Precinte la tapa de bornas, fotografíe la lectura en la puesta en marcha y archive la relación del TC junto al número de serie.</li>
+    </ul>
+    <h2>La lista de pedido</h2>
+    <p>Seis líneas resuelven casi toda la ambigüedad: tensión y frecuencia del sistema, sistema de cableado (3P4W o 3P3W), corriente de carga y si la conexión es directa o por TC, clase de precisión, registros requeridos y montaje con la longitud de carril disponible. Añada el tipo de pantalla y cualquier requisito de comunicación &mdash; RS485 o salida de impulsos &mdash; si las lecturas van a un sistema de monitorización.</p>
+    <p>Un medidor trifásico de cuatro hilos es un artículo corriente hasta que la lista de registros o el método de conexión están mal; entonces se convierte en una devolución. Escribir esas seis líneas en la consulta es la parte más barata del proyecto.</p>
+    <h2>Su lugar en la instalación</h2>
+    <p>El medidor es un eslabón de una cadena que empieza en el transformador de corriente o en las bornas directas y termina en la cifra con la que alguien reparte un coste. Fijar bien el sistema de cableado y el método de conexión en la especificación es lo que hace que el resto de la cadena merezca construirse.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Cuál es la diferencia entre trifásico de cuatro hilos y de tres hilos?</h3>
+    <p>Un sistema de cuatro hilos lleva neutro junto a las tres fases, por lo que puede alimentar cargas monofásicas y trifásicas, y el medidor mide cada tensión fase-neutro. Un sistema de tres hilos no tiene neutro y se mide entre fases, de modo que los dos medidores no son intercambiables.</p>
+    <h3>¿Por qué importa el neutro en un medidor de cuatro hilos?</h3>
+    <p>En una instalación desequilibrada el neutro lleva la diferencia entre corrientes de fase, y con cargas electrónicas también lleva armónicos de orden triple que se suman en lugar de cancelarse. Un medidor cableado a cuatro hilos entrega valores por fase que una conexión de tres hilos no puede producir.</p>
+    <h3>¿Conviene un medidor de conexión directa o por TC?</h3>
+    <p>La conexión directa es más sencilla cuando la corriente de carga cae dentro del rango propio del medidor. Por encima de ese rango se usa un medidor por TC con un juego de transformadores independiente, y las lecturas se escalan según la relación de transformación.</p>
+    <h3>¿Puede usarse un medidor de cuatro hilos en un sistema de tres hilos?</h3>
+    <p>No como sustituto. Las entradas de tensión y las referencias internas de medida están configuradas para neutro, así que un medidor de cuatro hilos en una alimentación de tres hilos no medirá correctamente aunque encienda.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Está eligiendo un medidor trifásico de cuatro hilos para un proyecto?</h2>
+    <p>Indíquenos el rango de corriente, si la conexión es directa o por TC y el espacio disponible en carril DIN. Ajustaremos la versión a su cuadro.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" rel="noopener">Hablar por WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy"></div>
+      <p>Zhejiang Yomin Electric Co., Ltd. &#8212; soluciones de medición de energía de precisión utilizadas por empresas eléctricas e industrias en más de 95 países durante 30 años.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl">Productos</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Empresa</span><ul><li><a href="/about">Sobre Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Nuestro proceso</a></li><li><a href="/solutions">Soluciones</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Soporte</span><ul><li><a href="/privacy-policy">Política de privacidad</a></li><li><a href="/shipping-policy">Política de envío</a></li><li><a href="/return-policy">Política de devolución</a></li><li><a href="/terms-and-conditions">Términos y condiciones</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Contacto</span><ul><li><a href="/contact">Solicitar cotización</a></li><li><a href="/contact">Escribir a ventas</a></li><li><a href="https://yomin.en.alibaba.com/">Tienda Alibaba</a></li><li><a href="/contact">Formulario de contacto</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>
