@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu'est-ce qu'un variac : autotransformateur variable et choix | Yomin Electric</title>
+<meta name="description" content="Un variac est un autotransformateur variable dont le balai carbone fait varier la tension alternative de zéro à la tension maximale du bobinage. Comparez les modèles monophasés TDGC2 et triphasés TSGC2, le dimensionnement en kVA et les cas où le variac n'est pas l'appareil adapté.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-variac/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-variac-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-variac">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-variac-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-variac-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-variac-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-variac">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu'est-ce qu'un variac ?",
+      "description": "Un variac est un autotransformateur variable dont le balai carbone fait varier la tension alternative de zéro à la tension maximale du bobinage. Comparez les modèles monophasés TDGC2 et triphasés TSGC2, le dimensionnement en kVA et les cas où le variac n'est pas l'appareil adapté.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-variac/hero.png",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-variac-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre un variac et un stabilisateur de tension ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un variac permet de régler manuellement la tension de sortie sur toute sa plage. Un stabilisateur maintient la sortie constante lorsque l'entrée varie. Le variac est un autotransformateur variable sans boucle de régulation ; le stabilisateur est un correcteur automatique. Si le besoin est une alimentation stable, le variac n'est pas le bon produit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un variac assure-t-il l'isolement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. C'est un autotransformateur : l'entrée et la sortie partagent le même bobinage, sans séparation galvanique. Toute application exigeant une alimentation flottante doit ajouter un transformateur d'isolement, avant ou après le variac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un variac peut-il délivrer plus que la tension d'entrée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sur de nombreux modèles, oui. Le bobinage est agencé pour que le haut du bouton dépasse la tension du réseau, ce qui sert aux essais en surtension à environ 110 % du nominal. Cette position augmente le flux dans le noyau : elle doit rester une condition d'essai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que signifient TDGC2 et TSGC2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ces préfixes séparent les deux constructions de la famille. TDGC2 désigne les appareils monophasés, généralement bobinés pour 0 à 250 V en sortie. TSGC2 désigne les appareils triphasés à trois bobinages solidaires d'un même arbre, généralement bobinés pour 0 à 430 V."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment dimensionner un variac pour un moteur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sur le courant de démarrage, pas sur le courant nominal. Un moteur appelle plusieurs fois son courant nominal au démarrage, et ce courant traverse le balai et la piste dénudée. Surdimensionner, ou démarrer à tension réduite puis remonter le bouton, maintient le balai dans sa capacité de contact."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformateurs variac</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Qu'est-ce qu'un variac ?</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Équipe technique ET</strong>
+      <span class="divider"></span>
+      <span>8 décembre 2026</span>
+      <span class="divider"></span>
+      <span>9 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-variac/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/what-is-variac/hero.png" alt="Variac monophasé YOMIN TDGC2 avec cadran gradué et ensemble de balais en cuivre" loading="eager">
+    </picture>
+    <p>Un variac est un autotransformateur variable : un bobinage continu monté sur un noyau torique, sur lequel un balai en carbone se déplace le long d'une piste dénudée pour prélever une tension de sortie réglable. Le prélèvement étant continu, la sortie n'est pas limitée aux échelons d'un transformateur à prises. On tourne le bouton et la tension monte progressivement de zéro jusqu'au maximum que le bobinage autorise, ce qui explique sa présence partout où un banc d'essai, une baie de vieillissement ou une ligne de production a besoin d'une alimentation alternative réglable plutôt que fixe.</p>
+
+    <p>Une précision essentielle s'impose dès le départ : le variac est un autotransformateur, l'entrée et la sortie partagent donc le même bobinage. Il modifie la tension, pas l'isolement. Cette propriété unique détermine l'essentiel des choix décrits ci-dessous, y compris les cas où le variac est le mauvais achat.</p>
+
+    <h2>Comment un variac fait varier la tension</h2>
+    <p>Le bobinage est enroulé sur un noyau torique feuilleté, puis sa face supérieure est usinée à plat pour mettre le cuivre à nu. Le balai, généralement un composé de carbone sur support métallique, appuie sur cette piste et alimente la borne de sortie. En tournant, il se déplace le long du bobinage : le nombre de spires entre la borne commune et le balai fixe le rapport. Moins de spires, tension plus basse ; plus de spires, tension plus élevée.</p>
+    <p>Deux conséquences découlent de cette construction. D'abord, le rendement est élevé et la régulation correcte pour un appareil sans électronique, puisque les seules pertes sont celles du noyau, du cuivre et du contact du balai. Ensuite, le balai est une pièce d'usure : il transporte tout le courant de charge sur une faible surface de contact, s'érode, dépose de la poussière de carbone et finit par devoir être remplacé. Un variac qui tourne depuis des années sur une ligne de production réclamera un balai et un nettoyage de piste bien avant que le bobinage ne lâche.</p>
+
+    <h2>Variac, stabilisateur ou transformateur d'isolement ?</h2>
+    <p>Ces trois appareils sont souvent mis en concurrence parce qu'ils s'intercalent tous entre le réseau et la charge. Ils ne résolvent pas le même problème.</p>
+    <table>
+      <thead>
+        <tr><th>Appareil</th><th>Ce qu'il contrôle</th><th>Isolement du réseau</th><th>Usage typique</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Variac (autotransformateur variable)</td><td>Tension de sortie réglée manuellement, en continu</td><td>Non</td><td>Bancs d'essai, rodage moteur, variation d'éclairage, étalonnage</td></tr>
+        <tr><td>Stabilisateur / régulateur automatique</td><td>Tension de sortie maintenue constante malgré les variations d'entrée</td><td>En général non</td><td>Protection d'équipements sur réseau faible ou instable</td></tr>
+        <tr><td>Transformateur d'isolement</td><td>Rapport fixe, séparation galvanique</td><td>Oui</td><td>Alimentations flottantes, circuits médicaux et instrumentés</td></tr>
+      </tbody>
+    </table>
+    <p>La colonne qui tranche commercialement est la première. Un stabilisateur corrige un réseau qui bouge ; un variac permet à l'opérateur de faire bouger la tension volontairement. Si le besoin s'énonce « la tension chute sans arrêt, je veux qu'elle reste stable », le variac n'est pas le bon produit. S'il s'énonce « je dois balayer de 0 à 250 V pour tester une série de régulateurs », un stabilisateur ne peut pas le faire.</p>
+
+    <h2>Monophasé et triphasé : TDGC2 et TSGC2</h2>
+    <p>Les gammes de cette famille se répartissent d'abord par nombre de phases, et les préfixes de modèle suivent cette répartition. Les appareils TDGC2 sont monophasés, bobinés pour une plage de sortie partant de zéro et atteignant environ 250 V. Les appareils TSGC2 sont triphasés, avec trois bobinages sur un arbre commun : un seul bouton déplace les trois balais ensemble, pour une sortie qui atteint environ 430 V entre phases.</p>
+    <table>
+      <thead>
+        <tr><th>Caractéristique</th><th>TDGC2 (monophasé)</th><th>TSGC2 (triphasé)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Bobinages</td><td>Un seul</td><td>Trois, solidaires d'un même arbre</td></tr>
+        <tr><td>Plage de sortie courante au catalogue</td><td>0&ndash;250 V</td><td>0&ndash;430 V</td></tr>
+        <tr><td>Puissances proposées</td><td>0,5 &agrave; 5 kVA</td><td>1,5 &agrave; 30 kVA et au-del&agrave;</td></tr>
+        <tr><td>Charge typique</td><td>Banc d'essai, appareil unique, petit moteur</td><td>Moteur triphasé, pompe, essai d'armoire</td></tr>
+      </tbody>
+    </table>
+    <p>Les trois balais étant mécaniquement liés, un TSGC2 ne délivre une sortie triphasée équilibrée que si la charge est équilibrée. Sur charge déséquilibrée, les tensions de phase ne suivent pas parfaitement : c'est une propriété de la conception à balais solidaires, pas un défaut.</p>
+
+    <h2>Dimensionner un variac : kVA, courant et type de charge</h2>
+    <p>Les variacs sont caractérisés en kVA, et cette valeur suppose que le courant de sortie reste dans la capacité du balai à chaque position du bouton. Deux types de charge violent cette hypothèse et provoquent la plupart des pistes brûlées.</p>
+    <table>
+      <thead>
+        <tr><th>Comportement de la charge</th><th>Ce qui se passe au variac</th><th>Que faire</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Résistive (résistances, lampes)</td><td>Le courant baisse quand on descend le bouton ; la valeur kVA s'applique simplement</td><td>Dimensionner sur le courant à pleine charge et sortie maximale</td></tr>
+        <tr><td>Démarrage moteur</td><td>Un courant d'appel de plusieurs fois le courant nominal traverse le balai</td><td>Surdimensionner, ou démarrer à tension réduite puis remonter</td></tr>
+        <tr><td>Entrée capacitive ou redresseur</td><td>Des courants de crête chargent le condensateur à travers une petite surface</td><td>Déclasser nettement ; le kVA seul ne suffit pas</td></tr>
+        <tr><td>Alimentations à puissance constante</td><td>Le courant augmente quand la tension baisse pour tenir la charge</td><td>Dimensionner sur le courant à la tension de sortie la plus basse</td></tr>
+      </tbody>
+    </table>
+    <p>Pour une charge à puissance constante, le point le plus sévère n'est pas le haut du bouton mais le bas. Une alimentation de 1 kVA qui débite dans une charge à puissance constante à 50 V appelle bien plus de courant qu'à 220 V. Lire la plaque uniquement à la sortie maximale est l'erreur de dimensionnement la plus fréquente de cette famille.</p>
+
+    <h2>Modèles de ce catalogue</h2>
+    <p>La gamme couvre des appareils monophasés de paillasse et des triphasés dimensionnés pour l'armoire et le moteur. Citons par exemple le <a href="/products/variac-transformer/2kva-voltage-regulator-household-single-phase-tdgc2-variac-0-250v-voltage-converter-power-converter-voltage-va.html">variac TDGC2 monophasé 2 kVA, sortie 0&ndash;250 V</a>, le <a href="/products/variac-transformer/10kva-20kva-30kva-40kva-50kva-0-430v-out-40a-adjustable-voltage-regulator-variac-three-phase-power-voltage-reg.html">variac triphasé 10&ndash;50 kVA, sortie 0&ndash;430 V</a> pour les charges triphasées lourdes, et le <a href="/products/variac-transformer/1-5kva-9kva-15kva-20kva-3-phase-long-service-life-voltage-variac-tsgc2-15-voltage-regulator-adjustable-variabl.html">variac TSGC2 triphasé 1,5&ndash;20 kVA à longue durée de vie</a> lorsque le cycle de service et la durée du balai comptent plus que le prix.</p>
+
+    <h2>Limites à connaître avant de commander</h2>
+    <p><strong>Pas d'isolement.</strong> La sortie partage un bobinage avec l'entrée. Toucher une borne de sortie debout sur un sol conducteur est aussi dangereux que de toucher le réseau. Toute application exigeant une alimentation flottante réclame un transformateur d'isolement, avant ou après le variac.</p>
+    <p><strong>Sortie supérieure à l'entrée.</strong> Beaucoup d'appareils sont bobinés pour que le haut du bouton dépasse la tension du réseau, ce qui sert à tester du matériel à 110 % du nominal. Cette position augmente le flux dans le noyau : c'est une condition d'essai, pas un point de fonctionnement permanent.</p>
+    <p><strong>Pas de courant continu.</strong> Le variac laisse passer l'alternatif. L'alimentation d'un redresseur est normale ; attendre une sortie continue ne l'est pas.</p>
+    <p><strong>Entretien du balai.</strong> La poussière de carbone s'accumule sur la piste et sur l'isolant du bobinage. En ambiance poussiéreuse, la piste se nettoie selon un calendrier et le balai se contrôle en longueur, car un balai usé crée un arc qui pique la piste.</p>
+
+    <h2>Les informations à joindre à une demande</h2>
+    <p>Quatre valeurs permettent de chiffrer le bon gabarit plutôt que le plus proche : la tension et le nombre de phases en entrée, la plage de sortie nécessaire, le courant de charge à la tension de sortie la plus basse utilisée, et la nature de la charge (résistive, moteur ou alimentation à découpage). Ajouter le cycle de service et la température ambiante comble l'écart entre une valeur de catalogue et un appareil qui tient dans l'application.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quelle différence entre un variac et un stabilisateur de tension ?</h3>
+<p>Un variac permet de régler manuellement la tension de sortie sur toute sa plage. Un stabilisateur maintient la sortie constante lorsque l'entrée varie. Le variac est un autotransformateur variable sans boucle de régulation ; le stabilisateur est un correcteur automatique. Si le besoin est une alimentation stable, le variac n'est pas le bon produit.</p>
+
+<h3>Un variac assure-t-il l'isolement ?</h3>
+<p>Non. C'est un autotransformateur : l'entrée et la sortie partagent le même bobinage, sans séparation galvanique. Toute application exigeant une alimentation flottante doit ajouter un transformateur d'isolement, avant ou après le variac.</p>
+
+<h3>Un variac peut-il délivrer plus que la tension d'entrée ?</h3>
+<p>Sur de nombreux modèles, oui. Le bobinage est agencé pour que le haut du bouton dépasse la tension du réseau, ce qui sert aux essais en surtension à environ 110 % du nominal. Cette position augmente le flux dans le noyau : elle doit rester une condition d'essai.</p>
+
+<h3>Que signifient TDGC2 et TSGC2 ?</h3>
+<p>Ces préfixes séparent les deux constructions de la famille. TDGC2 désigne les appareils monophasés, généralement bobinés pour 0 à 250 V en sortie. TSGC2 désigne les appareils triphasés à trois bobinages solidaires d'un même arbre, généralement bobinés pour 0 à 430 V.</p>
+
+<h3>Comment dimensionner un variac pour un moteur ?</h3>
+<p>Sur le courant de démarrage, pas sur le courant nominal. Un moteur appelle plusieurs fois son courant nominal au démarrage, et ce courant traverse le balai et la piste dénudée. Surdimensionner, ou démarrer à tension réduite puis remonter le bouton, maintient le balai dans sa capacité de contact.</p>
+
+    <p><strong>Indiquez la tension d'entrée, la plage de sortie, le courant de charge à la tension la plus basse utilisée et la nature de la charge. Nous fabriquons des variacs TDGC2 monophasés et TSGC2 triphasés dans les puissances du catalogue.</strong></p>
+    <p><a href="/contact">%s</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp</a></p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Besoin d'un variac pour un banc d'essai ou une ligne de production ?</h2>
+    <p>Précisez le nombre de phases, la plage de sortie et le courant appelé en bas de course. Nous alignerons le gabarit et le calibre du balai sur le cycle de service, pas sur le kVA affiché.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+  </section>
+</main>
+
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
