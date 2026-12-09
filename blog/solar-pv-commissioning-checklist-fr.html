@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise en service PV : essais à réaliser avant la première tension | Yomin Electric</title>
+<meta name="description" content="Les contrôles côté continu qui décident du bon fonctionnement d'un champ PV : polarité et tension à vide des chaînes, résistance d'isolement, calibres de l'interrupteur et du parafoudre, inspection du coffret de regroupement et dossier de réception.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/solar-pv-commissioning-checklist/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/solar-pv-commissioning-checklist-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/solar-pv-commissioning-checklist">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/solar-pv-commissioning-checklist-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/solar-pv-commissioning-checklist-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/solar-pv-commissioning-checklist-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/solar-pv-commissioning-checklist">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Mise en service photovoltaïque : la liste des essais avant mise sous tension",
+      "description": "Les contrôles côté continu qui décident du bon fonctionnement d'un champ PV : polarité et tension à vide des chaînes, résistance d'isolement, calibres de l'interrupteur et du parafoudre, inspection du coffret de regroupement et dossier de réception.",
+      "image": "https://www.yominelectric.com/assets/images/blog/solar-pv-commissioning-checklist/hero.png",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/solar-pv-commissioning-checklist-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quels essais faut-il pour mettre en service un champ photovoltaïque ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Côté continu : tension à vide et polarité des chaînes, résistance d'isolement par chaîne, et vérification que chaque disjoncteur, fusible, sectionneur et parafoudre porte bien l'aptitude au continu prévue au projet. Côté alternatif : continuité, isolement et séquence de démarrage de l'onduleur. Les contrôles continus viennent en premier car ce sont eux qui peuvent détruire le matériel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi un disjoncteur continu n'a-t-il pas le même calibre qu'un disjoncteur alternatif ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que le continu n'a pas de passage par zéro. Un arc alternatif s'éteint naturellement deux fois par cycle, ce qui permet un disjoncteur miniature simple. Un arc continu doit être étiré et refroidi volontairement, d'où un système de coupure différent et une véritable tension assignée en continu sur la plaque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment repérer une chaîne inversée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mesurez la tension à vide et la polarité chaîne par chaîne au coffret, sectionneur ouvert, et comparez chaque chaîne à la valeur de projet et à ses voisines. Une chaîne inversée lit une valeur négative ou proche de zéro et, une fois sous tension, elle fera circuler le courant à l'envers dans les chaînes saines et pourra détruire les fusibles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on mettre en service par temps couvert ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les contrôles de continuité, de polarité et d'isolement restent réalisables, mais les relevés de tension à vide et de courant exigent un ensoleillement stable pour être comparables au calcul de projet. Notez l'ensoleillement et la température des modules à chaque mesure, et refaites les mesures de performance par temps clair si la réception l'exige."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>Produits solaires et PV</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Mise en service d'une installation solaire PV : ce qu'il faut tester avant la mise sous tension</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>9 décembre 2026</span>
+      <span class="divider"></span>
+      <span>10 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/solar-pv-commissioning-checklist/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/solar-pv-commissioning-checklist/hero.png" alt="Coffret de regroupement solaire YOMIN 1000 V DC à deux entrées et deux sorties de chaînes, monté pour un champ en toiture" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p>La mise en service est le moment où un champ PV cesse d'être un ensemble de matériels installés pour devenir un système que quelqu'un accepte de signer. C'est aussi le dernier instant où un défaut coûte peu : une chaîne inversée repérée avant la fermeture de l'interrupteur coûte dix minutes, et le même défaut découvert après mise sous tension coûte un déplacement, un fusible de rechange et une discussion sur la production perdue.</p>
+    <p>Les contrôles ci-dessous concernent le côté continu, dans l'ordre où ils doivent être faits. Ils supposent le champ installé et le côté alternatif terminé. Aucun ne demande de laboratoire : une pince ampèremétrique, un contrôleur d'isolement, un multimètre adapté au continu et une clé dynamométrique suffisent.</p>
+    <h2>Pourquoi la mise en service est un métier distinct de l'installation</h2>
+    <p>L'installateur démontre qu'un composant est monté, serré et raccordé. L'essai de mise en service démontre que le système se comporte comme un système : que les tensions de chaîne s'additionnent comme prévu, qu'aucune chaîne n'est inversée par rapport à ses voisines, que l'isolement a survécu au tirage des câbles et que les organes de protection sont ceux du projet et non ceux qui restaient dans la camionnette.</p>
+    <p>La distinction compte commercialement parce que les deux activités n'échouent pas de la même façon. Une erreur de pose se voit. Une erreur de mise en service reste invisible jusqu'à ce que le champ produise moins que prévu, et à ce moment l'échafaudage est démonté.</p>
+    <h2>Contrôles de chaîne avant de fermer l'interrupteur</h2>
+    <p>Mesurez la tension à vide chaîne par chaîne, au coffret de regroupement ou au porte-fusible, interrupteur ouvert et sous ensoleillement stable. Comparez chaque valeur à la valeur de projet et à ses voisines. Une chaîne plus basse d'un module a une connexion ouverte ; une chaîne négative a été câblée à l'envers ; une chaîne basse sur l'ensemble du champ indique plutôt un module ombragé ou défectueux qu'une erreur de câblage.</p>
+    <p>Vérifiez ensuite la polarité à chaque extrémité de chaîne avant tout raccordement sur un jeu de barres. L'inversion de polarité est l'erreur de mise en service la plus destructrice côté continu, car une chaîne inversée ne se contente pas d'afficher une valeur fausse : elle fait circuler le courant à l'envers dans les autres chaînes et peut détruire fusibles et diodes avant que quiconque remarque l'anomalie de production.</p>
+    <p>Notez l'ensoleillement et la température des modules avec chaque relevé. Une tension à vide mesurée par matin froid est plus élevée que celle mesurée à midi, et une fiche de mise en service sans ces deux valeurs ne pourra pas être comparée au calcul de projet.</p>
+    <h2>Résistance d'isolement côté continu</h2>
+    <p>La résistance d'isolement se mesure de chaque pôle à la terre, champ isolé, onduleur déconnecté et parafoudre déposé ou isolé pour que son chemin interne ne se place pas en parallèle avec l'essai. Une valeur en défaut sur une chaîne et correcte sur les autres désigne un câble endommagé au tirage, un conducteur pincé sous un collier ou de l'eau dans un connecteur.</p>
+    <p>Testez avant l'accouplement des connecteurs si le planning le permet, puis à nouveau après. Le second essai est celui qui attrape un connecteur serti sur l'isolant au lieu du conducteur : un défaut qui passe l'inspection visuelle et échoue à la première forte pluie.</p>
+    <h2>Organes de protection : les calibres doivent correspondre au projet</h2>
+    <table>
+      <thead>
+        <tr><th>Organe</th><th>Ce qu'il protège</th><th>Le contrôle de mise en service</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Disjoncteur continu ou MCB DC</td><td>Surintensité et, selon la conception, sectionnement</td><td>Vérifier que la tension assignée en continu correspond à la tension de chaîne, et non la valeur alternative d'un appareil d'aspect identique</td></tr>
+        <tr><td>Fusible de chaîne PV</td><td>Courant inverse venant des chaînes en parallèle</td><td>Vérifier le calibre au regard du courant inverse admissible de la chaîne et que le porte-fusible est prévu pour le continu</td></tr>
+        <tr><td>Interrupteur-sectionneur continu</td><td>Sectionnement sûr pour la maintenance</td><td>Vérifier l'aptitude au continu et que l'appareil coupe réellement les deux pôles en charge</td></tr>
+        <tr><td>Parafoudre type 2</td><td>Surtensions induites côté continu</td><td>Vérifier que le parafoudre est adapté à la tension du système et que sa liaison de terre est courte et directe</td></tr>
+        <tr><td>Coffret de regroupement</td><td>Regroupement, fusibles et sectionnement des chaînes</td><td>Vérifier le nombre d'entrées et de sorties, le serrage des bornes et la fermeture correcte du joint d'enceinte</td></tr>
+      </tbody>
+    </table>
+    <p>L'erreur de calibre la plus fréquente sur une installation en toiture est l'emploi d'un appareil prévu pour l'alternatif côté continu. Un disjoncteur miniature qui coupe en alternatif doit éteindre un arc qui s'annule naturellement à chaque passage par zéro ; le continu n'a pas de passage par zéro, l'arc persiste. La gamme de disjoncteurs continus YOMIN est prévue pour 500 V et 1000 V DC précisément parce qu'un appareil alternatif de même format n'est pas interchangeable, quel que soit le courant inscrit.</p>
+    <h2>Le coffret de regroupement concentre les défauts</h2>
+    <p>Un coffret de regroupement réunit toutes les chaînes dans une enceinte, donc il concentre aussi les défauts : une borne laissée à demi-serrage, une chaîne arrivée sur la mauvaise voie de fusible, un presse-étoupe non serré, un joint de couvercle pincé dans un angle. Ouvrez-le, photographiez-le, contrôlez chaque serrage à la clé dynamométrique et vérifiez que la numérotation interne correspond au plan et aux étiquettes extérieures.</p>
+    <p>Choisissez le coffret pour le nombre de chaînes réel. Un modèle deux entrées, deux sorties comme le coffret 1000 V DC YOMIN convient à un petit champ divisé ; une enceinte métallique quatre entrées, une sortie convient à une toiture plus grande où les chaînes sont regroupées vers une sortie unique ; un modèle trois entrées, une sortie avec protection foudre convient lorsque le coffret est la seule barrière de surtension avant l'onduleur. Acheter un coffret plus grand et laisser des voies vides est acceptable ; mettre deux chaînes sur une voie ne l'est pas.</p>
+    <h2>Sectionnement, étiquetage et dossier de réception</h2>
+    <p>Vérifiez que le sectionneur continu est adapté à la tension et au courant du champ, qu'il est installé à la position prévue au projet et qu'il peut être consigné. La gamme de sectionneurs DC IP66 YOMIN couvre 1000 V et 1500 V DC avec des variantes 16 A et 30 A, ce qui correspond à la plupart des conceptions de chaînes en toiture ; l'essentiel est que l'appareil posé au mur soit celui du plan.</p>
+    <p>Étiquetez ensuite tout ce dont le technicien de maintenance aura besoin dans cinq ans : numéros de chaînes au coffret, au sectionneur et à l'onduleur ; polarité continue ; calibres de fusibles ; date de mise en service. Un champ non étiqueté est un système qui sera testé à l'aveugle au premier défaut.</p>
+    <h2>Ce que doit contenir le dossier de réception</h2>
+    <ul>
+      <li>Relevé de tension à vide et de polarité chaîne par chaîne, avec ensoleillement et température des modules.</li>
+      <li>Valeurs de résistance d'isolement par chaîne, avec la tension d'essai et les appareils isolés pendant l'essai.</li>
+      <li>Liste des organes de protection : calibres des disjoncteurs, fusibles et parafoudres tels qu'installés, en référence au plan.</li>
+      <li>Photographie du coffret avec les raccordements visibles et les couples de serrage appliqués.</li>
+      <li>Procédure de consignation du sectionneur et étiquettes réellement posées.</li>
+      <li>Une déclaration signée de ce qui n'a *pas* été testé, section qui protège les deux parties par la suite.</li>
+    </ul>
+    <h2>Les défauts qui apparaissent à la première mise sous tension</h2>
+    <p>Trois défaillances expliquent la majorité des problèmes du premier jour sur un champ en toiture. Une chaîne inversée, qui se traduit par un courant négatif ou anormalement faible sur une entrée alors que les autres sont normales. Un connecteur serti sur l'isolant, qui passe un contrôle de tension par temps sec et échoue après la pluie. Et un organe de protection au bon calibre de courant mais à la mauvaise tension continue, qui fonctionne parfaitement jusqu'à la seule fois où on lui demande de couper.</p>
+    <p>Les trois se détectent par les contrôles ci-dessus, dans cet ordre, avant la mise en route de l'onduleur. C'est tout l'argument économique d'une mise en service correcte : elle transforme trois défaillances coûteuses en trois mesures de dix minutes.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Quels essais faut-il pour mettre en service un champ photovoltaïque ?</h3>
+    <p>Côté continu : tension à vide et polarité des chaînes, résistance d'isolement par chaîne, et vérification que chaque disjoncteur, fusible, sectionneur et parafoudre porte bien l'aptitude au continu prévue au projet. Côté alternatif : continuité, isolement et séquence de démarrage de l'onduleur. Les contrôles continus viennent en premier car ce sont eux qui peuvent détruire le matériel.</p>
+    <h3>Pourquoi un disjoncteur continu n'a-t-il pas le même calibre qu'un disjoncteur alternatif ?</h3>
+    <p>Parce que le continu n'a pas de passage par zéro. Un arc alternatif s'éteint naturellement deux fois par cycle, ce qui permet un disjoncteur miniature simple. Un arc continu doit être étiré et refroidi volontairement, d'où un système de coupure différent et une véritable tension assignée en continu sur la plaque.</p>
+    <h3>Comment repérer une chaîne inversée ?</h3>
+    <p>Mesurez la tension à vide et la polarité chaîne par chaîne au coffret, sectionneur ouvert, et comparez chaque chaîne à la valeur de projet et à ses voisines. Une chaîne inversée lit une valeur négative ou proche de zéro et, une fois sous tension, elle fera circuler le courant à l'envers dans les chaînes saines et pourra détruire les fusibles.</p>
+    <h3>Peut-on mettre en service par temps couvert ?</h3>
+    <p>Les contrôles de continuité, de polarité et d'isolement restent réalisables, mais les relevés de tension à vide et de courant exigent un ensoleillement stable pour être comparables au calcul de projet. Notez l'ensoleillement et la température des modules à chaque mesure, et refaites les mesures de performance par temps clair si la réception l'exige.</p>
+
+    <h2>À lire également</h2>
+    <ul>
+      <li><a href="/blog/solar-combiner-box-guide">Guide du coffret de regroupement solaire</a></li>
+      <li><a href="/blog/solar-panel-wiring-diagram-guide">Guide du schema de cablage photovoltaique</a></li>
+      <li><a href="/products/solar-pv-products">Produits solaires et PV</a></li>
+    </ul>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous cherchez des composants continus pour un champ PV ?</h2>
+    <p>Envoyez le nombre de chaînes, la tension de chaîne et le courant maximal par chaîne. Nous fournissons des coffrets de regroupement 1000 V et 1500 V DC, des disjoncteurs continus, des fusibles PV et des parafoudres type 2, et nous confirmons avec vous les calibres d'enceinte et d'appareils adaptés à votre champ avant commande.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <p style="margin-top:18px"><a href="https://wa.me/8619016543301" rel="noopener" target="_blank">WhatsApp: +86 190 1654 3301</a></p>
+  </section>
+</main>
+
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
