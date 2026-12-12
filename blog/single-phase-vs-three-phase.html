@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Phase vs Three-Phase Electric Power: Which Meter Fits the Site?</title>
+<meta name="description" content="Single phase vs three-phase electric power compared for metering: conductors, capacity, cable size, CT or direct connection, and how to choose a DIN rail meter for each supply.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/single-phase-vs-three-phase/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Single Phase vs Three-Phase Electric Power: Choosing the Supply and the Meter",
+      "description": "Single phase vs three-phase electric power compared for metering: conductors, capacity, cable size, CT or direct connection, and how to choose a DIN rail meter for each supply.",
+      "image": "https://www.yominelectric.com/assets/images/blog/single-phase-vs-three-phase/hero.png",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/single-phase-vs-three-phase"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use a three-phase meter on a single-phase supply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A three-phase meter expects three voltage inputs and three current paths. On a single-phase service two of those inputs have nothing to measure, the display logic cannot total the energy correctly, and phase-loss supervision will flag a fault that is not there. Match the meter to the service, never the other way round."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I always need current transformers once the site is three-phase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Small three-phase services can be metered directly, and current transformers become necessary when the current per phase exceeds what a direct-connected meter can accept. The deciding figure is the current rating of the meter you intend to install, not the fact that the supply has three phases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is three-phase electric power cheaper to run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tariff per kWh is normally the same. What changes is the cost of the installation: three-phase electric power moves the same energy through smaller conductors, so cable and busbar costs fall as the load grows, and motors run more efficiently than the same motor rewired for single phase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between 3P3W and 3P4W metering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3P3W measures three live conductors with no neutral current, which suits a balanced three-phase load such as a motor or a transformer feeder. 3P4W adds the neutral, and it is mandatory wherever single-phase loads are distributed across the three phases, because the neutral carries the imbalance."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Energy Meters</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">Single Phase vs Three-Phase Electric Power: Choosing the Supply and the Meter</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 12, 2026</span>
+      <span class="divider"></span>
+      <span>10 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/single-phase-vs-three-phase/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/single-phase-vs-three-phase/hero.png" alt="Single-phase miniature DIN rail kWh meter beside a three-phase DIN rail smart energy meter" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p><strong>The short answer:</strong> a single-phase supply gives you one live conductor and a neutral, and it is metered with a two-wire device. A three-phase supply gives you three live conductors displaced by 120 degrees, and it is metered with a three-phase device that reads all three phases at once. The meter does not decide which supply you have &mdash; the supply decides which meter you can order. Getting that order right starts with counting the conductors that actually arrive at the meter position, not with the load list.</p>
+
+    <h2>Where single-phase and three-phase actually differ</h2>
+    <p>The difference is not a voltage badge on a nameplate. It is how the same amount of power is delivered. Single-phase electric power pushes the whole load down one pair of conductors, so the current in that pair is three times what it would be for the same load spread across three phases. That single fact explains almost every practical difference between the two supplies: the cable size, the breaker rating, the heat inside the panel, and the price you pay for copper.</p>
+
+    <table>
+      <thead>
+        <tr><th>What you are comparing</th><th>Single-phase supply</th><th>Three-phase supply</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Conductors</td><td>One live plus neutral</td><td>Three live plus neutral, or three live on a balanced load</td></tr>
+        <tr><td>Typical IEC voltages</td><td>230 V line to neutral</td><td>400 V line to line, 230 V line to neutral</td></tr>
+        <tr><td>Practical ceiling</td><td>Set by the service fuse or main breaker rating</td><td>Roughly three times the capacity of a comparable single-phase service</td></tr>
+        <tr><td>Loads it suits</td><td>Lighting, sockets, small appliances, resistive heating</td><td>Motors, pumps, compressors, lifts, welders, fast chargers</td></tr>
+        <tr><td>Meter form</td><td>1P2W DIN rail or panel meter</td><td>3P3W or 3P4W DIN rail or panel meter</td></tr>
+        <tr><td>Current transformers</td><td>Only above the direct-connection ceiling</td><td>Common once the current per phase grows</td></tr>
+      </tbody>
+    </table>
+
+    <p>Notice that the meter row is a consequence, not a starting point. A buyer who orders from a load schedule without walking to the meter position will eventually ship a four-wire meter to a three-wire service, and no amount of configuration in the meter firmware fixes that.</p>
+
+    <h2>Why three-phase electric power changes the meter you can use</h2>
+    <p>A three-phase meter is not a single-phase meter with a bigger display. It has three voltage inputs, three current paths and a measurement engine that totals energy across phases that are never at the same potential at the same instant. That architecture brings three consequences a buyer has to plan for.</p>
+    <ul>
+      <li><strong>Phase rotation and phase loss.</strong> A three-phase meter can tell you that one phase has dropped out. On a motor feeder that is the difference between a maintenance ticket and a burnt winding, so the feature is worth having even when the site only bills total energy.</li>
+      <li><strong>Per-phase reporting.</strong> Total kWh hides an unbalanced load. If one phase is carrying most of the building, per-phase current and power readings are how you find it, and that reading only exists on a three-phase device.</li>
+      <li><strong>Terminal count and panel space.</strong> Three voltage and three current paths mean more terminals, deeper wiring and a larger DIN rail footprint. It is a small allowance per meter and a large one per board, so it belongs in the panel design, not in the purchase order.</li>
+    </ul>
+
+    <h2>What the single-phase side looks like today</h2>
+    <p>The single phase induction type energy meter &mdash; the electromechanical rotating-disc meter &mdash; is still found in enormous numbers on older domestic services, and it is still the reference point many buyers use when they describe what they want replaced. Its weaknesses are well understood: no communication, no time-of-use registers, a starting current below which it does not register at all, and a friction error that grows with age. A modern electronic single-phase DIN rail meter replaces it directly, keeps the same two-wire connection, and adds an accuracy class, a pulse output and often an RS485 port in the same rail width.</p>
+    <p>That replacement is the most common single-phase metering job in the field, and it is also the easiest one to get wrong on price: the cheapest electronic meter on a quotation is frequently one without a communication port, which quietly removes the option of remote reading later. If the site is being prepared for submetering or tenant billing, buy the port now.</p>
+
+    <h2>Three questions that decide the order</h2>
+    <ol>
+      <li><strong>How many conductors arrive at the meter position?</strong> Count them. A three-phase distribution board can still feed a single-phase final circuit, and the meter goes where the supply is, not where the load ends up.</li>
+      <li><strong>Direct connection or current transformer operated?</strong> This is decided by the current per phase against the meter's own rating. Above that ceiling the meter becomes a CT-operated device and the current transformers become part of the specification, with their own ratio and accuracy class.</li>
+      <li><strong>Does anyone need to read each phase?</strong> If the answer is yes &mdash; load balancing, motor protection, tenant disputes &mdash; the meter has to be a three-phase model with per-phase registers, and that requirement has to be written down before the quotation stage.</li>
+    </ol>
+
+    <h2>Cost per kVA, and the copper you do not see</h2>
+    <p>Three-phase electric power is usually described as the cheaper option, and for a given load that is true &mdash; but the saving is in the installation, not the meter. Distributing 30 kW across three phases instead of one cuts the current in each conductor to a third, which shrinks the cable cross-section, the breaker frame and the heat rejected into the enclosure. On a small domestic service none of that matters; on a workshop with a compressor and a welding set it is the difference between a practical installation and one that trips on start-up.</p>
+    <p>The meter itself usually costs more in three-phase form, because there is more of it. A buyer comparing quotations on meter price alone will therefore reach the wrong conclusion about the whole project. Compare the meter, the current transformers, the cable and the panel space together.</p>
+
+    <h2>Meter selection matrix</h2>
+    <table>
+      <thead>
+        <tr><th>Site</th><th>Supply</th><th>What to specify</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Flat or small house</td><td>Single-phase</td><td>1P2W DIN rail meter, direct connection, pulse output for a monitoring gateway</td></tr>
+        <tr><td>Shop or office floor</td><td>Single-phase sub-circuits from a three-phase board</td><td>1P2W meters per circuit, or a three-phase meter with per-phase registers for the whole floor</td></tr>
+        <tr><td>Workshop with motors</td><td>Three-phase</td><td>3P4W DIN rail meter with per-phase current, phase-loss alarm and RS485</td></tr>
+        <tr><td>Building main incomer</td><td>Three-phase</td><td>CT-operated 3P4W meter, accuracy class chosen to the billing requirement</td></tr>
+        <tr><td>Construction or temporary supply</td><td>Either</td><td>Direct-connected meter on a rail in a lockable enclosure, with a reading routine agreed before energisation</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Ordering mistakes that come back as returns</h2>
+    <ul>
+      <li><strong>Four-wire meter on a three-wire service.</strong> The neutral terminal has nothing to connect to, and the meter reports voltages that do not add up.</li>
+      <li><strong>CT meter ordered for a direct service.</strong> The current path expects a 5 A secondary and sees the full load current instead.</li>
+      <li><strong>Ignoring the neutral.</strong> Single-phase loads spread across a three-phase board make the neutral a current-carrying conductor. It needs a terminal, a size and a meter that measures it.</li>
+      <li><strong>Choosing accuracy class after the price.</strong> Class decides whether the reading can be used for billing. It is the one attribute that cannot be upgraded in the field.</li>
+      <li><strong>Forgetting the communications option.</strong> A meter without a port is a meter you will replace the first time someone asks for remote reading.</li>
+    </ul>
+
+    <h2>What to send for a quote</h2>
+    <p>Five lines are enough for a manufacturer to confirm the correct device the same day: the service type (single-phase or three-phase, three-wire or four-wire), the voltage and frequency, the current per phase or the total load in kW, whether the meter is direct-connected or CT-operated, and the communication protocol the site already uses. Add the panel space available on the rail and the accuracy class if the reading is used for billing.</p>
+    <p>YOMIN supplies both sides of this decision from the same factory: miniature single-phase DIN rail kWh meters for domestic and small commercial circuits, and three-phase DIN rail smart meters such as the YEM021GC-N for boards that need per-phase data and remote reading. Both families are documented on the <a href="/products/energy-meter">energy meter category page</a>, and the selection logic behind them is set out in our <a href="/blog/energy-meter-selection-guide">energy meter selection guide</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Can I use a three-phase meter on a single-phase supply?</h3>
+    <p>No. A three-phase meter expects three voltage inputs and three current paths. On a single-phase service two of those inputs have nothing to measure, the display logic cannot total the energy correctly, and phase-loss supervision will flag a fault that is not there. Match the meter to the service, never the other way round.</p>
+    <h3>Do I always need current transformers once the site is three-phase?</h3>
+    <p>Not always. Small three-phase services can be metered directly, and current transformers become necessary when the current per phase exceeds what a direct-connected meter can accept. The deciding figure is the current rating of the meter you intend to install, not the fact that the supply has three phases.</p>
+    <h3>Is three-phase electric power cheaper to run?</h3>
+    <p>The tariff per kWh is normally the same. What changes is the cost of the installation: three-phase electric power moves the same energy through smaller conductors, so cable and busbar costs fall as the load grows, and motors run more efficiently than the same motor rewired for single phase.</p>
+    <h3>What is the difference between 3P3W and 3P4W metering?</h3>
+    <p>3P3W measures three live conductors with no neutral current, which suits a balanced three-phase load such as a motor or a transformer feeder. 3P4W adds the neutral, and it is mandatory wherever single-phase loads are distributed across the three phases, because the neutral carries the imbalance.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Specifying meters for a single-phase or three-phase board?</h2>
+    <p>Send us the service type, the current per phase and whether the meter must report each phase separately. We will confirm the correct form, connection and communication option.</p>
+    <div class="cta-wrap">
+      <a href="/contact" class="cta-btn">Get a Quote</a>
+      <a href="https://wa.me/8619016543301" class="cta-btn ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

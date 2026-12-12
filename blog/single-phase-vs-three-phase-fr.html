@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monophasé ou triphasé : puissance électrique et choix du compteur</title>
+<meta name="description" content="Monophasé ou triphasé : conducteurs, capacité, section de câble, raccordement direct ou par transformateur de courant, et choix du compteur rail DIN pour chaque alimentation.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/single-phase-vs-three-phase/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/single-phase-vs-three-phase">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Monophasé ou triphasé : choisir l'alimentation et le compteur",
+      "description": "Monophasé ou triphasé : conducteurs, capacité, section de câble, raccordement direct ou par transformateur de courant, et choix du compteur rail DIN pour chaque alimentation.",
+      "image": "https://www.yominelectric.com/assets/images/blog/single-phase-vs-three-phase/hero.png",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/single-phase-vs-three-phase-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Peut-on installer un compteur triphasé sur une alimentation monophasée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Un compteur triphasé attend trois entrées de tension et trois circuits de courant. Sur un service monophasé, deux de ces entrées n'ont rien à mesurer, le calcul de l'énergie totale devient faux et la surveillance de perte de phase signale un défaut inexistant. Le compteur suit l'alimentation, jamais l'inverse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il toujours des transformateurs de courant dès que le site est triphasé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas systématiquement. Les petits services triphasés se raccordent en direct, et les transformateurs de courant deviennent nécessaires lorsque le courant par phase dépasse ce que le compteur en raccordement direct accepte. Le critère décisif est le calibre du compteur retenu, pas le nombre de phases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le triphasé coûte-t-il moins cher à l'usage ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le prix du kWh est généralement identique. Ce qui change, c'est le coût de l'installation : la puissance électrique triphasée transporte la même énergie dans des conducteurs plus petits, donc le câble et les jeux de barres coûtent moins dès que la charge augmente, et les moteurs tournent avec un meilleur rendement qu'un moteur recâblé en monophasé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre un comptage 3P3W et 3P4W ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le 3P3W mesure trois conducteurs de phase sans courant de neutre : il convient à une charge triphasée équilibrée, moteur ou départ transformateur. Le 3P4W ajoute le neutre et devient obligatoire dès que des charges monophasées sont réparties sur les trois phases, car le neutre transporte le déséquilibre."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &middot; <a href="/blog">Blog</a> &middot; <span>Compteurs d'énergie</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Monophasé ou triphasé : choisir l'alimentation et le compteur</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">Équipe technique ET</strong>
+      <span class="divider"></span>
+      <span>12 décembre 2026</span>
+      <span class="divider"></span>
+      <span>10 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/single-phase-vs-three-phase/hero.webp" type="image/webp">
+      <img width="1280" height="720" class="hero-img" src="/assets/images/blog/single-phase-vs-three-phase/hero.png" alt="Compteur kWh monophasé miniature rail DIN à côté d'un compteur d'énergie intelligent triphasé rail DIN" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+
+    <p><strong>Réponse courte :</strong> une alimentation monophasée offre un conducteur de phase et un neutre, et se mesure avec un appareil à deux fils. Une alimentation triphasée offre trois conducteurs de phase décalés de 120 degrés, et se mesure avec un compteur triphasé qui lit les trois phases simultanément. Ce n'est pas le compteur qui détermine l'alimentation : c'est l'alimentation qui détermine le compteur que vous pouvez commander. La première étape consiste donc à compter les conducteurs présents au point de comptage, pas à lire la liste des charges.</p>
+
+    <h2>Ce qui distingue réellement le monophasé du triphasé</h2>
+    <p>La différence ne tient pas à une tension inscrite sur une plaque. Elle tient à la manière dont la même puissance est acheminée. En monophasé, toute la charge passe dans une seule paire de conducteurs : le courant y est trois fois plus élevé que pour la même charge répartie sur trois phases. De ce seul fait découlent presque toutes les différences pratiques : section de câble, calibre de disjoncteur, échauffement du tableau et prix du cuivre.</p>
+
+    <table>
+      <thead>
+        <tr><th>Critère</th><th>Alimentation monophasée</th><th>Alimentation triphasée</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Conducteurs</td><td>Une phase plus le neutre</td><td>Trois phases plus le neutre, ou trois phases sur charge équilibrée</td></tr>
+        <tr><td>Tensions usuelles CEI</td><td>230 V entre phase et neutre</td><td>400 V entre phases, 230 V entre phase et neutre</td></tr>
+        <tr><td>Plafond pratique</td><td>Limité par le calibre du fusible ou du disjoncteur d'abonné</td><td>Environ trois fois la capacité d'un service monophasé comparable</td></tr>
+        <tr><td>Charges adaptées</td><td>Éclairage, prises, petits appareils, chauffage résistif</td><td>Moteurs, pompes, compresseurs, ascenseurs, postes à souder, chargeurs rapides</td></tr>
+        <tr><td>Forme du compteur</td><td>Compteur 1P2W rail DIN ou encastré</td><td>Compteur 3P3W ou 3P4W rail DIN ou encastré</td></tr>
+        <tr><td>Transformateurs de courant</td><td>Uniquement au-delà du plafond de raccordement direct</td><td>Fréquents dès que le courant par phase augmente</td></tr>
+      </tbody>
+    </table>
+
+    <p>Remarquez que la ligne du compteur est une conséquence, pas un point de départ. Un acheteur qui commande à partir d'un bilan de puissance sans se rendre au point de comptage finira par livrer un compteur à quatre fils sur un service à trois fils, et aucun réglage de firmware ne corrigera cela.</p>
+
+    <h2>Pourquoi la puissance électrique triphasée change le compteur installable</h2>
+    <p>Un compteur triphasé n'est pas un compteur monophasé doté d'un plus grand afficheur. Il possède trois entrées de tension, trois circuits de courant et un moteur de mesure qui totalise l'énergie sur des phases jamais au même potentiel au même instant. Cette architecture entraîne trois conséquences que l'acheteur doit anticiper.</p>
+    <ul>
+      <li><strong>Rotation et perte de phase.</strong> Un compteur triphasé sait signaler la disparition d'une phase. Sur un départ moteur, c'est la différence entre un ordre de maintenance et un bobinage grillé : la fonction mérite d'être présente même si le site ne facture que l'énergie totale.</li>
+      <li><strong>Relevé par phase.</strong> Le kWh total masque un déséquilibre. Si une phase porte l'essentiel du bâtiment, seules les mesures de courant et de puissance par phase le révèlent, et elles n'existent que sur un appareil triphasé.</li>
+      <li><strong>Nombre de bornes et encombrement.</strong> Trois circuits de tension et trois de courant signifient plus de bornes, un câblage plus profond et une empreinte rail DIN plus large. C'est peu par compteur et beaucoup par tableau : cela relève de la conception du tableau, pas du bon de commande.</li>
+    </ul>
+
+    <h2>Le versant monophasé aujourd'hui</h2>
+    <p>Le compteur d'énergie monophasé à induction &mdash; le compteur à disque tournant électromécanique &mdash; reste présent en très grand nombre sur les installations domestiques anciennes, et il sert encore de référence à beaucoup d'acheteurs lorsqu'ils décrivent ce qu'ils veulent remplacer. Ses faiblesses sont connues : pas de communication, pas de registres horo-saisonniers, un courant de démarrage en dessous duquel il ne compte rien, et une erreur de frottement qui croît avec l'âge. Un compteur électronique monophasé rail DIN le remplace directement, conserve le raccordement à deux fils et ajoute une classe de précision, une sortie impulsionnelle et souvent un port RS485 dans la même largeur de rail.</p>
+    <p>C'est le remplacement le plus courant sur le terrain, et aussi le plus facile à rater sur le prix : le compteur électronique le moins cher d'un devis est fréquemment celui qui n'a pas de port de communication, ce qui supprime silencieusement toute possibilité de relevé à distance. Si le site est préparé pour du sous-comptage ou de la refacturation locative, commandez le port dès maintenant.</p>
+
+    <h2>Trois questions qui décident de la commande</h2>
+    <ol>
+      <li><strong>Combien de conducteurs arrivent au point de comptage ?</strong> Comptez-les. Un tableau triphasé peut très bien alimenter un circuit terminal monophasé : le compteur se place là où se trouve l'alimentation, pas là où aboutit la charge.</li>
+      <li><strong>Raccordement direct ou transformateur de courant ?</strong> Cela se décide par le courant par phase comparé au calibre propre du compteur. Au-delà, le compteur devient un appareil à transformateurs, et ceux-ci entrent dans la spécification avec leur rapport et leur classe de précision.</li>
+      <li><strong>Quelqu'un doit-il lire chaque phase ?</strong> Si la réponse est oui &mdash; équilibrage, protection moteur, litiges entre locataires &mdash; il faut un modèle triphasé avec registres par phase, et cette exigence doit être écrite avant l'étape du devis.</li>
+    </ol>
+
+    <h2>Coût par kVA et cuivre invisible</h2>
+    <p>Le triphasé est souvent présenté comme l'option la moins chère, et pour une charge donnée c'est exact &mdash; mais l'économie se situe dans l'installation, pas dans le compteur. Répartir 30 kW sur trois phases au lieu d'une divise le courant dans chaque conducteur par trois, ce qui réduit la section de câble, le calibre du disjoncteur et la chaleur dissipée dans l'enceinte. Sur un petit service domestique cela n'a aucune importance ; sur un atelier avec compresseur et poste à souder, c'est la différence entre une installation praticable et une installation qui déclenche au démarrage.</p>
+    <p>Le compteur lui-même coûte généralement plus cher en version triphasée, parce qu'il contient davantage. Un acheteur qui compare des devis sur le seul prix du compteur aboutira donc à une conclusion fausse sur l'ensemble du projet. Comparez ensemble le compteur, les transformateurs de courant, le câble et l'espace en tableau.</p>
+
+    <h2>Matrice de choix du compteur</h2>
+    <table>
+      <thead>
+        <tr><th>Site</th><th>Alimentation</th><th>Ce qu'il faut spécifier</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Appartement ou petite maison</td><td>Monophasée</td><td>Compteur 1P2W rail DIN, raccordement direct, sortie impulsion pour une passerelle de supervision</td></tr>
+        <tr><td>Commerce ou plateau de bureaux</td><td>Circuits monophasés issus d'un tableau triphasé</td><td>Compteurs 1P2W par circuit, ou un compteur triphasé avec registres par phase pour l'ensemble du plateau</td></tr>
+        <tr><td>Atelier avec moteurs</td><td>Triphasée</td><td>Compteur 3P4W rail DIN avec courant par phase, alarme de perte de phase et RS485</td></tr>
+        <tr><td>Arrivée générale d'un bâtiment</td><td>Triphasée</td><td>Compteur 3P4W à transformateurs de courant, classe de précision adaptée à l'exigence de facturation</td></tr>
+        <tr><td>Chantier ou alimentation provisoire</td><td>L'une ou l'autre</td><td>Compteur en raccordement direct sur rail dans une enceinte verrouillable, avec une procédure de relevé validée avant mise sous tension</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Les erreurs de commande qui reviennent en retour</h2>
+    <ul>
+      <li><strong>Compteur à quatre fils sur un service à trois fils.</strong> La borne de neutre n'a rien à recevoir et les tensions affichées ne s'additionnent plus.</li>
+      <li><strong>Compteur à transformateurs commandé pour un raccordement direct.</strong> Le circuit de courant attend un secondaire 5 A et reçoit le courant de charge complet.</li>
+      <li><strong>Neutre négligé.</strong> Des charges monophasées réparties sur un tableau triphasé font du neutre un conducteur parcouru par un courant. Il lui faut une borne, une section et un compteur qui le mesure.</li>
+      <li><strong>Classe de précision choisie après le prix.</strong> La classe détermine si le relevé peut servir à la facturation : c'est le seul attribut qui ne s'améliore pas sur site.</li>
+      <li><strong>Option de communication oubliée.</strong> Un compteur sans port est un compteur que l'on remplacera la première fois que quelqu'un demandera un relevé à distance.</li>
+    </ul>
+
+    <h2>Ce qu'il faut transmettre pour un devis</h2>
+    <p>Cinq lignes suffisent à un fabricant pour confirmer le bon appareil dans la journée : le type d'alimentation (monophasé ou triphasé, trois ou quatre fils), la tension et la fréquence, le courant par phase ou la puissance totale en kW, le mode de raccordement direct ou par transformateurs, et le protocole de communication déjà utilisé sur le site. Ajoutez l'espace disponible sur le rail et la classe de précision si le relevé sert à la facturation.</p>
+    <p>YOMIN couvre les deux versants depuis la même usine : compteurs kWh monophasés miniatures rail DIN pour les circuits domestiques et petits tertiaires, et compteurs intelligents triphasés rail DIN tels que le YEM021GC-N pour les tableaux exigeant des données par phase et un relevé à distance. Les deux familles sont documentées sur la <a href="/products/energy-meter">page catégorie compteurs d'énergie</a>, et la logique de sélection est détaillée dans notre <a href="/blog/energy-meter-selection-guide">guide de choix du compteur d'énergie</a>.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Peut-on installer un compteur triphasé sur une alimentation monophasée ?</h3>
+    <p>Non. Un compteur triphasé attend trois entrées de tension et trois circuits de courant. Sur un service monophasé, deux de ces entrées n'ont rien à mesurer, le calcul de l'énergie totale devient faux et la surveillance de perte de phase signale un défaut inexistant. Le compteur suit l'alimentation, jamais l'inverse.</p>
+    <h3>Faut-il toujours des transformateurs de courant dès que le site est triphasé ?</h3>
+    <p>Pas systématiquement. Les petits services triphasés se raccordent en direct, et les transformateurs de courant deviennent nécessaires lorsque le courant par phase dépasse ce que le compteur en raccordement direct accepte. Le critère décisif est le calibre du compteur retenu, pas le nombre de phases.</p>
+    <h3>Le triphasé coûte-t-il moins cher à l'usage ?</h3>
+    <p>Le prix du kWh est généralement identique. Ce qui change, c'est le coût de l'installation : la puissance électrique triphasée transporte la même énergie dans des conducteurs plus petits, donc le câble et les jeux de barres coûtent moins dès que la charge augmente, et les moteurs tournent avec un meilleur rendement qu'un moteur recâblé en monophasé.</p>
+    <h3>Quelle différence entre un comptage 3P3W et 3P4W ?</h3>
+    <p>Le 3P3W mesure trois conducteurs de phase sans courant de neutre : il convient à une charge triphasée équilibrée, moteur ou départ transformateur. Le 3P4W ajoute le neutre et devient obligatoire dès que des charges monophasées sont réparties sur les trois phases, car le neutre transporte le déséquilibre.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous dimensionnez des compteurs pour un tableau monophasé ou triphasé ?</h2>
+    <p>Indiquez-nous le type d'alimentation, le courant par phase et si le compteur doit afficher chaque phase séparément. Nous confirmons la forme, le raccordement et l'option de communication.</p>
+    <div class="cta-wrap">
+      <a href="/contact" class="cta-btn">Demander un devis</a>
+      <a href="https://wa.me/8619016543301" class="cta-btn ghost" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
