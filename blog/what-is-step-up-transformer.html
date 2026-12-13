@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Step Up Transformer: Step Up vs Step Down and kVA Sizing | Yomin Electric</title>
+<meta name="description" content="Step up vs step down transformer units differ only in which winding is energised. How the turns ratio, the kVA rating and inrush actually behave, and where a step-up unit is the wrong device.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-step-up-transformer/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-step-up-transformer">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-step-up-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-step-up-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What Is Step Up Transformer",
+      "description": "Step up vs step down transformer units differ only in which winding is energised. How the turns ratio, the kVA rating and inrush actually behave, and where a step-up unit is the wrong device.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-step-up-transformer/hero.png",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-step-up-transformer"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a step-up transformer increase power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It raises voltage and lowers the available current by the same proportion, so the power leaving is the power entering apart from losses. It cannot make a small supply run a larger load."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the same transformer as a step-up and a step-down unit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A two-winding transformer is bidirectional and the direction is set by which winding is energised. What changes is the current each winding carries, so the winding designed as the low-voltage side has the heavier conductors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a step-up transformer hold the output voltage steady?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It holds a ratio, not a voltage. If the supply sags the output sags with it. Where a steady output is genuinely required, a stabiliser or AVR is the correct device rather than a transformer."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformers</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">What Is Step Up Transformer</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 13, 2026</span>
+      <span class="divider"></span>
+      <span>11 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-step-up-transformer/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/what-is-step-up-transformer/hero.png" alt="Single-phase step-up and step-down transformer with terminal cover in an industrial enclosure" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>A step-up transformer raises an alternating voltage at a fixed ratio, trading current for voltage without creating any additional power.</strong></p>
+
+<h2>What a step-up transformer does</h2>
+    <p>A step-up transformer raises voltage. It takes an alternating voltage on its primary winding and delivers a higher alternating voltage on its secondary, at a fixed ratio set by the number of turns in each winding. Nothing is generated inside it and nothing is stored: the device trades voltage for current, and the power that leaves is, apart from losses, the power that entered.</p>
+    <p>The secondary has more turns than the primary. That single geometric fact is the whole mechanism. Each turn links the same changing magnetic flux in the core, so each turn develops the same voltage, and a winding with more turns therefore develops a proportionally higher voltage. The ratio of secondary to primary voltage equals the ratio of secondary to primary turns.</p>
+    <p>The device is entirely reversible. Energise the winding with more turns and the same hardware becomes a step-down transformer. This is why so much of the low-voltage market is built around combined step-up and step-down units: one product, two directions, and the label depends on which side the supply is connected to.</p>
+
+    <h2>The current falls by the same factor the voltage rises</h2>
+    <p>This is the part that is easy to state and easy to forget in practice. If the voltage doubles, the current available on the secondary halves for the same power throughput. A transformer that takes 220 V at 10 A and delivers 440 V delivers about 5 A, not 10 A.</p>
+    <p>Two practical consequences follow. First, a step-up transformer cannot create capacity: it cannot make a 2 kVA supply run a 5 kVA load at a higher voltage. Second, the conductor sizes on the two sides are deliberately different. The high-voltage winding carries less current and can use thinner wire, while the low-voltage winding carries more current and needs thicker wire and heavier terminations. That asymmetry is visible in any well-made unit and is one of the quickest ways to judge whether a product has been designed or merely assembled.</p>
+    <p>Losses are real but modest in a well-designed unit. They appear as heat in the windings and the core, which is why a transformer in a sealed enclosure needs its ambient considered, and why the kVA rating is always quoted together with a temperature rise.</p>
+
+    <h2>Step up vs step down transformer: what actually changes</h2>
+    <p>Most searches that begin with what does a step up transformer do are really asking this comparison, because the answer only becomes obvious once the two directions sit side by side.</p>
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Step-up</th><th>Step-down</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Turns</td><td>Secondary has more turns than primary</td><td>Secondary has fewer turns than primary</td></tr>
+        <tr><td>Voltage</td><td>Rises from primary to secondary</td><td>Falls from primary to secondary</td></tr>
+        <tr><td>Current</td><td>Falls in the same proportion</td><td>Rises in the same proportion</td></tr>
+        <tr><td>Conductor on the load side</td><td>Thinner, lower current</td><td>Thicker, higher current</td></tr>
+        <tr><td>Typical application</td><td>Feeding a higher-voltage distribution or equipment rated above the available supply</td><td>Adapting a higher supply to equipment rated lower</td></tr>
+        <tr><td>Same hardware?</td><td colspan="2">Yes &mdash; a two-winding transformer is bidirectional; the direction is set by which winding is energised</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Where step-up transformers are actually used</h2>
+    <p>Four applications account for most of the demand, and they have very different technical priorities.</p>
+    <ul>
+      <li><strong>Generation and grid connection.</strong> A generator produces at a few hundred volts to a few kilovolts; transmission happens at tens or hundreds of kilovolts. The generator step-up transformer is the interface, and its specification is dominated by impedance, losses and fault duty rather than by convenience.</li>
+      <li><strong>Voltage conversion for imported equipment.</strong> A machine rated 380 V or 400 V installed where the supply is 220 V needs a step-up unit, and here the priorities are matching the load, tolerating inrush, and keeping the installation simple. This is the single largest category in low-voltage trade.</li>
+      <li><strong>Distribution within a site.</strong> A step-up transformer can carry power further at a higher voltage before the volt drop becomes unacceptable, then a step-down unit returns it to a usable level. This is the same logic as transmission, applied inside one factory.</li>
+      <li><strong>Test and laboratory supplies.</strong> Raising voltage for testing insulation, relays or equipment requires a controllable source, which is why variable transformers appear in this role rather than fixed-ratio units.</li>
+    </ul>
+
+    <h2>Winding connections and what they change</h2>
+    <p>The ratio is not the only thing a winding arrangement decides. Connection style governs whether a neutral is available, how harmonics behave and how the unit responds to an unbalanced load.</p>
+    <table>
+      <thead>
+        <tr><th>Connection</th><th>Neutral on the secondary?</th><th>Where it fits</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Single-phase, two-winding</td><td>Not applicable</td><td>Small equipment, imported machines, isolated single-phase loads</td></tr>
+        <tr><td>Star&ndash;star</td><td>Yes, and it can be earthed</td><td>Three-phase four-wire distribution where a neutral is needed</td></tr>
+        <tr><td>Delta&ndash;star</td><td>Yes</td><td>Common step-up arrangement for distribution; the delta primary contains triplen harmonics</td></tr>
+        <tr><td>Star&ndash;delta</td><td>No</td><td>Three-wire loads, and where harmonic containment on the secondary matters</td></tr>
+        <tr><td>Delta&ndash;delta</td><td>No</td><td>Three-wire industrial loads with no neutral requirement</td></tr>
+      </tbody>
+    </table>
+    <p>If a neutral is needed on the secondary, that requirement has to be stated at enquiry. It cannot be created afterwards by earthing a corner of a delta winding without changing how the protection behaves.</p>
+
+    <h2>Sizing: kVA, power factor and inrush</h2>
+    <p>Transformers are rated in kVA rather than kW because the winding and core are limited by voltage and current, not by the phase relationship between them. A load of 8 kW at a power factor of 0.8 therefore needs 10 kVA, and quoting the kW figure as if it were the kVA figure is the most common sizing error in low-voltage work.</p>
+    <table>
+      <thead>
+        <tr><th>Input to the sizing decision</th><th>Why it matters</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Total connected load in kW and its power factor</td><td>Converts to the kVA the transformer must carry continuously</td></tr>
+        <tr><td>Diversity or simultaneity factor</td><td>Prevents paying for capacity that will never be drawn at once</td></tr>
+        <tr><td>Motor starting and inrush</td><td>A motor can draw several times its running current at start; the transformer must ride through it without excessive volt dip</td></tr>
+        <tr><td>Ambient and enclosure</td><td>A transformer in a sealed box runs hotter and must be derated</td></tr>
+        <tr><td>Volt drop on the secondary run</td><td>Long cable runs consume the margin the transformer was chosen to provide</td></tr>
+        <tr><td>Future expansion</td><td>Cheaper to allow for once than to replace the unit</td></tr>
+      </tbody>
+    </table>
+    <p>Inrush deserves its own line because it is the reason a correctly sized transformer still trips a breaker. At the instant of energisation the core can saturate, and the primary draws a brief current many times the rated value. The protection upstream has to be selected with that in mind; a breaker chosen only on the rated current of the transformer will nuisance-trip.</p>
+
+    <h2>Tap changers and the tolerance problem</h2>
+    <p>A transformer with a fixed ratio assumes the supply is at its nominal voltage. Real supplies are not. A tap changer provides a small number of fixed alternatives &mdash; typically a few steps of a few percent above and below nominal &mdash; so the output can be brought back to the intended level without changing the design.</p>
+    <p>Off-circuit taps, changed with the unit isolated, are the normal provision on small and medium distribution transformers. On-load tap changers, which operate while energised, belong to larger transmission-class units. For a low-voltage step-up unit supplying a machine, an off-circuit tap range is usually sufficient, and it is worth asking for explicitly because it is inexpensive at the ordering stage and inconvenient to add later.</p>
+
+    <h2>Mistakes that show up after installation</h2>
+    <ul>
+      <li><strong>Connecting a reversible unit the wrong way round for the load.</strong> A combined step-up and step-down transformer will work in either direction, but the winding designed as the low-voltage side has the heavier conductors. Feeding it as the primary when the load is large is a thermal mistake, not a safety one, and it shows up as overheating rather than as an immediate failure.</li>
+      <li><strong>Sizing on kW and forgetting the power factor.</strong> Results in a transformer that runs at its limit from the first day.</li>
+      <li><strong>Ignoring inrush.</strong> Results in a breaker that trips on energisation and a reputation for a &ldquo;bad&rdquo; transformer that is in fact correctly built and wrongly protected.</li>
+      <li><strong>Forgetting the neutral.</strong> A delta secondary cannot supply a four-wire load, and no amount of site wiring will change that.</li>
+      <li><strong>Treating a step-up transformer as a voltage regulator.</strong> It holds a ratio; it does not hold an output voltage. If the input sags, the output sags with it. Where a steady output is genuinely required, a stabiliser or AVR is the correct device and a transformer is not a substitute.</li>
+    </ul>
+
+    <h2>Reference families in the YOMIN range</h2>
+    <p>Low-voltage voltage conversion is covered by the ST and TC single-phase families, which are built as combined step-up and step-down units so that one product serves both directions of an installation. They are complemented by the JBK5 control-transformer range for machine-tool and control-circuit duties, where the requirement is a stable control voltage rather than bulk power transfer.</p>
+    <p>Because the same family covers a spread of ratings and input/output combinations, the family name is a starting point rather than a specification. The rating, the winding arrangement and the tap range are confirmed at quotation against the actual load.</p>
+
+    <h2>Supply and approval</h2>
+    <p>YOMIN manufactures transformers under ISO 9001 quality management, with CE marking on the European variants. Standard production lead time is 15&ndash;25 working days, extending to 30&ndash;45 days for OEM and customised configurations. Units carry a two-year warranty against manufacturing defects.</p>
+    <p>Send the supply voltage, the required secondary voltage, the load in kW with its power factor, and whether a neutral is needed. Those four items are enough to confirm the correct family and rating before an order is placed.</p>
+
+    <h2>Frequently asked questions</h2>
+      <h3>Does a step-up transformer increase power?</h3>
+      <p>No. It raises voltage and lowers the available current by the same proportion, so the power leaving is the power entering apart from losses. It cannot make a small supply run a larger load.</p>
+      <h3>Can I use the same transformer as a step-up and a step-down unit?</h3>
+      <p>Yes. A two-winding transformer is bidirectional and the direction is set by which winding is energised. What changes is the current each winding carries, so the winding designed as the low-voltage side has the heavier conductors.</p>
+      <h3>Will a step-up transformer hold the output voltage steady?</h3>
+      <p>No. It holds a ratio, not a voltage. If the supply sags the output sags with it. Where a steady output is genuinely required, a stabiliser or AVR is the correct device rather than a transformer.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Sourcing a step-up transformer for imported equipment or site distribution?</h2>
+    <p>Send the supply voltage, the required secondary voltage, the load in kW with its power factor, and whether a neutral is needed. We build transformers under ISO 9001 production with CE marking on the European variants.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

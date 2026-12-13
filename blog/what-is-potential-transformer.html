@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Potential Transformer: PT vs CT, Ratio and Accuracy | Yomin Electric</title>
+<meta name="description" content="A potential transformer scales high voltage down to a standard 100 V or 110 V secondary. What the ratio, accuracy class and burden actually mean, and why PT and CT are not interchangeable.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-potential-transformer/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-potential-transformer">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-potential-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-potential-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-potential-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-potential-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-potential-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What Is Potential Transformer",
+      "description": "A potential transformer scales high voltage down to a standard 100 V or 110 V secondary. What the ratio, accuracy class and burden actually mean, and why PT and CT are not interchangeable.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-potential-transformer/hero.png",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-potential-transformer"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a potential transformer and a current transformer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A potential transformer is connected in parallel across the circuit and reproduces voltage at a fixed ratio; a current transformer is connected in series and reproduces current at a fixed ratio. Their secondaries are also treated oppositely: shorting a PT secondary is a fault, while opening a CT secondary is a fault."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the burden so important when specifying a potential transformer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Burden is the total VA the secondary has to drive, including the wiring. If it exceeds the rated burden the transformer does not fail immediately, it simply stops meeting its accuracy class, and nothing on site announces that change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a potential transformer as a voltage stabiliser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A potential transformer holds a ratio, not an output voltage, and it is designed to carry instruments rather than load current. Where a steady output voltage is required, a stabiliser or AVR is the correct device."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Current Transformers</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">What Is Potential Transformer</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 13, 2026</span>
+      <span class="divider"></span>
+      <span>11 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-potential-transformer/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/what-is-potential-transformer/hero.png" alt="Epoxy-cast medium-voltage potential transformer mounted in a switchgear cubicle" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>A potential transformer scales a high system voltage down to a standard low voltage so that meters, relays and controllers can measure it safely.</strong></p>
+
+<h2>What a potential transformer actually does</h2>
+    <p>A potential transformer takes a high system voltage and reproduces it, at a fixed and known fraction, on a low-voltage secondary that instruments can safely accept. The secondary is almost always designed around a standard value &mdash; 100 V, 110 V or 100/&radic;3 V &mdash; so that a meter, a protection relay or a controller can be built once and applied at 3 kV, 10 kV or 35 kV without being redesigned for each voltage level.</p>
+    <p>The device is a step-down transformer in the ordinary sense, but it is not an ordinary transformer. Its job is to keep the ratio and the phase angle stable across a wide current range, from no load to the rated burden, and to do that for decades inside a substation where nobody is watching it. That is why the accuracy class, the burden and the insulation system dominate the specification rather than the kVA rating.</p>
+    <p>In North American practice the same device is usually called a voltage transformer or VT. In IEC practice it is a voltage transformer too, and the abbreviation PT is used for the instrument transformer family as a whole. The three names describe one product.</p>
+
+    <h2>Why high voltage is never measured directly</h2>
+    <p>A 10 kV busbar cannot be brought to a meter terminal. The insulation distance alone makes it impossible inside a panel, and the energy available at that voltage makes any mistake fatal. The potential transformer solves both problems at once: it provides the galvanic isolation that separates the instrument from the primary circuit, and it reduces the voltage to a level where ordinary wiring, ordinary terminals and ordinary test equipment are adequate.</p>
+    <p>The isolation is not a side benefit. It is the reason the device exists. A relay terminal block connected to a VT secondary is at 100 V with respect to earth even when the primary is at 10 kV, which is what allows a technician to work on the secondary wiring, and what allows the secondary circuit to be earthed on one side as a deliberate safety measure.</p>
+
+    <h2>Potential transformer versus current transformer</h2>
+    <p>The two instrument transformers are constantly confused because they look alike and are frequently mounted side by side in the same cubicle. They do opposite things, and they are not interchangeable.</p>
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Potential transformer (PT / VT)</th><th>Current transformer (CT)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Primary connection</td><td>In parallel with the circuit, across the voltage</td><td>In series with the circuit, carrying the load current</td></tr>
+        <tr><td>What it reproduces</td><td>Voltage, at a fixed ratio</td><td>Current, at a fixed ratio</td></tr>
+        <tr><td>Standard secondary</td><td>100 V, 110 V or 100/&radic;3 V</td><td>5 A or 1 A</td></tr>
+        <tr><td>Open secondary is</td><td>Close to a short circuit &mdash; dangerous, it overheats and can explode</td><td>An open circuit &mdash; dangerous, it develops a lethal voltage</td></tr>
+        <tr><td>Typical burden unit</td><td>VA at a stated power factor</td><td>VA at a stated power factor</td></tr>
+        <tr><td>Typical use</td><td>Voltage metering, protection, synchronising, supply to relays</td><td>Current metering, protection, energy measurement</td></tr>
+      </tbody>
+    </table>
+    <p>The open-secondary warning is worth remembering in both directions. Shorting a VT secondary is a fault; opening a CT secondary is a fault. Getting the two habits the wrong way round is one of the classic ways to destroy equipment during commissioning.</p>
+
+    <h2>The ratio, and how to read a potential transformer diagram</h2>
+    <p>The numbers on a potential transformer diagram map directly onto the nameplate, so learning to read one is the same skill as reading the other.</p>
+    <p>A ratio of 10 000/100 V means that 10 kV on the primary produces 100 V on the secondary, and every intermediate voltage is scaled by the same factor of 100. A voltmeter reading 96 V is therefore reporting 9.6 kV, and a relay set to operate at 110 V is operating at 11 kV.</p>
+    <p>Two details matter more than the headline ratio. The first is that the ratio is nominal: the actual ratio at a given burden differs slightly from the nameplate figure, and that difference is what the accuracy class quantifies. The second is that the ratio error is not the only error. Phase displacement &mdash; the small angular difference between primary and secondary phasors &mdash; matters wherever the secondary voltage is combined with a current to compute power, power factor or energy, because an angular error becomes a real error in the watt result.</p>
+    <p>For a single-phase VT the ratio is written directly. For a three-phase set connected in star, the ratio is usually written as a line-to-line primary over a phase secondary, for example 10 000/&radic;3 : 100/&radic;3, and the &radic;3 in both terms is what allows the same set to be used for both phase-to-phase and phase-to-earth measurement.</p>
+
+    <h2>Accuracy classes, and why metering and protection use different ones</h2>
+    <p>Accuracy class describes the maximum permissible ratio error, and for voltage transformers also the phase displacement, across a defined range of burden and voltage. The classes are standardised, so a class 0.5 unit from one manufacturer is comparable with a class 0.5 unit from another &mdash; which is the whole point of the system.</p>
+    <table>
+      <thead>
+        <tr><th>Class</th><th>Where it is normally used</th><th>What it is really for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0.1 / 0.2</td><td>Utility revenue metering, high-value energy transfer</td><td>Billing accuracy where the money at stake justifies the cost</td></tr>
+        <tr><td>0.5</td><td>Commercial and industrial metering, sub-metering</td><td>The ordinary working class for energy measurement</td></tr>
+        <tr><td>1.0</td><td>Panel instruments, general indication</td><td>Readings that inform an operator rather than bill a customer</td></tr>
+        <tr><td>3.0</td><td>Protection, synchronising, auxiliary supply</td><td>Voltage presence and magnitude, where a few percent is irrelevant</td></tr>
+      </tbody>
+    </table>
+    <p>Protection classes are written differently on purpose. A protection VT is described by its voltage factor and by how it behaves during a fault, not by a metering accuracy class, because a relay does not care whether the voltage is 3 % high. It cares that the VT does not saturate and does not distort the waveform while the fault current is flowing.</p>
+
+    <h2>Burden: the number buyers most often skip</h2>
+    <p>Burden is the load the secondary has to drive, expressed in VA at a stated power factor. It is the sum of every device connected to that secondary winding: the meter, the relay, the transducer, the panel instrument, and the wiring itself. If the total exceeds the rated burden of the VT, the VT does not fail immediately &mdash; it simply stops meeting its accuracy class, which is worse, because nothing announces the change.</p>
+    <table>
+      <thead>
+        <tr><th>Element on the secondary</th><th>Typical burden</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Digital energy meter, voltage input</td><td>Below 1 VA</td><td>Modern electronic meters are close to negligible</td></tr>
+        <tr><td>Electromechanical meter</td><td>Several VA</td><td>Older installations can dominate the total</td></tr>
+        <tr><td>Protection relay, voltage input</td><td>Around 1 VA per input</td><td>Count every input fed from the same winding</td></tr>
+        <tr><td>Panel voltmeter or transducer</td><td>1&ndash;5 VA</td><td>Analogue instruments are heavier than digital ones</td></tr>
+        <tr><td>Secondary wiring</td><td>Depends on length and cross-section</td><td>A long run to a remote panel can exceed every device combined</td></tr>
+      </tbody>
+    </table>
+    <p>The wiring line is the one that surprises people. Two-core cable of modest cross-section running a hundred metres to a control room has real impedance, and the VA it consumes at 100 V is not trivial. That is why a VT selected from a catalogue without a burden sum sometimes performs badly on site and perfectly on the bench.</p>
+
+    <h2>Epoxy-cast or oil-immersed</h2>
+    <p>Two insulation systems cover almost every application, and the choice is usually made by environment rather than by electrical performance.</p>
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Epoxy-cast (dry)</th><th>Oil-immersed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Typical location</td><td>Indoor switchgear, cubicles, compact substations</td><td>Outdoor yards, transformer stations, harsh weather</td></tr>
+        <tr><td>Maintenance</td><td>No oil to test or replace</td><td>Oil sampling and level checks are part of the routine</td></tr>
+        <tr><td>Partial discharge behaviour</td><td>Dominated by casting quality and voids</td><td>Dominated by oil condition and moisture</td></tr>
+        <tr><td>Fire and spill risk</td><td>Low</td><td>Present, and it drives the layout of the yard</td></tr>
+        <tr><td>Typical voltage range</td><td>Up to medium voltage, widely used at 10&ndash;35 kV</td><td>Medium and higher voltage outdoor service</td></tr>
+      </tbody>
+    </table>
+    <p>An epoxy-cast unit is not automatically better than an oil-immersed one. A poorly cast epoxy VT with voids will fail in partial discharge long before a well-maintained oil unit reaches the end of its life. What the dry type genuinely buys is the absence of an oil regime, which matters enormously in an indoor installation where nobody wants an oil store.</p>
+
+    <h2>Three-phase connection, residual voltage and the broken-delta trick</h2>
+    <p>Three single-phase VTs connected in star give three phase-to-earth voltages and, from the same set, the three line-to-line voltages. That is the ordinary metering arrangement.</p>
+    <p>A second, less obvious arrangement is used for earth-fault detection. If each VT has a residual winding and those windings are connected in broken delta, the residual windings sum to approximately zero while the system is healthy and produce a voltage when an earth fault displaces the neutral. That voltage is what an earth-fault relay looks for. It is the reason a VT for an unearthed or impedance-earthed system may be specified with two secondary windings rather than one, and it is a specification detail worth confirming before the order, because it cannot be added later.</p>
+
+    <h2>What to put on the enquiry</h2>
+    <p>A VT enquiry that lists these items gets a usable answer the same day. One that lists only &ldquo;10 kV VT&rdquo; gets a guess.</p>
+    <ul>
+      <li><strong>System voltage</strong> and whether the ratio is phase-to-phase or phase-to-earth.</li>
+      <li><strong>Rated primary and secondary voltage</strong>, written as a ratio, including the &radic;3 terms if the set is star-connected.</li>
+      <li><strong>Number of secondary windings</strong> &mdash; metering only, or metering plus protection or residual.</li>
+      <li><strong>Accuracy class per winding</strong>, and the burden in VA at the stated power factor for each.</li>
+      <li><strong>Voltage factor</strong> and the earthing arrangement of the system, which together decide the insulation coordination.</li>
+      <li><strong>Indoor or outdoor</strong>, ambient range and pollution level.</li>
+      <li><strong>Insulation type</strong> preferred, and the mounting or cubicle interface.</li>
+      <li><strong>Fuse protection</strong> on the primary, if the installation requires it.</li>
+    </ul>
+
+    <h2>Reference models in the YOMIN range</h2>
+    <p>The current-transformer category carries the voltage-transformer range alongside it, because the two are bought together for the same cubicle. Reference families include the JDZ10-10 indoor epoxy-cast single-phase unit, the JDZW-10R outdoor potential transformer with an integral fuse, the JDZ-3/6/10Q semi-enclosed claw-type series, and the JDJJ2-35 oil-immersed 35 kV family. Each is a family rather than a single article: ratio, class, burden and winding count are selected within the family, so the family name alone is not a specification.</p>
+    <p>Products in the range are listed with their own images and datasheets on the category page, and the ratio and class combinations actually available are confirmed at quotation rather than assumed from the family name.</p>
+
+    <h2>Supply and approval</h2>
+    <p>YOMIN manufactures instrument transformers under ISO 9001 quality management, with CE marking on the European variants. Standard production lead time is 15&ndash;25 working days, extending to 30&ndash;45 days for OEM and customised configurations. Units carry a two-year warranty against manufacturing defects.</p>
+    <p>Send the ratio, the class and burden per winding, the system earthing arrangement and the indoor or outdoor requirement, and the correct family and winding configuration can be confirmed before a drawing is issued rather than after the cubicle is built.</p>
+
+    <h2>Frequently asked questions</h2>
+      <h3>What is the difference between a potential transformer and a current transformer?</h3>
+      <p>A potential transformer is connected in parallel across the circuit and reproduces voltage at a fixed ratio; a current transformer is connected in series and reproduces current at a fixed ratio. Their secondaries are also treated oppositely: shorting a PT secondary is a fault, while opening a CT secondary is a fault.</p>
+      <h3>Why is the burden so important when specifying a potential transformer?</h3>
+      <p>Burden is the total VA the secondary has to drive, including the wiring. If it exceeds the rated burden the transformer does not fail immediately, it simply stops meeting its accuracy class, and nothing on site announces that change.</p>
+      <h3>Can I use a potential transformer as a voltage stabiliser?</h3>
+      <p>No. A potential transformer holds a ratio, not an output voltage, and it is designed to carry instruments rather than load current. Where a steady output voltage is required, a stabiliser or AVR is the correct device.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Sourcing a potential transformer for a metering or protection cubicle?</h2>
+    <p>Send the ratio, the accuracy class and burden per winding, and the system earthing arrangement. We build instrument transformers under ISO 9001 production with CE marking on the European variants.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

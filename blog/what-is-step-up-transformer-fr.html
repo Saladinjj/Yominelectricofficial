@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu&#x27;est-ce qu&#x27;un transformateur élévateur : rapport de spires et dimensionnement | Yomin Electric</title>
+<meta name="description" content="Un transformateur élévateur augmente la tension en échangeant du courant selon un rapport de spires fixe. Comment se comportent réellement le rapport, la puissance en kVA et le courant d&#x27;appel, et quand un tel appareil est le mauvais choix.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-step-up-transformer/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-step-up-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-step-up-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-step-up-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu'est-ce qu'un transformateur élévateur ?",
+      "description": "Un transformateur élévateur augmente la tension en échangeant du courant selon un rapport de spires fixe. Comment se comportent réellement le rapport, la puissance en kVA et le courant d'appel, et quand un tel appareil est le mauvais choix.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-step-up-transformer/hero.png",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-step-up-transformer-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Un transformateur élévateur augmente-t-il la puissance ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il élève la tension et réduit le courant disponible dans la même proportion : la puissance qui sort est la puissance qui entre, aux pertes près. Il ne peut pas faire fonctionner une charge plus importante à partir d'une alimentation faible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on utiliser le même transformateur en élévateur et en abaisseur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Un transformateur à deux enroulements est bidirectionnel et le sens est fixé par l'enroulement alimenté. Ce qui change, c'est le courant porté par chaque enroulement : l'enroulement conçu comme côté basse tension possède les conducteurs plus épais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un transformateur élévateur maintient-il une tension de sortie stable ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il maintient un rapport, pas une tension. Si l'alimentation baisse, la sortie baisse avec elle. Lorsqu'une sortie stable est réellement nécessaire, un stabilisateur ou un AVR est l'appareil approprié, et non un transformateur."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformateurs</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Qu'est-ce qu'un transformateur élévateur ?</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>13 décembre 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-step-up-transformer/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/what-is-step-up-transformer/hero.png" alt="Transformateur élévateur et abaisseur monophasé avec capot de bornes dans une enceinte industrielle" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>Un transformateur élévateur augmente une tension alternative selon un rapport fixe, en échangeant du courant contre de la tension sans créer de puissance supplémentaire.</strong></p>
+
+<h2>Ce que fait un transformateur élévateur</h2>
+    <p>Un transformateur élévateur augmente la tension. Il reçoit une tension alternative sur son enroulement primaire et délivre une tension alternative plus élevée sur son secondaire, selon un rapport fixe déterminé par le nombre de spires de chaque enroulement. Rien n'est produit à l'intérieur et rien n'y est stocké : l'appareil échange de la tension contre du courant, et la puissance qui sort est, aux pertes près, la puissance qui est entrée.</p>
+    <p>Le secondaire comporte plus de spires que le primaire. Ce fait géométrique unique constitue tout le mécanisme. Chaque spire embrasse le même flux magnétique variable dans le noyau, donc chaque spire développe la même tension, et un enroulement comportant davantage de spires développe par conséquent une tension proportionnellement plus élevée. Le rapport des tensions secondaire et primaire est égal au rapport du nombre de spires.</p>
+    <p>L'appareil est entièrement réversible. Alimentez l'enroulement qui possède le plus de spires et le même matériel devient un transformateur abaisseur. C'est pourquoi une grande partie du marché basse tension repose sur des appareils combinés élévateurs et abaisseurs : un seul produit, deux directions, et l'étiquette dépend du côté auquel l'alimentation est raccordée.</p>
+
+    <h2>Le courant diminue du même facteur que la tension augmente</h2>
+    <p>C'est le point facile à énoncer et facile à oublier en pratique. Si la tension double, le courant disponible au secondaire est divisé par deux à puissance traversante égale. Un transformateur qui reçoit 220 V sous 10 A et délivre 440 V délivre environ 5 A, et non 10 A.</p>
+    <p>Deux conséquences pratiques en découlent. Premièrement, un transformateur élévateur ne crée pas de capacité : il ne peut pas faire fonctionner une charge de 5 kVA sous une tension plus élevée à partir d'une alimentation de 2 kVA. Deuxièmement, les sections de conducteur sont volontairement différentes des deux côtés. L'enroulement haute tension transporte moins de courant et peut utiliser un fil plus fin, tandis que l'enroulement basse tension transporte davantage de courant et exige un fil plus épais et des raccordements plus robustes. Cette asymétrie est visible sur tout appareil bien construit et constitue l'un des moyens les plus rapides de juger si un produit a été conçu ou simplement assemblé.</p>
+    <p>Les pertes sont réelles mais modérées dans un appareil bien étudié. Elles apparaissent sous forme de chaleur dans les enroulements et le noyau, ce qui explique pourquoi un transformateur placé dans une enceinte fermée impose de considérer l'ambiance, et pourquoi la puissance en kVA est toujours indiquée avec une élévation de température.</p>
+
+    <h2>Élévateur et abaisseur comparés</h2>
+    <table>
+      <thead>
+        <tr><th>Caractéristique</th><th>Élévateur</th><th>Abaisseur</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Spires</td><td>Le secondaire a plus de spires que le primaire</td><td>Le secondaire a moins de spires que le primaire</td></tr>
+        <tr><td>Tension</td><td>Augmente du primaire au secondaire</td><td>Diminue du primaire au secondaire</td></tr>
+        <tr><td>Courant</td><td>Diminue dans la même proportion</td><td>Augmente dans la même proportion</td></tr>
+        <tr><td>Conducteur côté charge</td><td>Plus fin, courant plus faible</td><td>Plus épais, courant plus élevé</td></tr>
+        <tr><td>Application typique</td><td>Alimenter une distribution à tension plus élevée ou un équipement dont la tension nominale dépasse l'alimentation disponible</td><td>Adapter une alimentation plus élevée à un équipement de tension nominale plus basse</td></tr>
+        <tr><td>Même matériel ?</td><td colspan="2">Oui &mdash; un transformateur à deux enroulements est bidirectionnel ; le sens est fixé par l'enroulement alimenté</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Où les transformateurs élévateurs sont réellement utilisés</h2>
+    <p>Quatre applications couvrent l'essentiel de la demande, et leurs priorités techniques sont très différentes.</p>
+    <ul>
+      <li><strong>Production et raccordement au réseau.</strong> Un alternateur produit quelques centaines de volts à quelques kilovolts ; le transport se fait à des dizaines ou des centaines de kilovolts. Le transformateur élévateur de groupe est l'interface, et sa spécification est dominée par l'impédance, les pertes et la tenue aux défauts plutôt que par la commodité.</li>
+      <li><strong>Conversion de tension pour du matériel importé.</strong> Une machine prévue pour 380 V ou 400 V installée là où l'alimentation est à 220 V nécessite un appareil élévateur ; les priorités sont ici l'adéquation à la charge, l'absorption du courant d'appel et la simplicité de l'installation. C'est la catégorie la plus importante du commerce basse tension.</li>
+      <li><strong>Distribution sur un site.</strong> Un transformateur élévateur permet de transporter l'énergie plus loin à tension plus élevée avant que la chute de tension ne devienne inacceptable, puis un appareil abaisseur ramène à un niveau utilisable. C'est la même logique que le transport, appliquée à l'intérieur d'une usine.</li>
+      <li><strong>Alimentations d'essai et de laboratoire.</strong> Élever la tension pour éprouver des isolations, des relais ou du matériel exige une source réglable, ce qui explique la présence d'autotransformateurs variables dans ce rôle plutôt que d'appareils à rapport fixe.</li>
+    </ul>
+
+    <h2>Couplages et ce qu'ils changent</h2>
+    <p>Le rapport n'est pas le seul paramètre déterminé par la disposition des enroulements. Le mode de couplage décide de la disponibilité d'un neutre, du comportement des harmoniques et de la réaction de l'appareil à une charge déséquilibrée.</p>
+    <table>
+      <thead>
+        <tr><th>Couplage</th><th>Neutre au secondaire ?</th><th>Où il convient</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Monophasé, deux enroulements</td><td>Sans objet</td><td>Petits équipements, machines importées, charges monophasées isolées</td></tr>
+        <tr><td>Étoile&ndash;étoile</td><td>Oui, et il peut être mis à la terre</td><td>Distribution triphasée à quatre fils nécessitant un neutre</td></tr>
+        <tr><td>Triangle&ndash;étoile</td><td>Oui</td><td>Montage élévateur courant pour la distribution ; le primaire en triangle retient les harmoniques de rang 3</td></tr>
+        <tr><td>Étoile&ndash;triangle</td><td>Non</td><td>Charges triphasées à trois fils, et lorsque le confinement des harmoniques au secondaire importe</td></tr>
+        <tr><td>Triangle&ndash;triangle</td><td>Non</td><td>Charges industrielles triphasées à trois fils sans besoin de neutre</td></tr>
+      </tbody>
+    </table>
+    <p>Si un neutre est nécessaire au secondaire, cette exigence doit être indiquée dès la demande. Elle ne peut pas être créée après coup en mettant à la terre un sommet d'un enroulement en triangle sans modifier le comportement de la protection.</p>
+
+    <h2>Dimensionnement : kVA, facteur de puissance et courant d'appel</h2>
+    <p>Les transformateurs sont dimensionnés en kVA et non en kW parce que l'enroulement et le noyau sont limités par la tension et le courant, non par la relation de phase entre eux. Une charge de 8 kW avec un facteur de puissance de 0,8 exige donc 10 kVA, et indiquer la valeur en kW comme s'il s'agissait de kVA est l'erreur de dimensionnement la plus fréquente en basse tension.</p>
+    <table>
+      <thead>
+        <tr><th>Donnée de dimensionnement</th><th>Pourquoi elle compte</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Charge totale raccordée en kW et son facteur de puissance</td><td>Donne les kVA que le transformateur doit porter en permanence</td></tr>
+        <tr><td>Coefficient de simultanéité</td><td>Évite de payer une capacité qui ne sera jamais appelée en même temps</td></tr>
+        <tr><td>Démarrage des moteurs et courant d'appel</td><td>Un moteur peut appeler plusieurs fois son courant nominal au démarrage ; le transformateur doit passer ce pic sans chute de tension excessive</td></tr>
+        <tr><td>Ambiance et enceinte</td><td>Un transformateur en coffret fermé chauffe davantage et doit être déclassé</td></tr>
+        <tr><td>Chute de tension sur le départ secondaire</td><td>Les longues liaisons consomment la marge que le transformateur devait procurer</td></tr>
+        <tr><td>Extension future</td><td>Moins coûteux à prévoir une fois qu'à remplacer l'appareil</td></tr>
+      </tbody>
+    </table>
+    <p>Le courant d'appel mérite sa propre ligne, car c'est la raison pour laquelle un transformateur correctement dimensionné fait encore déclencher un disjoncteur. À l'instant de la mise sous tension, le noyau peut saturer et le primaire appelle brièvement un courant plusieurs fois supérieur au courant nominal. La protection en amont doit être choisie en conséquence ; un disjoncteur choisi uniquement sur le courant nominal du transformateur déclenchera intempestivement.</p>
+
+    <h2>Réglages de prises et problème de tolérance</h2>
+    <p>Un transformateur à rapport fixe suppose que l'alimentation est à sa tension nominale. Les alimentations réelles ne le sont pas. Un changeur de prises offre un petit nombre d'alternatives fixes &mdash; généralement quelques pas de quelques pour cent au-dessus et au-dessous du nominal &mdash; afin de ramener la sortie au niveau voulu sans modifier la conception.</p>
+    <p>Les prises hors tension, modifiées appareil isolé, constituent l'équipement normal des petits et moyens transformateurs de distribution. Les changeurs en charge, qui manœuvrent sous tension, appartiennent aux unités de classe transport plus importantes. Pour un appareil élévateur basse tension alimentant une machine, une plage de prises hors tension suffit généralement, et il vaut la peine de la demander explicitement car elle est peu coûteuse à la commande et gênante à ajouter ensuite.</p>
+
+    <h2>Erreurs qui apparaissent après l'installation</h2>
+    <ul>
+      <li><strong>Raccorder un appareil réversible dans le mauvais sens par rapport à la charge.</strong> Un transformateur combiné fonctionnera dans les deux sens, mais l'enroulement conçu comme côté basse tension possède les conducteurs plus épais. L'alimenter en primaire alors que la charge est importante est une erreur thermique, non de sécurité, qui se manifeste par une surchauffe plutôt que par une défaillance immédiate.</li>
+      <li><strong>Dimensionner en kW en oubliant le facteur de puissance.</strong> Aboutit à un transformateur qui fonctionne à sa limite dès le premier jour.</li>
+      <li><strong>Ignorer le courant d'appel.</strong> Aboutit à un disjoncteur qui déclenche à la mise sous tension et à la réputation d'un transformateur « défectueux » alors qu'il est correctement construit et mal protégé.</li>
+      <li><strong>Oublier le neutre.</strong> Un secondaire en triangle ne peut pas alimenter une charge à quatre fils, et aucun câblage sur site n'y changera rien.</li>
+      <li><strong>Traiter un transformateur élévateur comme un régulateur de tension.</strong> Il maintient un rapport, pas une tension de sortie. Si l'entrée baisse, la sortie baisse avec elle. Lorsqu'une sortie stable est réellement nécessaire, un stabilisateur ou un AVR est l'appareil approprié, et un transformateur n'en est pas un substitut.</li>
+    </ul>
+
+    <h2>Familles de référence de la gamme YOMIN</h2>
+    <p>La conversion de tension basse tension est couverte par les familles monophasées ST et TC, construites comme appareils combinés élévateurs et abaisseurs afin qu'un seul produit serve les deux directions d'une installation. Elles sont complétées par la gamme de transformateurs de commande JBK5 pour les applications de machines-outils et de circuits de commande, où l'exigence est une tension de commande stable plutôt qu'un transfert de puissance important.</p>
+    <p>Comme une même famille couvre un éventail de puissances et de combinaisons entrée/sortie, le nom de famille est un point de départ et non une spécification. La puissance, la disposition des enroulements et la plage de prises sont confirmées au devis en fonction de la charge réelle.</p>
+
+    <h2>Fabrication et approvisionnement</h2>
+    <p>YOMIN fabrique des transformateurs sous management de la qualité ISO 9001, avec marquage CE sur les variantes européennes. Le délai de production standard est de 15 à 25 jours ouvrés, pouvant atteindre 30 à 45 jours pour les configurations OEM et personnalisées. Les appareils bénéficient d'une garantie de deux ans contre les défauts de fabrication.</p>
+    <p>Indiquez la tension d'alimentation, la tension secondaire requise, la charge en kW avec son facteur de puissance, et si un neutre est nécessaire. Ces quatre éléments suffisent à confirmer la famille et la puissance correctes avant de passer commande.</p>
+
+    <h2>Questions fréquentes</h2>
+      <h3>Un transformateur élévateur augmente-t-il la puissance ?</h3>
+      <p>Non. Il élève la tension et réduit le courant disponible dans la même proportion : la puissance qui sort est la puissance qui entre, aux pertes près. Il ne peut pas faire fonctionner une charge plus importante à partir d&#x27;une alimentation faible.</p>
+      <h3>Peut-on utiliser le même transformateur en élévateur et en abaisseur ?</h3>
+      <p>Oui. Un transformateur à deux enroulements est bidirectionnel et le sens est fixé par l&#x27;enroulement alimenté. Ce qui change, c&#x27;est le courant porté par chaque enroulement : l&#x27;enroulement conçu comme côté basse tension possède les conducteurs plus épais.</p>
+      <h3>Un transformateur élévateur maintient-il une tension de sortie stable ?</h3>
+      <p>Non. Il maintient un rapport, pas une tension. Si l&#x27;alimentation baisse, la sortie baisse avec elle. Lorsqu&#x27;une sortie stable est réellement nécessaire, un stabilisateur ou un AVR est l&#x27;appareil approprié, et non un transformateur.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous recherchez un transformateur élévateur pour du matériel importé ou une distribution de site ?</h2>
+    <p>Indiquez la tension d'alimentation, la tension secondaire requise, la charge en kW avec son facteur de puissance, et si un neutre est nécessaire. Nous fabriquons des transformateurs sous ISO 9001, avec marquage CE sur les variantes européennes.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

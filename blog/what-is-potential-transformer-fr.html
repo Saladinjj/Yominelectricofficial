@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu&#x27;est-ce qu&#x27;un transformateur de potentiel : rapport, classes et charge | Yomin Electric</title>
+<meta name="description" content="Un transformateur de potentiel abaisse la haute tension vers un secondaire normalisé de 100 V ou 110 V. Ce que signifient vraiment le rapport, la classe de précision et la charge, et pourquoi PT et CT ne sont pas interchangeables.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-potential-transformer/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-potential-transformer-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-potential-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-potential-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-potential-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-potential-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-potential-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu'est-ce qu'un transformateur de potentiel ?",
+      "description": "Un transformateur de potentiel abaisse la haute tension vers un secondaire normalisé de 100 V ou 110 V. Ce que signifient vraiment le rapport, la classe de précision et la charge, et pourquoi PT et CT ne sont pas interchangeables.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-potential-transformer/hero.png",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-potential-transformer-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre un transformateur de potentiel et un transformateur de courant ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un transformateur de potentiel est branché en parallèle sur le circuit et reproduit la tension selon un rapport fixe ; un transformateur de courant est branché en série et reproduit le courant selon un rapport fixe. Leurs secondaires se traitent aussi de façon opposée : court-circuiter le secondaire d'un PT est un défaut, tandis qu'ouvrir le secondaire d'un CT est un défaut."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi la charge est-elle si importante lors du choix d'un transformateur de potentiel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La charge est le total des VA que le secondaire doit alimenter, câblage compris. Si elle dépasse la charge nominale, l'appareil ne tombe pas immédiatement en panne : il cesse simplement de tenir sa classe de précision, et rien sur site ne signale ce changement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on utiliser un transformateur de potentiel comme stabilisateur de tension ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Un transformateur de potentiel maintient un rapport, pas une tension de sortie, et il est conçu pour alimenter des instruments et non un courant de charge. Lorsqu'une tension de sortie stable est nécessaire, un stabilisateur ou un AVR est l'appareil approprié."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformateurs de courant</span></div>
+    <span class="bh-tag">Guides d'achat</span>
+    <h1 class="bh-title">Qu'est-ce qu'un transformateur de potentiel ?</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>13 décembre 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/what-is-potential-transformer/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/what-is-potential-transformer/hero.png" alt="Transformateur de potentiel moyenne tension moulé en résine, monté dans une cellule d&#x27;appareillage" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>Un transformateur de potentiel abaisse une tension réseau élevée vers une basse tension normalisée, afin que compteurs, relais et contrôleurs puissent la mesurer sans danger.</strong></p>
+
+<h2>Ce que fait réellement un transformateur de potentiel</h2>
+    <p>Un transformateur de potentiel prend une tension réseau élevée et la reproduit, selon une fraction fixe et connue, sur un secondaire basse tension que les instruments peuvent recevoir sans danger. Le secondaire est presque toujours conçu autour d'une valeur normalisée &mdash; 100 V, 110 V ou 100/&radic;3 V &mdash; afin qu'un compteur, un relais de protection ou un contrôleur puisse être fabriqué une seule fois et employé à 3 kV, 10 kV ou 35 kV sans être redessiné pour chaque niveau de tension.</p>
+    <p>L'appareil est un transformateur abaisseur au sens ordinaire, mais ce n'est pas un transformateur ordinaire. Sa fonction est de maintenir le rapport et le déphasage stables sur une large plage de charge, depuis la marche à vide jusqu'à la charge nominale, et de le faire pendant des décennies dans un poste où personne ne le surveille. C'est pourquoi la classe de précision, la charge et le système d'isolation dominent la spécification bien plus que la puissance en kVA.</p>
+    <p>Dans la pratique nord-américaine, le même appareil est généralement appelé voltage transformer ou VT. Dans la pratique CEI, il s'agit également d'un transformateur de tension, l'abréviation PT désignant la famille des transformateurs de mesure. Les trois noms décrivent un seul produit.</p>
+
+    <h2>Pourquoi la haute tension n'est jamais mesurée directement</h2>
+    <p>Une jeu de barres à 10 kV ne peut pas être amené jusqu'à une borne de compteur. La seule distance d'isolement rend la chose impossible à l'intérieur d'une armoire, et l'énergie disponible à cette tension rend toute erreur mortelle. Le transformateur de potentiel résout les deux problèmes à la fois : il assure l'isolation galvanique qui sépare l'instrument du circuit primaire, et il réduit la tension à un niveau où le câblage ordinaire, les bornes ordinaires et le matériel d'essai ordinaire suffisent.</p>
+    <p>L'isolation n'est pas un avantage secondaire. C'est la raison d'être de l'appareil. Une borne de relais reliée au secondaire d'un PT se trouve à 100 V par rapport à la terre alors même que le primaire est à 10 kV ; c'est ce qui permet à un technicien d'intervenir sur le câblage secondaire, et c'est ce qui permet de mettre un côté du circuit secondaire à la terre comme mesure de sécurité délibérée.</p>
+
+    <h2>Transformateur de potentiel et transformateur de courant</h2>
+    <p>Les deux transformateurs de mesure sont constamment confondus parce qu'ils se ressemblent et sont souvent montés côte à côte dans la même cellule. Ils font des choses opposées et ne sont pas interchangeables.</p>
+    <table>
+      <thead>
+        <tr><th>Caractéristique</th><th>Transformateur de potentiel (PT / VT)</th><th>Transformateur de courant (CT)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Raccordement primaire</td><td>En parallèle sur le circuit, aux bornes de la tension</td><td>En série avec le circuit, parcouru par le courant de charge</td></tr>
+        <tr><td>Ce qu'il reproduit</td><td>La tension, selon un rapport fixe</td><td>Le courant, selon un rapport fixe</td></tr>
+        <tr><td>Secondaire normalisé</td><td>100 V, 110 V ou 100/&radic;3 V</td><td>5 A ou 1 A</td></tr>
+        <tr><td>Secondaire ouvert</td><td>Proche d'un court-circuit &mdash; dangereux, il surchauffe et peut éclater</td><td>Circuit ouvert &mdash; dangereux, il développe une tension mortelle</td></tr>
+        <tr><td>Unité de charge</td><td>VA à un facteur de puissance donné</td><td>VA à un facteur de puissance donné</td></tr>
+        <tr><td>Usage typique</td><td>Mesure de tension, protection, synchronisation, alimentation de relais</td><td>Mesure de courant, protection, comptage d'énergie</td></tr>
+      </tbody>
+    </table>
+    <p>L'avertissement sur le secondaire ouvert mérite d'être retenu dans les deux sens. Court-circuiter le secondaire d'un PT est un défaut ; ouvrir le secondaire d'un CT est un défaut. Inverser ces deux réflexes est l'une des façons classiques de détruire du matériel lors de la mise en service.</p>
+
+    <h2>Le rapport, et ce que signifient les chiffres de la plaque</h2>
+    <p>Un rapport de 10 000/100 V signifie que 10 kV au primaire produisent 100 V au secondaire, et que toute tension intermédiaire est mise à l'échelle par le même facteur de 100. Un voltmètre qui indique 96 V signale donc 9,6 kV, et un relais réglé à 110 V fonctionne à 11 kV.</p>
+    <p>Deux détails comptent davantage que le rapport affiché. Le premier est que le rapport est nominal : le rapport réel sous une charge donnée diffère légèrement de la valeur de plaque, et c'est précisément cet écart que quantifie la classe de précision. Le second est que l'erreur de rapport n'est pas la seule erreur. Le déphasage &mdash; le léger écart angulaire entre les phaseurs primaire et secondaire &mdash; compte partout où la tension secondaire est combinée à un courant pour calculer une puissance, un facteur de puissance ou une énergie, car une erreur angulaire devient une erreur réelle sur le résultat en watts.</p>
+    <p>Pour un VT monophasé, le rapport s'écrit directement. Pour un ensemble triphasé couplé en étoile, le rapport s'écrit généralement en primaire entre phases sur secondaire de phase, par exemple 10 000/&radic;3 : 100/&radic;3 ; le &radic;3 dans les deux termes est ce qui permet d'employer le même ensemble pour la mesure entre phases et pour la mesure phase-terre.</p>
+
+    <h2>Classes de précision : pourquoi mesure et protection n'utilisent pas les mêmes</h2>
+    <p>La classe de précision décrit l'erreur de rapport maximale admissible et, pour les transformateurs de tension, le déphasage, sur une plage définie de charge et de tension. Les classes sont normalisées : un appareil de classe 0,5 d'un fabricant est donc comparable à un appareil de classe 0,5 d'un autre, ce qui est tout l'intérêt du système.</p>
+    <table>
+      <thead>
+        <tr><th>Classe</th><th>Usage habituel</th><th>À quoi elle sert réellement</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0,1 / 0,2</td><td>Comptage de facturation, transferts d'énergie à forte valeur</td><td>Précision de facturation lorsque l'enjeu financier justifie le coût</td></tr>
+        <tr><td>0,5</td><td>Comptage industriel et tertiaire, sous-comptage</td><td>La classe de travail ordinaire pour la mesure d'énergie</td></tr>
+        <tr><td>1,0</td><td>Appareils de tableau, indication générale</td><td>Des lectures qui informent un opérateur plutôt que facturent un client</td></tr>
+        <tr><td>3,0</td><td>Protection, synchronisation, alimentation auxiliaire</td><td>Présence et amplitude de tension, là où quelques pour cent n'ont pas d'importance</td></tr>
+      </tbody>
+    </table>
+    <p>Les classes de protection s'écrivent volontairement autrement. Un VT de protection se décrit par son facteur de tension et par son comportement pendant un défaut, non par une classe de précision de mesure, car un relais ne se soucie pas que la tension soit 3 % trop haute. Il se soucie que le VT ne sature pas et ne déforme pas la forme d'onde pendant que le courant de défaut circule.</p>
+
+    <h2>La charge : le paramètre que les acheteurs oublient le plus souvent</h2>
+    <p>La charge est ce que le secondaire doit alimenter, exprimée en VA à un facteur de puissance donné. C'est la somme de tous les appareils raccordés à cet enroulement secondaire : le compteur, le relais, le transducteur, l'appareil de tableau et le câblage lui-même. Si le total dépasse la charge nominale du VT, celui-ci ne tombe pas immédiatement en panne &mdash; il cesse simplement de tenir sa classe de précision, ce qui est pire, car rien ne signale le changement.</p>
+    <table>
+      <thead>
+        <tr><th>Élément sur le secondaire</th><th>Charge typique</th><th>Remarque</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Compteur d'énergie numérique, entrée tension</td><td>Moins de 1 VA</td><td>Les compteurs électroniques modernes sont quasi négligeables</td></tr>
+        <tr><td>Compteur électromécanique</td><td>Plusieurs VA</td><td>Les installations anciennes peuvent dominer le total</td></tr>
+        <tr><td>Relais de protection, entrée tension</td><td>Environ 1 VA par entrée</td><td>Compter chaque entrée alimentée par le même enroulement</td></tr>
+        <tr><td>Voltmètre ou transducteur de tableau</td><td>1 à 5 VA</td><td>Les appareils analogiques sont plus lourds que les numériques</td></tr>
+        <tr><td>Câblage secondaire</td><td>Dépend de la longueur et de la section</td><td>Une longue liaison vers un tableau éloigné peut dépasser tous les appareils réunis</td></tr>
+      </tbody>
+    </table>
+    <p>C'est la ligne du câblage qui surprend. Un câble de section modeste sur une centaine de mètres jusqu'à une salle de commande présente une impédance réelle, et les VA qu'il consomme sous 100 V ne sont pas négligeables. C'est pourquoi un VT choisi dans un catalogue sans somme de charges se comporte parfois mal sur site et parfaitement au banc.</p>
+
+    <h2>Moulé en résine ou immergé dans l'huile</h2>
+    <p>Deux systèmes d'isolation couvrent presque toutes les applications, et le choix se fait généralement en fonction de l'environnement plutôt que des performances électriques.</p>
+    <table>
+      <thead>
+        <tr><th>Caractéristique</th><th>Moulé en résine époxy (sec)</th><th>Immergé dans l'huile</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Emplacement typique</td><td>Appareillage intérieur, cellules, postes compacts</td><td>Postes extérieurs, stations de transformation, intempéries</td></tr>
+        <tr><td>Maintenance</td><td>Aucune huile à contrôler ni à remplacer</td><td>Prélèvements d'huile et contrôles de niveau font partie de la routine</td></tr>
+        <tr><td>Décharges partielles</td><td>Dépendent de la qualité du moulage et des vides</td><td>Dépendent de l'état de l'huile et de l'humidité</td></tr>
+        <tr><td>Risque d'incendie et de fuite</td><td>Faible</td><td>Présent, et il conditionne l'implantation du poste</td></tr>
+        <tr><td>Plage de tension typique</td><td>Jusqu'à la moyenne tension, largement utilisé de 10 à 35 kV</td><td>Moyenne tension et au-delà, en extérieur</td></tr>
+      </tbody>
+    </table>
+    <p>Un appareil moulé n'est pas automatiquement meilleur qu'un appareil immergé. Un VT en résine mal moulé, comportant des vides, claquera en décharges partielles bien avant qu'un appareil à huile correctement entretenu n'atteigne sa fin de vie. Ce que le type sec apporte réellement, c'est l'absence de régime d'huile, ce qui compte énormément dans une installation intérieure où personne ne souhaite stocker de l'huile.</p>
+
+    <h2>Couplage triphasé, tension résiduelle et montage en triangle brisé</h2>
+    <p>Trois VT monophasés couplés en étoile donnent trois tensions phase-terre et, du même ensemble, les trois tensions entre phases. C'est le montage ordinaire de mesure.</p>
+    <p>Un second montage, moins évident, sert à la détection de défaut à la terre. Si chaque VT possède un enroulement résiduel et que ces enroulements sont couplés en triangle brisé, les enroulements résiduels somment à peu près à zéro lorsque le réseau est sain et produisent une tension lorsqu'un défaut à la terre déplace le neutre. C'est cette tension que recherche un relais de défaut à la terre. C'est la raison pour laquelle un VT destiné à un réseau non mis à la terre ou mis à la terre par impédance peut être spécifié avec deux enroulements secondaires plutôt qu'un, et c'est un détail de spécification à confirmer avant la commande, car il ne peut pas être ajouté ensuite.</p>
+
+    <h2>Ce qu'il faut indiquer dans la demande</h2>
+    <p>Une demande de VT qui énumère ces éléments obtient une réponse utilisable le jour même. Une demande qui n'indique que « VT 10 kV » obtient une supposition.</p>
+    <ul>
+      <li><strong>Tension du réseau</strong> et indication si le rapport est entre phases ou phase-terre.</li>
+      <li><strong>Tensions primaire et secondaire nominales</strong>, écrites sous forme de rapport, y compris les termes en &radic;3 si l'ensemble est couplé en étoile.</li>
+      <li><strong>Nombre d'enroulements secondaires</strong> &mdash; mesure seule, ou mesure plus protection ou résiduel.</li>
+      <li><strong>Classe de précision par enroulement</strong>, et la charge en VA au facteur de puissance indiqué pour chacun.</li>
+      <li><strong>Facteur de tension</strong> et régime de neutre du réseau, qui déterminent ensemble la coordination de l'isolation.</li>
+      <li><strong>Intérieur ou extérieur</strong>, plage d'ambiance et niveau de pollution.</li>
+      <li><strong>Type d'isolation</strong> souhaité, et l'interface de montage ou de cellule.</li>
+      <li><strong>Protection par fusibles</strong> au primaire, si l'installation l'exige.</li>
+    </ul>
+
+    <h2>Modèles de référence de la gamme YOMIN</h2>
+    <p>La catégorie transformateurs de courant porte également la gamme des transformateurs de tension, car les deux s'achètent ensemble pour la même cellule. Les familles de référence comprennent le JDZ10-10 intérieur moulé monophasé, le JDZW-10R extérieur avec fusible intégré, la série JDZ-3/6/10Q semi-fermée à griffes, et la famille JDJJ2-35 immergée dans l'huile en 35 kV. Chacune est une famille et non un article unique : rapport, classe, charge et nombre d'enroulements se choisissent à l'intérieur de la famille, si bien que le nom de famille seul ne constitue pas une spécification.</p>
+    <p>Les produits de la gamme sont présentés avec leurs propres images et fiches techniques sur la page de la catégorie, et les combinaisons de rapport et de classe réellement disponibles sont confirmées au devis plutôt que supposées à partir du nom de famille.</p>
+
+    <h2>Fabrication et approvisionnement</h2>
+    <p>YOMIN fabrique des transformateurs de mesure sous management de la qualité ISO 9001, avec marquage CE sur les variantes européennes. Le délai de production standard est de 15 à 25 jours ouvrés, pouvant atteindre 30 à 45 jours pour les configurations OEM et personnalisées. Les appareils bénéficient d'une garantie de deux ans contre les défauts de fabrication.</p>
+    <p>Indiquez le rapport, la classe et la charge par enroulement, le régime de neutre du réseau et l'exigence intérieur ou extérieur : la famille et la configuration d'enroulements correctes pourront être confirmées avant l'émission d'un plan plutôt qu'après la construction de la cellule.</p>
+
+    <h2>Questions fréquentes</h2>
+      <h3>Quelle est la différence entre un transformateur de potentiel et un transformateur de courant ?</h3>
+      <p>Un transformateur de potentiel est branché en parallèle sur le circuit et reproduit la tension selon un rapport fixe ; un transformateur de courant est branché en série et reproduit le courant selon un rapport fixe. Leurs secondaires se traitent aussi de façon opposée : court-circuiter le secondaire d&#x27;un PT est un défaut, tandis qu&#x27;ouvrir le secondaire d&#x27;un CT est un défaut.</p>
+      <h3>Pourquoi la charge est-elle si importante lors du choix d&#x27;un transformateur de potentiel ?</h3>
+      <p>La charge est le total des VA que le secondaire doit alimenter, câblage compris. Si elle dépasse la charge nominale, l&#x27;appareil ne tombe pas immédiatement en panne : il cesse simplement de tenir sa classe de précision, et rien sur site ne signale ce changement.</p>
+      <h3>Peut-on utiliser un transformateur de potentiel comme stabilisateur de tension ?</h3>
+      <p>Non. Un transformateur de potentiel maintient un rapport, pas une tension de sortie, et il est conçu pour alimenter des instruments et non un courant de charge. Lorsqu&#x27;une tension de sortie stable est nécessaire, un stabilisateur ou un AVR est l&#x27;appareil approprié.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Vous recherchez un transformateur de potentiel pour une cellule de mesure ou de protection ?</h2>
+    <p>Indiquez le rapport, la classe de précision et la charge par enroulement, ainsi que le régime de neutre. Nous fabriquons des transformateurs de mesure sous ISO 9001, avec marquage CE sur les variantes européennes.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
