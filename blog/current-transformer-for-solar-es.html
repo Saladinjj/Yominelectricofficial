@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Transformador de corriente para solar: TC de medición en PV</title>
+<meta name="description" content="Cómo especificar un transformador de corriente para una instalación solar: núcleo abierto o cerrado, relación ajustada a la salida AC del inversor y no a la potencia pico, clase 0,5, secundario 1 A o 5 A y comprobaciones de montaje.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Transformador de corriente para solar: TC de medición en PV">
+<meta property="og:description" content="Cómo especificar un transformador de corriente para una instalación solar: núcleo abierto o cerrado, relación ajustada a la salida AC del inversor y no a la potencia pico, clase 0,5, secundario 1 A o 5 A y comprobaciones de montaje.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-for-solar/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-for-solar-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-for-solar">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-for-solar-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-for-solar-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-for-solar-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-for-solar">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Transformador de corriente para solar: TC de medición en PV",
+      "description": "Cómo especificar un transformador de corriente para una instalación solar: núcleo abierto o cerrado, relación ajustada a la salida AC del inversor y no a la potencia pico, clase 0,5, secundario 1 A o 5 A y comprobaciones de montaje.",
+      "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-for-solar/hero.png",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/current-transformer-for-solar-es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar un transformador de núcleo abierto para facturación en una instalación solar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La construcción de núcleo abierto existe en clase 0,5, así que la precisión no es el obstáculo. Lo que decide es el esquema de medición y las reglas de aprobación aplicables a la conexión: algunos esquemas de facturación exigen una combinación concreta de contador y transformador. Confirme el esquema aceptado antes de pedir, porque la clase de precisión por sí sola no aprueba un aparato para facturación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si la relación es demasiado grande?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La corriente secundaria con baja producción se vuelve muy pequeña, así que el contador lee cerca del fondo de su rango, donde el error relativo es mayor. La supervisión se ve ruidosa y la limitación de exportación deja de ser fiable justo cuando importa, con poca luz. La solución es un primario menor, no otra clase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un TC solar necesita clase 0,5 o clase 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La clase 1 basta para indicación y para la mayoría de la supervisión interna. La clase 0,5 corresponde cuando la lectura alimenta facturación, un límite de exportación contractual o un lazo de control que actúa sobre diferencias pequeñas. Especifique la clase junto con la carga: una clase indicada sola no define el error."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Transformadores de corriente</span></div>
+    <span class="bh-tag">Guías de compra</span>
+    <h1 class="bh-title">Transformador de corriente para solar: TC de medición en PV</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 13, 2026</span>
+      <span class="divider"></span>
+      <span>9 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/current-transformer-for-solar/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/current-transformer-for-solar/hero.png" alt="Transformador de corriente de núcleo abierto clase 0,5 para medición PV de baja tensión" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>En una instalación solar el transformador de corriente está casi siempre en el lado de corriente alterna: mide lo que el inversor entrega al sitio o lo que el sitio importa y exporta por la acometida. Elija núcleo abierto cuando el cable no se pueda desconectar, ajuste la relación a la salida AC máxima del inversor y no a la potencia pico del campo, y mantenga clase 0,5 con una carga que el contador pueda alimentar de verdad.</p>
+
+    <h2>Por qué una instalación PV necesita un transformador de corriente</h2>
+    <p>Por encima de cierta corriente, un contador deja de hacer pasar toda la carga por sus bornes, porque los bornes y la derivación interna resultarían desproporcionados. En su lugar el conductor atraviesa un transformador de corriente que reduce la corriente primaria a un valor secundario normalizado que el contador sabe medir.</p>
+    <p>En un sitio solar el mismo aparato cumple una segunda función. La limitación de exportación, el autoconsumo y la supervisión dependen de conocer el sentido y la magnitud del flujo de potencia en el punto de medida, y esa medida vale lo que vale el transformador que la alimenta.</p>
+    <p>Conviene separar dos funciones que se parecen. Un TC de medida se especifica por su precisión en las corrientes que el contador debe facturar o registrar. Un TC de protección se especifica por su comportamiento en corrientes de defecto, donde la saturación y el error compuesto importan mucho más que la clase a corriente nominal. Montar un TC de medida en un esquema de protección, o al revés, es un error frecuente y caro.</p>
+
+    <h2>Núcleo abierto o cerrado en un alimentador PV</h2>
+    <p>La cuestión mecánica suele decidir antes que la eléctrica. Un transformador de núcleo abierto se abre y se abraza a un cable ya instalado. Uno de núcleo cerrado exige desconectar el cable y pasarlo por la ventana.</p>
+    <table>
+      <thead>
+        <tr><th>Criterio</th><th>Núcleo abierto</th><th>Núcleo cerrado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Montaje</td><td>Se abraza a un cable existente, sin desconectar</td><td>Hay que cortar el cable y pasarlo por la ventana</td></tr>
+        <tr><td>Modernización</td><td>Sencilla, a menudo sin parada</td><td>Requiere una parada planificada</td></tr>
+        <tr><td>Precisión para una clase dada</td><td>Clase 0,5 disponible</td><td>Clase 0,5 disponible</td></tr>
+        <tr><td>Mejor uso</td><td>Supervisión en retrofit, alimentadores existentes</td><td>Obra nueva, con el cableado aún abierto</td></tr>
+      </tbody>
+    </table>
+    <p>La gama de núcleo abierto de YOMIN incluye una unidad monofásica de 2000/5 A en clase 0,5 a 720 V AC, adecuada para el lado AC de baja tensión de una cubierta comercial o una pequeña instalación en suelo. El núcleo articulado es lo que la hace utilizable en un alimentador ya conectado.</p>
+
+    <h2>Ajustar la relación a la salida del inversor, no a la potencia pico</h2>
+    <p>Es el error de dimensionado más común en proyectos PV. La potencia pico es un dato de corriente continua en condiciones de ensayo; la corriente que ve el transformador es la salida alterna del inversor, que es menor. Dimensionar con la cifra del campo produce una relación sobredimensionada.</p>
+    <p>Una relación excesiva cuesta resolución donde más duele. Un transformador calibrado muy por encima de la corriente real entrega una corriente secundaria pequeña con poca irradiancia, y el contador o el registrador pasa la mayor parte de su vida leyendo en el fondo de su rango, donde el error absoluto es mayor respecto a la lectura.</p>
+    <p>La regla práctica es elegir un primario justo por encima de la corriente AC máxima que el inversor puede entregar, con un margen moderado por sobreirradiancia y sobrecarga del inversor, y después confirmar que el secundario resultante con la producción mínima esperada sigue por encima del umbral de medida del contador. Si la limitación de exportación depende de la lectura, esta comprobación no es opcional.</p>
+
+    <h2>Clase de precisión y carga para medición solar</h2>
+    <p>Clase 0,5 significa que el error compuesto se mantiene dentro de más o menos 0,5 por ciento a corriente nominal bajo una carga especificada. Dos condiciones de esa frase se pierden con facilidad: la corriente nominal y la carga especificada.</p>
+    <ul>
+      <li>Por debajo de la corriente primaria nominal el error crece, por lo que relación y clase deben elegirse juntas</li>
+      <li>La carga es la impedancia total del circuito secundario, contador incluido, más la resistencia del cableado en ambos sentidos</li>
+      <li>Los tendidos secundarios largos desde una cubierta añaden carga rápido, porque la resistencia sube con la longitud y baja con la sección</li>
+      <li>Un contador previsto para una carga dada leerá bajo si la carga conectada supera aquella para la que se calibró el transformador</li>
+    </ul>
+    <p>Cuando el TC sirve para facturación o para un límite de exportación contractual, especifique clase y carga juntas en el pedido. Una clase indicada sin valor de carga es solo medio requisito.</p>
+
+    <h2>Secundario 1 A o 5 A</h2>
+    <p>Ambos son normalizados, y la elección depende del tendido y de la compatibilidad del contador, no de la precisión en abstracto.</p>
+    <table>
+      <thead>
+        <tr><th>Secundario</th><th>Cuándo conviene</th><th>A considerar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5 A</td><td>Tendidos cortos entre transformador y contador</td><td>La corriente mayor hace menos crítica la resistencia del cable, pero la carga crece en tendidos largos</td></tr>
+        <tr><td>1 A</td><td>Tendidos largos desde cubierta o inversor remoto</td><td>Menor carga con la distancia, pero el contador debe aceptar entrada de 1 A</td></tr>
+      </tbody>
+    </table>
+    <p>La unidad de núcleo abierto de 2000/5 A es de secundario 5 A, lo que la empareja con los contadores de baja tensión habituales en el lado AC de pequeñas instalaciones comerciales. Si el contador está lejos del inversor, calcule la resistencia de bucle antes de fijar el secundario.</p>
+
+    <h2>Dónde va el transformador</h2>
+    <p>Hay tres puntos de medida con sentido en una instalación PV, y cada uno responde a una pregunta distinta.</p>
+    <ul>
+      <li>Salida AC del inversor: mide lo que produce ese inversor, lugar correcto para supervisión por inversor</li>
+      <li>Cuadro de agrupamiento AC: mide el aporte PV total antes de unirse a la carga del sitio, lugar habitual de la limitación de exportación</li>
+      <li>Acometida principal: mide importación y exportación en el punto de conexión, lugar de la facturación y de la lógica de balance neto</li>
+    </ul>
+    <p>El sentido importa. Para medición de importación y exportación, la orientación del transformador define qué sentido es positivo, y una orientación invertida produce una lectura verosímil pero invertida, fácil de pasar por alto en un panel de supervisión.</p>
+
+    <h2>Comprobaciones de montaje que mantienen honesta la medición PV</h2>
+    <p>Casi todos los errores de medición PV que llegan a obra son errores de montaje, no fallos de producto. Estas comprobaciones atrapan prácticamente todos.</p>
+    <ul>
+      <li>Un solo conductor por ventana: un segundo conductor, o el retorno, reduce a la mitad o anula la lectura</li>
+      <li>Orientación correcta de P1 y P2 según el sentido medido</li>
+      <li>Secundario nunca abierto mientras el primario lleva corriente, ya que un secundario abierto desarrolla una tensión peligrosa</li>
+      <li>Bornera de cortocircuito o bloque de pruebas donde el contador pueda mantenerse con tensión</li>
+      <li>Correspondencia de fases confirmada entre transformador y entrada del contador</li>
+      <li>Lectura verificada con pinza amperimétrica a carga conocida antes de la entrega</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Puedo usar un transformador de núcleo abierto para facturación en una instalación solar?</h3>
+    <p>La construcción de núcleo abierto existe en clase 0,5, así que la precisión no es el obstáculo. Lo que decide es el esquema de medición y las reglas de aprobación aplicables a la conexión: algunos esquemas de facturación exigen una combinación concreta de contador y transformador. Confirme el esquema aceptado antes de pedir, porque la clase de precisión por sí sola no aprueba un aparato para facturación.</p>
+    <h3>¿Qué pasa si la relación es demasiado grande?</h3>
+    <p>La corriente secundaria con baja producción se vuelve muy pequeña, así que el contador lee cerca del fondo de su rango, donde el error relativo es mayor. La supervisión se ve ruidosa y la limitación de exportación deja de ser fiable justo cuando importa, con poca luz. La solución es un primario menor, no otra clase.</p>
+    <h3>¿Un TC solar necesita clase 0,5 o clase 1?</h3>
+    <p>La clase 1 basta para indicación y para la mayoría de la supervisión interna. La clase 0,5 corresponde cuando la lectura alimenta facturación, un límite de exportación contractual o un lazo de control que actúa sobre diferencias pequeñas. Especifique la clase junto con la carga: una clase indicada sola no define el error.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Busca transformadores de corriente para un proyecto solar?</h2>
+    <p>Envíe la salida AC máxima del inversor, el punto de medida, la carga del contador y la longitud del tendido secundario. YOMIN suministra transformadores de corriente de núcleo abierto clase 0,5, en versiones de baja tensión 720 V AC, para medición y supervisión PV.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

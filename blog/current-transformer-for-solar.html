@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Current Transformer for Solar: Specifying CTs for PV Metering</title>
+<meta name="description" content="How to specify a current transformer for a solar PV system: split-core against solid-core, ratio sized to inverter output rather than array nameplate, class 0.5 accuracy, 1 A or 5 A secondary and the checks that keep PV metering honest.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Current Transformer for Solar: Specifying CTs for PV Metering">
+<meta property="og:description" content="How to specify a current transformer for a solar PV system: split-core against solid-core, ratio sized to inverter output rather than array nameplate, class 0.5 accuracy, 1 A or 5 A secondary and the checks that keep PV metering honest.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-for-solar/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-for-solar">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-for-solar">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-for-solar-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-for-solar-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-for-solar-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-for-solar">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Current Transformer for Solar: Specifying CTs for PV Metering",
+      "description": "How to specify a current transformer for a solar PV system: split-core against solid-core, ratio sized to inverter output rather than array nameplate, class 0.5 accuracy, 1 A or 5 A secondary and the checks that keep PV metering honest.",
+      "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-for-solar/hero.png",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/current-transformer-for-solar"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use a split-core transformer for billing on a solar installation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Split-core construction is available in class 0.5, so accuracy is not the obstacle. What decides it is the metering arrangement and the approval rules that apply to the connection: some billing schemes require a specific meter and transformer combination. Confirm the accepted arrangement before ordering, because the accuracy class alone does not make a device billing-approved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the ratio is too large?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The secondary current at low output becomes very small, so the meter reads near the bottom of its range where relative error is greatest. Monitoring looks noisy and export limitation becomes unreliable at exactly the times it matters, in low light. The fix is a smaller primary rating, not a different accuracy class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a solar CT need class 0.5 or class 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Class 1 is adequate for indication and for most internal monitoring. Class 0.5 belongs where the reading feeds billing, a contractual export limit, or a control loop that acts on small differences. Specify the class with the burden, because a class figure quoted alone does not define the error."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Current Transformers</span></div>
+    <span class="bh-tag">Buyer's Guides</span>
+    <h1 class="bh-title">Current Transformer for Solar: Specifying CTs for PV Metering</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 13, 2026</span>
+      <span class="divider"></span>
+      <span>9 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/current-transformer-for-solar/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/current-transformer-for-solar/hero.png" alt="Split-core class 0.5 current transformer with hinged core for low-voltage PV metering" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p>On a solar installation the current transformer is almost always on the alternating-current side, measuring what the inverter delivers to the site or what the site imports and exports through the utility connection. Choose split-core where the cable cannot be disconnected, size the ratio to the inverter maximum AC output rather than to the array nameplate, and hold class 0.5 with a burden the meter can actually drive.</p>
+
+    <h2>Why a PV installation needs a current transformer at all</h2>
+    <p>Above a certain current, a meter stops carrying the whole load through its own terminals, because the terminals and the internal shunt would become impractically large. Instead the conductor passes through, or is wired to, a current transformer that steps the primary current down to a standard secondary value the meter can measure.</p>
+    <p>On a solar site the same device does a second job. Export limitation, self-consumption control and monitoring all depend on knowing the direction and size of power flow at the point of measurement, and that measurement is only as good as the transformer feeding it.</p>
+    <p>It is worth separating two duties that look alike. A metering current transformer is specified for accuracy at the currents the meter must bill or report. A protection current transformer is specified for behaviour at fault currents, where saturation and composite error matter far more than class at rated current. Fitting a metering CT into a protection scheme, or the reverse, is a common and expensive mistake.</p>
+
+    <h2>Split-core or solid-core on a PV feeder</h2>
+    <p>The mechanical question usually decides this before the electrical one does. A split-core transformer opens and clamps around a cable that is already installed. A solid-core transformer requires the cable to be disconnected and passed through the window.</p>
+    <table>
+      <thead>
+        <tr><th>Criterion</th><th>Split-core</th><th>Solid-core</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Installation</td><td>Clamps around an existing cable, no disconnection</td><td>Cable must be broken and passed through the window</td></tr>
+        <tr><td>Retrofit</td><td>Straightforward, often without a shutdown</td><td>Needs a planned outage</td></tr>
+        <tr><td>Accuracy at a given class</td><td>Class 0.5 available</td><td>Class 0.5 available</td></tr>
+        <tr><td>Best fit</td><td>Retrofit monitoring, existing feeders</td><td>New builds, where the cable route is still open</td></tr>
+      </tbody>
+    </table>
+    <p>YOMIN's split-core range includes a single-phase 2000/5 A unit in class 0.5 at 720 V AC, which covers the low-voltage AC side of a commercial rooftop or small ground-mount system. The hinged core is what makes it usable on a feeder that is already terminated.</p>
+
+    <h2>Sizing the ratio against inverter output, not array nameplate</h2>
+    <p>This is the single most common sizing error on PV projects. The array nameplate is a direct-current figure at standard test conditions; the current the transformer actually sees is the inverter's alternating-current output, which is lower. Sizing on the array figure produces an oversized ratio.</p>
+    <p>An oversized ratio costs resolution where it hurts most. A transformer rated far above the real current delivers a small secondary current at low irradiance, and the meter or logger spends most of its life reading in the bottom of its range, where absolute error is largest relative to the reading.</p>
+    <p>The practical rule is to choose a primary rating just above the maximum AC current the inverter can deliver, with a modest margin for over-irradiance and inverter overloading, and then confirm that the resulting secondary at minimum expected output still sits above the meter's measurement floor. If export limitation depends on the reading, this check is not optional.</p>
+
+    <h2>Accuracy class and burden for solar metering</h2>
+    <p>Class 0.5 means the composite error stays within plus or minus 0.5 percent at rated current under a specified burden. Two conditions in that sentence are easy to lose: rated current, and specified burden.</p>
+    <ul>
+      <li>Below rated primary current the error grows, which is why ratio sizing and accuracy class have to be chosen together</li>
+      <li>The burden is the total impedance of the secondary circuit, meter included, plus the wiring resistance in both directions</li>
+      <li>Long secondary runs from a rooftop inverter add burden quickly, because resistance rises with length and falls with conductor size</li>
+      <li>A meter expecting a given burden will read low if the connected burden exceeds what the transformer was calibrated for</li>
+    </ul>
+    <p>Where the CT is used for billing or for a contractual export limit, specify the class and the burden together on the order. A class quoted without a burden figure is only half a specification.</p>
+
+    <h2>1 A or 5 A secondary</h2>
+    <p>Both are standard, and the choice is about cable run and meter compatibility rather than about accuracy in the abstract.</p>
+    <table>
+      <thead>
+        <tr><th>Secondary</th><th>Where it suits</th><th>Consideration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5 A</td><td>Short runs between transformer and meter</td><td>Higher current means the wiring resistance matters less, but the burden on long runs grows</td></tr>
+        <tr><td>1 A</td><td>Long runs from a rooftop or a remote inverter</td><td>Lower burden over distance, but the meter must accept a 1 A input</td></tr>
+      </tbody>
+    </table>
+    <p>The 2000/5 A split-core unit is a 5 A secondary design, which pairs with the common low-voltage meters used on the AC side of small commercial systems. If the meter is a long way from the inverter, calculate the loop resistance before fixing the secondary.</p>
+
+    <h2>Where the transformer goes</h2>
+    <p>There are three sensible measurement points on a PV installation, and each answers a different question.</p>
+    <ul>
+      <li>Inverter AC output: measures what that inverter produces, the right place for per-inverter monitoring</li>
+      <li>AC combiner: measures the whole PV contribution before it meets the site load, the usual place for export limitation</li>
+      <li>Main incoming: measures import and export at the utility connection, the place for billing and for net metering logic</li>
+    </ul>
+    <p>Direction matters. For import and export metering the transformer orientation defines which way is positive, and a reversed orientation produces a plausible but inverted reading that is easy to miss on a monitoring dashboard.</p>
+
+    <h2>Installation checks that keep PV metering honest</h2>
+    <p>Most PV metering errors that reach a site are installation errors, not product faults. These checks catch nearly all of them.</p>
+    <ul>
+      <li>One conductor per window: a second conductor, or a return leg, halves or cancels the reading</li>
+      <li>Correct P1 and P2 orientation for the direction being measured</li>
+      <li>Secondary never open-circuited while the primary carries current, since an open secondary develops a dangerous voltage</li>
+      <li>Shorting terminal or test block fitted where the meter may be serviced live</li>
+      <li>Phase matching confirmed between transformer and meter input</li>
+      <li>Reading verified against a clamp meter at a known load before the system is handed over</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Can I use a split-core transformer for billing on a solar installation?</h3>
+    <p>Split-core construction is available in class 0.5, so accuracy is not the obstacle. What decides it is the metering arrangement and the approval rules that apply to the connection: some billing schemes require a specific meter and transformer combination. Confirm the accepted arrangement before ordering, because the accuracy class alone does not make a device billing-approved.</p>
+    <h3>What happens if the ratio is too large?</h3>
+    <p>The secondary current at low output becomes very small, so the meter reads near the bottom of its range where relative error is greatest. Monitoring looks noisy and export limitation becomes unreliable at exactly the times it matters, in low light. The fix is a smaller primary rating, not a different accuracy class.</p>
+    <h3>Does a solar CT need class 0.5 or class 1?</h3>
+    <p>Class 1 is adequate for indication and for most internal monitoring. Class 0.5 belongs where the reading feeds billing, a contractual export limit, or a control loop that acts on small differences. Specify the class with the burden, because a class figure quoted alone does not define the error.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Sourcing current transformers for a solar or PV metering project?</h2>
+    <p>Send the inverter maximum AC output, the measurement point, the meter burden and the secondary cable run. YOMIN supplies split-core class 0.5 current transformers in 720 V AC low-voltage versions for PV metering and monitoring.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
