@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul de court-circuit des barres omnibus : tenue thermique et effort de crête | Yomin Electric</title>
+<meta name="description" content="Les deux vérifications qui décident de la tenue d&#x27;une barre omnibus en défaut : le contrôle thermique adiabatique sur le temps d&#x27;élimination et l&#x27;effort électromagnétique de crête sur les supports et les jonctions, avec exemples chiffrés.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/busbar-short-circuit-withstand/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Calcul de court-circuit des barres omnibus : tenue thermique et effort de crête",
+      "description": "Les deux vérifications qui décident de la tenue d'une barre omnibus en défaut : le contrôle thermique adiabatique sur le temps d'élimination et l'effort électromagnétique de crête sur les supports et les jonctions, avec exemples chiffrés.",
+      "image": "https://www.yominelectric.com/assets/images/blog/busbar-short-circuit-withstand/hero.png",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "fr",
+      "author": {"@type": "Organization", "name": "YOMIN Electric Co., Ltd."},
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}
+      },
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/busbar-short-circuit-withstand-fr"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre le contrôle thermique et le contrôle de crête ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le contrôle thermique utilise I carré t pour vérifier que la section supporte le défaut pendant le temps d'élimination. Le contrôle de crête utilise la première crête asymétrique pour vérifier que les supports et les jonctions résistent à l'effort électromagnétique. Une barre peut réussir l'un et échouer à l'autre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle valeur de k retenir pour une barre en cuivre ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour du cuivre avec connexions isolées XLPE ou EPR, 143 est la valeur la plus utilisée ; pour du PVC, 115. Vérifiez-la contre l'édition de la norme à laquelle votre conception est vérifiée, car une barre nue dans l'air n'est pas limitée par une classe d'isolation de câble."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un niveau de défaut plus élevé impose-t-il toujours une barre plus grosse ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il impose une section plus grande pour le contrôle thermique et des supports plus résistants pour le contrôle de crête, mais les deux ne varient pas de la même façon. Le courant de crête et l'effort augmentent avec le niveau de défaut, tandis que le besoin thermique augmente avec la racine carrée du temps d'élimination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi l'entraxe des supports compte-t-il autant ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que l'effort entre barres parallèles est inversement proportionnel à l'entraxe. Diviser l'entraxe par deux double l'effort sur chaque support et chaque jonction du tracé : une implantation compacte exige donc une vérification, pas un jugement visuel."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Ingénierie des barres</span></div>
+    <span class="bh-tag">Guides techniques</span>
+    <h1 class="bh-title">Calcul de court-circuit des barres omnibus : tenue thermique et effort de crête</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>14 décembre 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lecture</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/busbar-short-circuit-withstand/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/busbar-short-circuit-withstand/hero.png" alt="Barres omnibus en cuivre sur isolateurs dans une armoire basse tension avec jonctions boulonnées" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>Le calcul de court-circuit d'une barre omnibus comporte deux vérifications, pas une : un contrôle thermique adiabatique qui assure que la section supporte le courant de défaut pendant tout le temps d'élimination, et un contrôle de crête qui assure que les supports et les jonctions résistent à l'effort électromagnétique du premier cycle.</strong> Une barre qui passe le thermique et échoue en crête arrache ses supports ; une barre qui passe la crête et échoue au thermique se recuit, se colore et perd de la section à la jonction. Les deux valeurs doivent figurer avant diffusion d'un plan de barres.</p>
+
+    <h2>Pourquoi les deux contrôles n'utilisent pas les mêmes données</h2>
+    <p>Le contrôle thermique utilise <em>I&sup2;t</em> &mdash; le courant de défaut présumé et le temps que met la protection à l'éliminer. Le contrôle de crête utilise la première crête asymétrique, fixée par le niveau de défaut et par le rapport X/R au point d'installation. Ils répondent à deux questions différentes : quelle chaleur la barre absorbe, et avec quelle violence elle est poussée latéralement pendant qu'elle l'absorbe.</p>
+    <table>
+      <thead>
+        <tr><th></th><th>Contrôle thermique</th><th>Contrôle de crête</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Question posée</td><td>La barre supporte-t-elle la chaleur du défaut ?</td><td>Les supports et jonctions supportent-ils l'effort ?</td></tr>
+        <tr><td>Donnée d'entrée</td><td>Courant de défaut présumé et temps d'élimination (I&sup2;t)</td><td>Première crête asymétrique (i<sub>p</sub>)</td></tr>
+        <tr><td>Expression directrice</td><td>S = (I &times; &radic;t) / k</td><td>F/L = 2 &times; 10<sup>&minus;7</sup> &times; i<sub>p</sub>&sup2; / d</td></tr>
+        <tr><td>Ce qui cède en premier</td><td>La section se recuit, la jonction se colore, l'isolation des câbles raccordés se dégrade</td><td>Les supports fissurent, les boulons de jonction fluent, les barres se rapprochent</td></tr>
+        <tr><td>Ce qui corrige</td><td>Section plus grande ou temps d'élimination plus court</td><td>Entraxe plus serré, isolateurs plus résistants, niveau de défaut plus bas</td></tr>
+      </tbody>
+    </table>
+    <p>C'est aussi pourquoi un calcul de barres ne se recopie pas depuis un calcul de câbles. Les tableaux de câbles supposent déjà une isolation, un mode de pose et une famille de dispositifs de protection. Une barre dans une armoire est un conducteur nu sur isolateurs avec une jonction tous les quelques mètres, et c'est la jonction &mdash; non la barre &mdash; qui limite le plus souvent.</p>
+
+    <h2>L'équation adiabatique</h2>
+    <p>Pour un défaut éliminé assez vite pour que la chaleur ne quitte pas le conducteur, la section minimale vaut :</p>
+    <p><strong>S = (I &times; &radic;t) / k</strong></p>
+    <p>où <em>S</em> est la section minimale en mm&sup2;, <em>I</em> le courant de défaut présumé en ampères efficaces, <em>t</em> le temps d'élimination en secondes et <em>k</em> la constante du matériau et de l'isolation en A&middot;s<sup>0,5</sup>/mm&sup2;.</p>
+    <p>C'est sur <em>k</em> que se concentrent la plupart des erreurs de tableur. Les valeurs couramment retenues pour les classes ci-dessous sont :</p>
+    <table>
+      <thead>
+        <tr><th>Conducteur</th><th>Classe d'isolation</th><th>k (A&middot;s<sup>0,5</sup>/mm&sup2;)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cuivre</td><td>PVC</td><td>115</td></tr>
+        <tr><td>Cuivre</td><td>XLPE / EPR</td><td>143</td></tr>
+        <tr><td>Aluminium</td><td>PVC</td><td>76</td></tr>
+        <tr><td>Aluminium</td><td>XLPE / EPR</td><td>94</td></tr>
+      </tbody>
+    </table>
+    <p>Vérifiez ces valeurs contre l'édition de la norme à laquelle votre conception est vérifiée avant d'émettre le calcul. Pour une barre nue dans une armoire ventilée, le milieu environnant est l'air et non l'isolation : la limite applicable est la température pour laquelle la barre et ses jonctions sont admises, pas la classe d'isolation d'un câble.</p>
+
+    <h2>Exemple chiffré : 25 kA pendant 0,1 s</h2>
+    <p>Prenons une barre en cuivre protégée par un dispositif qui élimine un défaut de 25 kA en 0,1 s, avec des connexions de classe XLPE et une conception retenant k = 143.</p>
+    <ul>
+      <li>&radic;t = &radic;0,1 = 0,316 s<sup>0,5</sup></li>
+      <li>S = (25 000 &times; 0,316) / 143 = 55,3 mm&sup2;</li>
+    </ul>
+    <p>Une barre de 60 mm&sup2; passe donc sur le papier, mais sans presque aucune marge. Deux corrections pratiques poussent généralement vers 80 mm&sup2; : le niveau de défaut réel au point d'installation est souvent supérieur à la valeur d'avant-projet, et une jonction réduit la section efficace exactement là où la température culmine.</p>
+    <p>Si le même défaut était éliminé en 1 s au lieu de 0,1 s, la section requise monterait à 175 mm&sup2; &mdash; la racine carrée de dix, pas dix fois plus. Le temps d'élimination domine le contrôle thermique bien plus que ne l'imaginent la plupart des acheteurs, et c'est pourquoi la coordination avec la protection amont fait partie de la conception des barres et non d'un exercice séparé.</p>
+
+    <h2>Le contrôle de crête : &kappa; et i<sub>p</sub></h2>
+    <p>La première crête d'un court-circuit dépasse la valeur efficace à cause du décalage continu :</p>
+    <p><strong>i<sub>p</sub> = &kappa; &times; &radic;2 &times; I<sub>k</sub>&Prime;</strong></p>
+    <p>Le facteur &kappa; suit le rapport X/R de la boucle de défaut. Une forme utilisée dans la CEI 60909 est :</p>
+    <p><strong>&kappa; = 1,02 + 0,98 &times; e<sup>&minus;3R/X</sup></strong></p>
+    <p>Pour une armoire basse tension typique avec X/R voisin de 14, &kappa; ressort autour de 1,8. Les groupes électrogènes et les longues liaisons câblées augmentent X/R : une armoire alimentée par un groupe peut donc voir un &kappa; plus élevé que le même niveau de défaut fourni par un transformateur.</p>
+    <p>Avec &kappa; = 1,8 et I<sub>k</sub>&Prime; = 25 kA :</p>
+    <ul>
+      <li>i<sub>p</sub> = 1,8 &times; 1,414 &times; 25 000 = 63,6 kA</li>
+    </ul>
+
+    <h2>Effort entre barres parallèles</h2>
+    <p>Deux barres parallèles parcourues par le même courant se repoussent avec un effort par unité de longueur :</p>
+    <p><strong>F/L = 2 &times; 10<sup>&minus;7</sup> &times; i<sub>p</sub>&sup2; / d</strong></p>
+    <p>où <em>d</em> est l'entraxe en mètres. Pour l'exemple ci-dessus à 100 mm d'entraxe :</p>
+    <ul>
+      <li>F/L = 2 &times; 10<sup>&minus;7</sup> &times; (63 600)&sup2; / 0,1 &asymp; 8 090 N/m, soit environ 8,1 kN/m</li>
+    </ul>
+    <p>Divisez l'entraxe par deux, à 50 mm, et l'effort double à 16,2 kN/m. Cette seule relation explique plus de défaillances de supports que n'importe quelle autre : les armoires sont souvent resserrées pour gagner de la place, alors que la sollicitation de court-circuit sur les supports augmente avec le carré du courant de crête et diminue avec l'entraxe. Entraxe, résistance en porte-à-faux des isolateurs et précontrainte des boulons de jonction doivent tous être vérifiés contre cette valeur.</p>
+
+    <h2>Ce qu'il faut demander au fabricant</h2>
+    <ul>
+      <li><strong>Courant admissible de courte durée (I<sub>cw</sub>) et sa durée</strong> &mdash; par exemple une valeur donnée pour 1 s. Une valeur sans durée n'est pas une caractéristique assignée.</li>
+      <li><strong>Courant de crête admissible (I<sub>pk</sub>)</strong> &mdash; la valeur qui correspond au contrôle de crête ci-dessus.</li>
+      <li><strong>Entraxe de supports retenu dans la vérification</strong> &mdash; et son éventuelle variation avec l'orientation de la barre.</li>
+      <li><strong>La norme et l'édition de vérification de l'ensemble</strong> &mdash; les ensembles basse tension sont vérifiés par conception et non essayés à chaque commande : le rapport de vérification est la preuve, pas la page de catalogue.</li>
+      <li><strong>Traitement des jonctions</strong> &mdash; revêtement, pression de contact et pâte éventuelle, car c'est là que la section est réduite.</li>
+    </ul>
+    <p>Notre <a href="/blog/iec-61439-explained">explication de la CEI 61439</a> détaille la structure de cette vérification pour les ensembles basse tension, et le <a href="/blog/short-circuit-current-calculation-guide">guide de calcul du courant de court-circuit</a> traite l'établissement du niveau de défaut en amont de tout ceci.</p>
+
+    <h2>Cinq erreurs que l'on retrouve dans les calculs réels</h2>
+    <ul>
+      <li><strong>Appliquer un <em>k</em> de câble à une barre nue.</strong> La classe d'isolation ne se transpose pas, et la limite de température des jonctions est plus basse que celle de la barre.</li>
+      <li><strong>Prendre l'I<sub>cu</sub> du disjoncteur pour le courant de défaut.</strong> La caractéristique du dispositif n'est pas le niveau de défaut présumé à cet endroit.</li>
+      <li><strong>Supposer 1 s pour tous les défauts.</strong> L'élimination réelle peut être de 0,1 s en tête d'armoire et de 5 s en amont, et la section requise varie avec la racine carrée du temps.</li>
+      <li><strong>Faire le thermique et sauter la crête.</strong> Les supports et les boulons de jonction cèdent mécaniquement bien avant que la barre ne fonde.</li>
+      <li><strong>Ignorer la jonction.</strong> La résistance de contact élève la température locale, et la jonction est l'endroit où une section réduite rencontre une concentration de contraintes.</li>
+    </ul>
+
+    <h2>Là où le calcul rejoint le produit</h2>
+    <p>La famille de barres choisie change les données d'entrée : une <a href="/products/flexible-busbar">barre omnibus souple</a> est feuilletée à partir de fines feuilles et se comporte différemment sous effort de défaut qu'une barre massive, une <a href="/products/aluminum-busbar">barre en aluminium</a> supporte un <em>k</em> plus faible et exige une section plus grande à sollicitation égale, et un tracé en <a href="/products/rigid-busbar">barre rigide</a> est supporté à intervalles fixes que la vérification doit respecter. L'échauffement est un contrôle distinct avec ses propres limites &mdash; voir le <a href="/blog/busbar-temperature-rise-guide">guide de l'échauffement des barres</a> &mdash; et la capacité de transport est traitée dans le <a href="/blog/busbar-current-carrying-capacity">guide d'ampacité</a>.</p>
+    <p>Une précaution sur le choix de matériau : l'aluminium demande environ 1,6 fois la section du cuivre à courant égal, et le <em>k</em> plus faible creuse cet écart en régime de défaut. La comparaison <a href="/blog/aluminum-vs-copper-busbar">aluminium contre cuivre</a> précise les cas où cet arbitrage reste rentable.</p>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Quelle différence entre le contrôle thermique et le contrôle de crête ?</h3>
+    <p>Le contrôle thermique utilise I carré t pour vérifier que la section supporte le défaut pendant le temps d'élimination. Le contrôle de crête utilise la première crête asymétrique pour vérifier que les supports et les jonctions résistent à l'effort électromagnétique. Une barre peut réussir l'un et échouer à l'autre.</p>
+    <h3>Quelle valeur de k retenir pour une barre en cuivre ?</h3>
+    <p>Pour du cuivre avec connexions isolées XLPE ou EPR, 143 est la valeur la plus utilisée ; pour du PVC, 115. Vérifiez-la contre l'édition de la norme à laquelle votre conception est vérifiée, car une barre nue dans l'air n'est pas limitée par une classe d'isolation de câble.</p>
+    <h3>Un niveau de défaut plus élevé impose-t-il toujours une barre plus grosse ?</h3>
+    <p>Il impose une section plus grande pour le contrôle thermique et des supports plus résistants pour le contrôle de crête, mais les deux ne varient pas de la même façon. Le courant de crête et l'effort augmentent avec le niveau de défaut, tandis que le besoin thermique augmente avec la racine carrée du temps d'élimination.</p>
+    <h3>Pourquoi l'entraxe des supports compte-t-il autant ?</h3>
+    <p>Parce que l'effort entre barres parallèles est inversement proportionnel à l'entraxe. Diviser l'entraxe par deux double l'effort sur chaque support et chaque jonction du tracé : une implantation compacte exige donc une vérification, pas un jugement visuel.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Besoin de vérifier une section de barre face à votre niveau de défaut ?</h2>
+    <p>Indiquez le courant de court-circuit présumé, le temps d'élimination du dispositif amont et les sections envisagées. Nous fabriquons des barres omnibus en cuivre et en aluminium pour armoires et packs batterie et pouvons chiffrer sur cette base.</p>
+    <a class="btn btn-primary" href="/contact">Demander un devis</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

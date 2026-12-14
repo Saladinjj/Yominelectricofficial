@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cálculo de cortocircuito en pletinas: resistencia térmica y esfuerzo de cresta | Yomin Electric</title>
+<meta name="description" content="Las dos comprobaciones que deciden si una pletina soporta un defecto: la comprobación térmica adiabática durante el tiempo de despeje y el esfuerzo electromagnético de cresta sobre soportes y uniones, con ejemplos numéricos.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/busbar-short-circuit-withstand/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Cálculo de cortocircuito en pletinas: resistencia térmica y esfuerzo de cresta",
+      "description": "Las dos comprobaciones que deciden si una pletina soporta un defecto: la comprobación térmica adiabática durante el tiempo de despeje y el esfuerzo electromagnético de cresta sobre soportes y uniones, con ejemplos numéricos.",
+      "image": "https://www.yominelectric.com/assets/images/blog/busbar-short-circuit-withstand/hero.png",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "es",
+      "author": {"@type": "Organization", "name": "YOMIN Electric Co., Ltd."},
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}
+      },
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/busbar-short-circuit-withstand-es"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre la comprobación térmica y la de cresta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La térmica usa I al cuadrado por t para confirmar que la sección soporta el defecto durante el tiempo de despeje. La de cresta usa la primera cresta asimétrica para confirmar que soportes y uniones resisten el esfuerzo electromagnético. Una pletina puede pasar una y fallar la otra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué valor de k debo usar para una pletina de cobre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para cobre con conexiones aisladas en XLPE o EPR se usa habitualmente 143; para PVC, 115. Confírmelo con la edición de la norma a la que se verifica su diseño, porque una barra desnuda al aire no está limitada por una clase de aislamiento de cable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un nivel de defecto mayor implica siempre una pletina mayor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Implica más sección para la comprobación térmica y soportes más resistentes para la de cresta, pero ambas escalan de forma distinta. La corriente de cresta y el esfuerzo crecen con el nivel de defecto, mientras que la necesidad térmica crece con la raíz cuadrada del tiempo de despeje."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué importa tanto la separación entre soportes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque el esfuerzo entre pletinas paralelas es inversamente proporcional a la separación. Reducir la separación a la mitad duplica el esfuerzo en cada soporte y cada unión del trazado, y por eso las implantaciones compactas exigen una comprobación y no un juicio visual."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Ingeniería de pletinas</span></div>
+    <span class="bh-tag">Guías técnicas</span>
+    <h1 class="bh-title">Cálculo de cortocircuito en pletinas: resistencia térmica y esfuerzo de cresta</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>14 de diciembre de 2026</span>
+      <span class="divider"></span>
+      <span>11 min de lectura</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/busbar-short-circuit-withstand/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/busbar-short-circuit-withstand/hero.png" alt="Pletinas de cobre sobre aisladores en un cuadro de baja tensión con uniones atornilladas" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>El cálculo de cortocircuito de una pletina son dos comprobaciones, no una: una comprobación térmica adiabática que confirma que la sección soporta la corriente de defecto durante todo el tiempo de despeje, y una comprobación de cresta que confirma que soportes y uniones resisten el esfuerzo electromagnético del primer ciclo.</strong> Una pletina que pasa la térmica y falla la de cresta arranca sus soportes; una que pasa la de cresta y falla la térmica se recuece, se decolora y pierde sección en la unión. Ambas cifras deben figurar antes de liberar un plano de pletinas.</p>
+
+    <h2>Por qué cada comprobación usa datos distintos</h2>
+    <p>La comprobación térmica usa <em>I&sup2;t</em> &mdash; la corriente de defecto presunta y el tiempo que tarda la protección en despejarla. La de cresta usa la primera cresta asimétrica, fijada por el nivel de defecto y por la relación X/R en el punto de instalación. Responden a preguntas diferentes: cuánto calor absorbe la pletina y con qué violencia se ve empujada lateralmente mientras lo absorbe.</p>
+    <table>
+      <thead>
+        <tr><th></th><th>Comprobación térmica</th><th>Comprobación de cresta</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pregunta que responde</td><td>¿Soporta la pletina el calor del defecto?</td><td>¿Soportan soportes y uniones el esfuerzo?</td></tr>
+        <tr><td>Dato de entrada</td><td>Corriente de defecto presunta y tiempo de despeje (I&sup2;t)</td><td>Primera cresta asimétrica (i<sub>p</sub>)</td></tr>
+        <tr><td>Expresión que manda</td><td>S = (I &times; &radic;t) / k</td><td>F/L = 2 &times; 10<sup>&minus;7</sup> &times; i<sub>p</sub>&sup2; / d</td></tr>
+        <tr><td>Qué falla primero</td><td>La sección se recuece, la unión se decolora, el aislamiento de los cables conectados se degrada</td><td>Los soportes se fisuran, los tornillos de unión fluyen, las pletinas se acercan</td></tr>
+        <tr><td>Qué lo corrige</td><td>Más sección o menos tiempo de despeje</td><td>Menos separación entre soportes, aisladores más resistentes, menor nivel de defecto</td></tr>
+      </tbody>
+    </table>
+    <p>Por eso un cálculo de pletinas no se copia de un cálculo de cables. Las tablas de cables ya suponen un aislamiento, un método de instalación y una familia de dispositivos de protección. Una pletina en un cuadro es un conductor desnudo sobre aisladores con una unión cada pocos metros, y la unión &mdash; no la barra &mdash; suele ser la parte limitante.</p>
+
+    <h2>La ecuación adiabática</h2>
+    <p>Para un defecto despejado lo bastante rápido como para que el calor no salga del conductor, la sección mínima es:</p>
+    <p><strong>S = (I &times; &radic;t) / k</strong></p>
+    <p>donde <em>S</em> es la sección mínima en mm&sup2;, <em>I</em> la corriente de defecto presunta en amperios eficaces, <em>t</em> el tiempo de despeje en segundos y <em>k</em> la constante de material y aislamiento en A&middot;s<sup>0,5</sup>/mm&sup2;.</p>
+    <p>En <em>k</em> se concentran casi todos los errores de hoja de cálculo. Los valores que se usan habitualmente para las clases siguientes son:</p>
+    <table>
+      <thead>
+        <tr><th>Conductor</th><th>Clase de aislamiento</th><th>k (A&middot;s<sup>0,5</sup>/mm&sup2;)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cobre</td><td>PVC</td><td>115</td></tr>
+        <tr><td>Cobre</td><td>XLPE / EPR</td><td>143</td></tr>
+        <tr><td>Aluminio</td><td>PVC</td><td>76</td></tr>
+        <tr><td>Aluminio</td><td>XLPE / EPR</td><td>94</td></tr>
+      </tbody>
+    </table>
+    <p>Confirme estas cifras con la edición de la norma a la que se verifica su diseño antes de emitir el cálculo. En una barra desnuda dentro de un cuadro ventilado el medio es aire y no aislamiento: el límite aplicable es la temperatura para la que están admitidas la barra y sus uniones, no la clase de aislamiento de un cable.</p>
+
+    <h2>Ejemplo numérico: 25 kA durante 0,1 s</h2>
+    <p>Tomemos una pletina de cobre protegida por un dispositivo que despeja un defecto de 25 kA en 0,1 s, con conexiones de clase XLPE y un diseño que usa k = 143.</p>
+    <ul>
+      <li>&radic;t = &radic;0,1 = 0,316 s<sup>0,5</sup></li>
+      <li>S = (25 000 &times; 0,316) / 143 = 55,3 mm&sup2;</li>
+    </ul>
+    <p>Una pletina de 60 mm&sup2; pasa sobre el papel, pero sin apenas margen. Dos correcciones prácticas suelen llevar la elección a 80 mm&sup2;: el nivel de defecto real en el punto de instalación suele ser mayor que el valor de anteproyecto, y una unión reduce la sección efectiva justo donde la temperatura alcanza su máximo.</p>
+    <p>Si el mismo defecto se despejara en 1 s en lugar de 0,1 s, la sección necesaria subiría a 175 mm&sup2; &mdash; la raíz cuadrada de diez, no diez veces más. El tiempo de despeje domina la comprobación térmica mucho más de lo que esperan la mayoría de los compradores, y por eso la coordinación con la protección aguas arriba forma parte del diseño de la pletina y no es un ejercicio aparte.</p>
+
+    <h2>La comprobación de cresta: &kappa; e i<sub>p</sub></h2>
+    <p>La primera cresta de un cortocircuito supera el valor eficaz por el desplazamiento de continua:</p>
+    <p><strong>i<sub>p</sub> = &kappa; &times; &radic;2 &times; I<sub>k</sub>&Prime;</strong></p>
+    <p>El factor &kappa; sigue la relación X/R del bucle de defecto. Una forma empleada en IEC 60909 es:</p>
+    <p><strong>&kappa; = 1,02 + 0,98 &times; e<sup>&minus;3R/X</sup></strong></p>
+    <p>Para un cuadro de baja tensión típico con X/R cercano a 14, &kappa; sale alrededor de 1,8. Los generadores y los tendidos de cable largos elevan X/R, así que un cuadro alimentado por generador puede ver un &kappa; mayor que el mismo nivel de defecto desde transformador.</p>
+    <p>Con &kappa; = 1,8 e I<sub>k</sub>&Prime; = 25 kA:</p>
+    <ul>
+      <li>i<sub>p</sub> = 1,8 &times; 1,414 &times; 25 000 = 63,6 kA</li>
+    </ul>
+
+    <h2>Esfuerzo entre pletinas paralelas</h2>
+    <p>Dos pletinas paralelas recorridas por la misma corriente se repelen con un esfuerzo por unidad de longitud:</p>
+    <p><strong>F/L = 2 &times; 10<sup>&minus;7</sup> &times; i<sub>p</sub>&sup2; / d</strong></p>
+    <p>donde <em>d</em> es la separación entre centros en metros. Para el ejemplo anterior a 100 mm:</p>
+    <ul>
+      <li>F/L = 2 &times; 10<sup>&minus;7</sup> &times; (63 600)&sup2; / 0,1 &asymp; 8 090 N/m, es decir unos 8,1 kN/m</li>
+    </ul>
+    <p>Reduzca la separación a la mitad, 50 mm, y el esfuerzo se duplica hasta 16,2 kN/m. Esta sola relación explica más fallos de soporte que ninguna otra: los cuadros suelen compactarse para ahorrar espacio, mientras que la solicitación de cortocircuito sobre los soportes crece con el cuadrado de la corriente de cresta y disminuye con la separación. Separación, resistencia en voladizo de los aisladores y pretensado de los tornillos de unión deben comprobarse contra esa cifra.</p>
+
+    <h2>Qué pedir al fabricante</h2>
+    <ul>
+      <li><strong>Corriente admisible de corta duración (I<sub>cw</sub>) y su duración</strong> &mdash; por ejemplo un valor declarado para 1 s. Una cifra sin duración no es una característica asignada.</li>
+      <li><strong>Corriente admisible de cresta (I<sub>pk</sub>)</strong> &mdash; el valor que empareja con la comprobación de cresta anterior.</li>
+      <li><strong>Separación de soportes empleada en la verificación</strong> &mdash; y si cambia con la orientación de la barra.</li>
+      <li><strong>La norma y edición con la que se verificó el conjunto</strong> &mdash; los conjuntos de baja tensión se verifican por diseño y no se ensayan por pedido: el informe de verificación es la prueba, no la página de catálogo.</li>
+      <li><strong>Tratamiento de las uniones</strong> &mdash; recubrimiento, presión de contacto y pasta si procede, porque ahí se reduce la sección.</li>
+    </ul>
+    <p>Nuestra <a href="/blog/iec-61439-explained">explicación de IEC 61439</a> detalla cómo se estructura esa verificación en conjuntos de baja tensión, y la <a href="/blog/short-circuit-current-calculation-guide">guía de cálculo de corriente de cortocircuito</a> cubre cómo se establece el nivel de defecto antes de aplicar todo esto.</p>
+
+    <h2>Cinco errores que aparecen en cálculos reales</h2>
+    <ul>
+      <li><strong>Aplicar una <em>k</em> de cable a una barra desnuda.</strong> La clase de aislamiento no se traslada, y el límite de temperatura de las uniones es más bajo que el de la barra.</li>
+      <li><strong>Tomar la I<sub>cu</sub> del interruptor como corriente de defecto.</strong> La característica del dispositivo no es el nivel de defecto presunto en ese punto.</li>
+      <li><strong>Suponer 1 s para todos los defectos.</strong> El despeje real puede ser 0,1 s en cabecera y 5 s aguas arriba, y la sección requerida varía con la raíz cuadrada del tiempo.</li>
+      <li><strong>Hacer la térmica y saltarse la cresta.</strong> Soportes y tornillos de unión fallan mecánicamente mucho antes de que la barra se funda.</li>
+      <li><strong>Ignorar la unión.</strong> La resistencia de contacto eleva la temperatura local, y la unión es donde una sección reducida se encuentra con una concentración de tensiones.</li>
+    </ul>
+
+    <h2>Donde el cálculo se encuentra con el producto</h2>
+    <p>La familia de pletina elegida cambia los datos de entrada: una <a href="/products/flexible-busbar">pletina flexible</a> se lamina con finas láminas y se comporta de forma distinta bajo esfuerzo de defecto que una barra maciza, una <a href="/products/aluminum-busbar">pletina de aluminio</a> soporta una <em>k</em> menor y exige más sección para el mismo servicio, y un trazado de <a href="/products/rigid-busbar">pletina rígida</a> se soporta a intervalos fijos que la verificación debe respetar. La elevación de temperatura es una comprobación distinta con sus propios límites &mdash; véase la <a href="/blog/busbar-temperature-rise-guide">guía de elevación de temperatura</a> &mdash; y la capacidad de transporte se trata en la <a href="/blog/busbar-current-carrying-capacity">guía de ampacidad</a>.</p>
+    <p>Una advertencia sobre el material: el aluminio necesita alrededor de 1,6 veces la sección del cobre para la misma corriente, y la <em>k</em> más baja amplía esa diferencia en régimen de defecto. La comparación <a href="/blog/aluminum-vs-copper-busbar">aluminio frente a cobre</a> expone en qué casos ese equilibrio sigue compensando.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Qué diferencia hay entre la comprobación térmica y la de cresta?</h3>
+    <p>La térmica usa I al cuadrado por t para confirmar que la sección soporta el defecto durante el tiempo de despeje. La de cresta usa la primera cresta asimétrica para confirmar que soportes y uniones resisten el esfuerzo electromagnético. Una pletina puede pasar una y fallar la otra.</p>
+    <h3>¿Qué valor de k debo usar para una pletina de cobre?</h3>
+    <p>Para cobre con conexiones aisladas en XLPE o EPR se usa habitualmente 143; para PVC, 115. Confírmelo con la edición de la norma a la que se verifica su diseño, porque una barra desnuda al aire no está limitada por una clase de aislamiento de cable.</p>
+    <h3>¿Un nivel de defecto mayor implica siempre una pletina mayor?</h3>
+    <p>Implica más sección para la comprobación térmica y soportes más resistentes para la de cresta, pero ambas escalan de forma distinta. La corriente de cresta y el esfuerzo crecen con el nivel de defecto, mientras que la necesidad térmica crece con la raíz cuadrada del tiempo de despeje.</p>
+    <h3>¿Por qué importa tanto la separación entre soportes?</h3>
+    <p>Porque el esfuerzo entre pletinas paralelas es inversamente proporcional a la separación. Reducir la separación a la mitad duplica el esfuerzo en cada soporte y cada unión del trazado, y por eso las implantaciones compactas exigen una comprobación y no un juicio visual.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>¿Necesita comprobar una sección de pletina frente a su nivel de defecto?</h2>
+    <p>Envíe la corriente de cortocircuito presunta, el tiempo de despeje del dispositivo aguas arriba y las secciones que está considerando. Fabricamos pletinas de cobre y aluminio para cuadros y paquetes de baterías y podemos cotizar sobre esa base.</p>
+    <a class="btn btn-primary" href="/contact">Solicitar cotización</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>

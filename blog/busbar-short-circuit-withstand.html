@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busbar Short Circuit Calculation: Thermal Withstand and Peak Force | Yomin Electric</title>
+<meta name="description" content="How to run the two checks that decide whether a busbar survives a fault: the adiabatic thermal check for the clearing time and the peak electromagnetic force on supports and joints, with worked figures.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/busbar-short-circuit-withstand/card.png">
+<link rel="canonical" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/busbar-short-circuit-withstand">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Busbar Short Circuit Calculation: Thermal Withstand and Peak Force",
+      "description": "How to run the two checks that decide whether a busbar survives a fault: the adiabatic thermal check for the clearing time and the peak electromagnetic force on supports and joints, with worked figures.",
+      "image": "https://www.yominelectric.com/assets/images/blog/busbar-short-circuit-withstand/hero.png",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "YOMIN Electric Co., Ltd."},
+      "publisher": {
+        "@type": "Organization",
+        "name": "YOMIN Electric Co., Ltd.",
+        "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}
+      },
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/busbar-short-circuit-withstand"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between the thermal and the peak check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The thermal check uses I squared t to confirm the bar section survives the fault for the clearing time. The peak check uses the first asymmetrical peak current to confirm the supports and joints survive the electromagnetic force. A bar can pass one and fail the other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which k value should I use for a copper busbar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For copper with XLPE or EPR insulated connections, 143 is the value most often used; for PVC, 115. Confirm it against the edition of the standard your design is verified to, because a bare bar in air is not limited by a cable insulation class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a higher fault level always mean a bigger bar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means a bigger section for the thermal check and stronger supports for the peak check, but the two scale differently. Peak current and force rise with the fault level, while the thermal requirement rises with the square root of the clearing time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does support spacing matter so much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the force between parallel bars is inversely proportional to the spacing. Halving the spacing doubles the force on every support and joint in the run, which is why compact layouts need a support check rather than a visual judgement."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main>
+
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &middot; <a href="/blog">Blog</a> &middot; <span>Busbar Engineering</span></div>
+    <span class="bh-tag">Technical Guides</span>
+    <h1 class="bh-title">Busbar Short Circuit Calculation: Thermal Withstand and Peak Force</h1>
+    <div class="bh-meta">
+      <div class="avatar">ET</div>
+      <strong style="color:var(--tx)">ET Engineering Team</strong>
+      <span class="divider"></span>
+      <span>December 14, 2026</span>
+      <span class="divider"></span>
+      <span>11 min read</span>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <picture>
+      <source srcset="/assets/images/blog/busbar-short-circuit-withstand/hero.webp" type="image/webp">
+      <img class="hero-img" src="/assets/images/blog/busbar-short-circuit-withstand/hero.png" alt="Copper busbar run on insulators inside a low-voltage switchboard with bolted joints" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720">
+    </picture>
+
+    <p><strong>A busbar short circuit calculation is two checks, not one: an adiabatic thermal check that the bar section survives the fault current for the whole clearing time, and a peak check that the supports and joints survive the first-cycle electromagnetic force.</strong> A bar that passes the thermal check and fails the peak check tears its supports loose; a bar that passes the peak check and fails the thermal check anneals, discolours and loses section at the joint. Both numbers have to be shown before a busbar drawing is released.</p>
+
+    <h2>Why the two checks use different inputs</h2>
+    <p>The thermal check uses <em>I&sup2;t</em> &mdash; the prospective fault current and how long the protection takes to clear it. The peak check uses the first asymmetrical peak, which is set by the fault level and by the X/R ratio at the point of installation. They answer different questions: how much heat the bar absorbs, and how hard the bar is pushed sideways while it absorbs it.</p>
+    <table>
+      <thead>
+        <tr><th></th><th>Thermal check</th><th>Peak check</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Question answered</td><td>Does the bar survive the heat of the fault?</td><td>Do the supports and joints survive the force?</td></tr>
+        <tr><td>Input</td><td>Prospective fault current and clearing time (I&sup2;t)</td><td>First asymmetrical peak current (i<sub>p</sub>)</td></tr>
+        <tr><td>Governing expression</td><td>S = (I &times; &radic;t) / k</td><td>F/L = 2 &times; 10<sup>&minus;7</sup> &times; i<sub>p</sub>&sup2; / d</td></tr>
+        <tr><td>What fails first</td><td>Section anneals, joint discolours, insulation on connected cables degrades</td><td>Supports crack, joint bolts yield, bars bend into each other</td></tr>
+        <tr><td>What fixes a failure</td><td>Larger section or shorter clearing time</td><td>Closer support spacing, stronger insulators, lower fault level</td></tr>
+      </tbody>
+    </table>
+    <p>This is also why a busbar calculation cannot be copied from a cable calculation. Cable tables already assume a specific insulation, a specific installation method and a specific protective device family. A busbar in a panel is a bare conductor on insulators with a joint every few metres, and the joint &mdash; not the bar &mdash; is usually the limiting part.</p>
+
+    <h2>The adiabatic equation</h2>
+    <p>For a fault cleared fast enough that heat does not leave the conductor, the minimum section is:</p>
+    <p><strong>S = (I &times; &radic;t) / k</strong></p>
+    <p>where <em>S</em> is the minimum cross-section in mm&sup2;, <em>I</em> is the prospective fault current in amperes (rms), <em>t</em> is the clearing time in seconds, and <em>k</em> is the material and insulation constant in A&middot;s<sup>0.5</sup>/mm&sup2;.</p>
+    <p>The constant <em>k</em> is where most spreadsheet errors happen. Values commonly used for the conductor and insulation classes below are:</p>
+    <table>
+      <thead>
+        <tr><th>Conductor</th><th>Insulation class</th><th>k (A&middot;s<sup>0.5</sup>/mm&sup2;)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Copper</td><td>PVC</td><td>115</td></tr>
+        <tr><td>Copper</td><td>XLPE / EPR</td><td>143</td></tr>
+        <tr><td>Aluminium</td><td>PVC</td><td>76</td></tr>
+        <tr><td>Aluminium</td><td>XLPE / EPR</td><td>94</td></tr>
+      </tbody>
+    </table>
+    <p>Confirm the figures against the edition of the standard your design is verified to before issuing the calculation. For a bare bar in a ventilated panel the surrounding medium is air rather than insulation, and the applicable limit is the temperature the bar and its joints are rated for, not the cable insulation class.</p>
+
+    <h2>Worked example: 25 kA for 0.1 s</h2>
+    <p>Take a copper bar protected by a device that clears a 25 kA fault in 0.1 s, with XLPE-rated insulation on the connected cables and a design that uses k = 143.</p>
+    <ul>
+      <li>&radic;t = &radic;0.1 = 0.316 s<sup>0.5</sup></li>
+      <li>S = (25 000 &times; 0.316) / 143 = 55.3 mm&sup2;</li>
+    </ul>
+    <p>A 60 mm&sup2; bar therefore passes on paper, but with almost no margin. Two practical corrections usually push the choice to 80 mm&sup2;: the fault level at the actual point of installation is often higher than the study value used at concept stage, and a joint reduces the effective section at exactly the location where the temperature peaks.</p>
+    <p>If the same fault were cleared in 1 s instead of 0.1 s, the required section would rise to 175 mm&sup2; &mdash; the square root of ten, not ten times. Clearing time dominates the thermal check far more than most buyers expect, which is why coordination with the upstream protection is part of the busbar design and not a separate exercise.</p>
+
+    <h2>The peak check: &kappa; and i<sub>p</sub></h2>
+    <p>The first peak of a short circuit is larger than the rms value because of the DC offset:</p>
+    <p><strong>i<sub>p</sub> = &kappa; &times; &radic;2 &times; I<sub>k</sub>&Prime;</strong></p>
+    <p>The factor &kappa; follows the X/R ratio of the fault loop. A form used in IEC 60909 is:</p>
+    <p><strong>&kappa; = 1.02 + 0.98 &times; e<sup>&minus;3R/X</sup></strong></p>
+    <p>For a typical low-voltage board with X/R around 14, &kappa; comes out near 1.8. Generators and long cable runs raise X/R, so a board fed from a generator can see a higher &kappa; than the same fault level from a transformer.</p>
+    <p>With &kappa; = 1.8 and I<sub>k</sub>&Prime; = 25 kA:</p>
+    <ul>
+      <li>i<sub>p</sub> = 1.8 &times; 1.414 &times; 25 000 = 63.6 kA</li>
+    </ul>
+
+    <h2>Force between parallel bars</h2>
+    <p>Two parallel bars carrying the same current repel each other with a force per unit length:</p>
+    <p><strong>F/L = 2 &times; 10<sup>&minus;7</sup> &times; i<sub>p</sub>&sup2; / d</strong></p>
+    <p>where <em>d</em> is the centre-to-centre spacing in metres. For the example above at 100 mm spacing:</p>
+    <ul>
+      <li>F/L = 2 &times; 10<sup>&minus;7</sup> &times; (63 600)&sup2; / 0.1 &asymp; 8 090 N/m, or about 8.1 kN/m</li>
+    </ul>
+    <p>Halve the spacing to 50 mm and the force doubles to 16.2 kN/m. That single relationship explains more support failures than any other: panels are often built tighter to save space, and the short-circuit duty on the supports rises with the square of the peak current and inversely with spacing. Support spacing, insulator cantilever strength and the joint bolt preload all have to be checked against that figure.</p>
+
+    <h2>What to ask the manufacturer for</h2>
+    <ul>
+      <li><strong>Rated short-time withstand current (I<sub>cw</sub>) and its duration</strong> &mdash; for example a value quoted for 1 s. A figure without a duration is not a rating.</li>
+      <li><strong>Rated peak withstand current (I<sub>pk</sub>)</strong> &mdash; the value that pairs with the peak check above.</li>
+      <li><strong>Support spacing used in the verification</strong> &mdash; and whether it changes with the bar orientation.</li>
+      <li><strong>The standard and edition the assembly was verified to</strong> &mdash; low-voltage assemblies are design-verified rather than tested per order, so the verification report is the evidence, not the catalogue page.</li>
+      <li><strong>Joint treatment</strong> &mdash; plating, contact pressure and any joint compound, because the joint is where the section is reduced.</li>
+    </ul>
+    <p>Our <a href="/blog/iec-61439-explained">IEC 61439 explainer</a> covers how that verification is structured for low-voltage assemblies, and the <a href="/blog/short-circuit-current-calculation-guide">short circuit current calculation guide</a> covers how the fault level itself is established before any of this applies.</p>
+
+    <h2>Five mistakes that show up in real calculations</h2>
+    <ul>
+      <li><strong>Using a cable <em>k</em> on a bare bar.</strong> The insulation class does not transfer, and the joint temperature limit is lower than the bar limit.</li>
+      <li><strong>Using the breaker's I<sub>cu</sub> as the fault current.</strong> The device rating is not the prospective fault level at that point.</li>
+      <li><strong>Assuming 1 s for every fault.</strong> Actual clearing may be 0.1 s at the main board and 5 s upstream, and the section requirement scales with the square root of time.</li>
+      <li><strong>Checking thermal and skipping peak.</strong> The supports and the joint bolts fail mechanically long before the bar melts.</li>
+      <li><strong>Ignoring the joint.</strong> Contact resistance raises local temperature, and the joint is where a reduced section meets a stress concentration.</li>
+    </ul>
+
+    <h2>Where the calculation meets the product</h2>
+    <p>The bar family you specify changes the inputs: a <a href="/products/flexible-busbar">flexible busbar</a> is laminated from thin foils and behaves differently under fault force than a solid bar, an <a href="/products/aluminum-busbar">aluminium busbar</a> carries a lower <em>k</em> and needs a larger section for the same duty, and a <a href="/products/rigid-busbar">rigid busbar</a> run is supported at fixed intervals that the verification has to match. Temperature rise is a separate check with its own limits &mdash; see the <a href="/blog/busbar-temperature-rise-guide">busbar temperature rise guide</a> &mdash; and current carrying capacity is covered in the <a href="/blog/busbar-current-carrying-capacity">ampacity guide</a>.</p>
+    <p>One caution on material choice: aluminium needs roughly 1.6 times the copper section for the same current, and the lower <em>k</em> widens that gap under fault. The comparison in <a href="/blog/aluminum-vs-copper-busbar">aluminium versus copper busbar</a> sets out where that trade still pays.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>What is the difference between the thermal and the peak check?</h3>
+    <p>The thermal check uses I&sup2;t to confirm the bar section survives the fault for the clearing time. The peak check uses the first asymmetrical peak current to confirm the supports and joints survive the electromagnetic force. A bar can pass one and fail the other.</p>
+    <h3>Which k value should I use for a copper busbar?</h3>
+    <p>For copper with XLPE or EPR insulated connections, 143 is the value most often used; for PVC, 115. Confirm it against the edition of the standard your design is verified to, because a bare bar in air is not limited by a cable insulation class.</p>
+    <h3>Does a higher fault level always mean a bigger bar?</h3>
+    <p>It means a bigger section for the thermal check and stronger supports for the peak check, but the two scale differently. Peak current and force rise with the fault level, while the thermal requirement rises with the square root of the clearing time.</p>
+    <h3>Why does support spacing matter so much?</h3>
+    <p>Because the force between parallel bars is inversely proportional to the spacing. Halving the spacing doubles the force on every support and joint in the run, which is why compact layouts need a support check rather than a visual judgement.</p>
+  </section>
+
+  <section class="cta-section">
+    <h2>Need a busbar section checked against your fault level?</h2>
+    <p>Send the prospective fault current, the clearing time of the upstream device and the bar sizes you are considering. We manufacture copper and aluminium busbar for panel and battery duty and can quote against that duty.</p>
+    <a class="btn btn-primary" href="/contact">Request a quote</a>
+    <a class="btn btn-secondary" href="https://wa.me/8619016543301" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmqt"><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; ENERGY METERING &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; SMART METERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; CURRENT TRANSFORMERS &#183;</span><span class="fmqi">YOMIN ELECTRIC</span><span class="fmqi a">&#183; POWER QUALITY &#183;</span></div></div>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div class="flogo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:38px;width:auto;object-fit:contain" loading="lazy" width="2012" height="2011"></div>
+      <p data-i18n="ft_ab">Zhejiang Yomin Electric Co., Ltd. &#8212; Precision energy metering solutions trusted by power utilities and industries in over 95 countries for 30 years.</p>
+      <div class="fci">&#128205; Qiaoqian Industry Area, Liushi Town, Yueqing City, Zhejiang, China &nbsp;|&nbsp; Hangzhou Office, Zhejiang, China</div>
+      <div class="fci"><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:none">&#128506;&#65039; View on Google Maps</a> &#8212; Hong Kong Office</div>
+      <div class="fci">&#128222; <a href="https://wa.me/8619016543301">+86 190 1654 3301</a></div>
+      <div class="fci">&#9993;&#65039; <a href="/contact">salah.eddine@cnyomin.com</a></div>
+    </div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_pr">Products</span><ul><li><a href="/products/screw-machine">Screw Machines</a></li><li><a href="/products/energy-meter">DIN Rail Energy Meter</a></li><li><a href="/products/energy-meter">Smart Meter</a></li><li><a href="/products/energy-meter">Prepaid Meters</a></li><li><a href="/products/current-transformer">Current Transformers</a></li><li><a href="/products/energy-meter">RS485 Meters</a></li><li><a href="/products/other">Data Concentrators</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_co">Company</span><ul><li><a href="/about">About Yomin</a></li><li><a href="/blog">Blog</a></li><li><a href="/process">Our Process</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/about#certifications">Certifications</a></li><li><a href="/about#factory">Workshop</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl">Support</span><ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/shipping-policy">Shipping Policy</a></li><li><a href="/return-policy">Return Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li></ul></div>
+    <div class="fcol"><span class="fcol-ttl" data-i18n="ft_cn">Contact</span><ul><li><a href="/contact">Get a Quote</a></li><li><a href="/contact">Email Sales</a></li><li><a href="https://yomin.en.alibaba.com/">Alibaba Store</a></li><li><a href="/contact">Contact Form</a></li><li><a href="https://maps.app.goo.gl/jguiQDVxNwG8RQWEA" target="_blank" rel="noopener">&#128205; View on Google Maps</a></li></ul></div>
+  </div>
+  <div class="fbot" style="justify-content:center;text-align:center;flex-direction:column;gap:6px"><p data-i18n="ft_cp">&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p><p>IEC 62053 &#183; IEC 61036 &#183; ANSI C12 &#183; CE &#183; RoHS</p></div>
+<div google-add-preferred-source-btn data-theme="dark"></div>
+<div><a href="https://businessfirms.co/company/zhejiang-yomin-electric" target="_blank"><img height="220" width="200" alt="company widget" src="https://businessfirms.co/images/bfirms-certified.png"  loading="lazy" decoding="async"></a></div>
+</footer>
+
+<script defer src="/assets/js/main.js"></script>
+<script defer src="/assets/js/i18n-es.js"></script>
+</body>
+</html>
