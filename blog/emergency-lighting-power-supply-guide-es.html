@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>Guía de fuentes de alimentación de iluminación de emergencia: selección de EPS vs UPS | Yomin Electric</title>
+<meta name="description" content="Guía técnica para ingenieros sobre fuentes de alimentación para iluminación de emergencia: armarios inversores EPS centralizados, dimensionamiento LiFePO4 vs VRLA, tiempos de conmutación y normativas EN 50171 y NFPA 101.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Guía de fuentes de alimentación de iluminación de emergencia: selección de EPS vs UPS | Yomin Electric">
+<meta property="og:description" content="Guía técnica para ingenieros sobre fuentes de alimentación para iluminación de emergencia: armarios inversores EPS centralizados, dimensionamiento LiFePO4 vs VRLA, tiempos de conmutación y normativas EN 50171 y NFPA 101.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/emergency-lighting-power-supply-guide/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-es">
+<link rel="canonical" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Guía de fuentes de alimentación de iluminación de emergencia: selección de EPS vs UPS",
+      "description": "Guía técnica para ingenieros sobre fuentes de alimentación para iluminación de emergencia: armarios inversores EPS centralizados, dimensionamiento LiFePO4 vs VRLA, tiempos de conmutación y normativas EN 50171 y NFPA 101.",
+      "image": "https://www.yominelectric.com/assets/images/blog/emergency-lighting-power-supply-guide/hero.png",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-es"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.yominelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.yominelectric.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guía de alimentación de iluminación de emergencia",
+          "item": "https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-es"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia principal entre un EPS centralizado y un UPS informático para iluminación de emergencia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una fuente de alimentación de emergencia (EPS, Emergency Power Supply) está diseñada y certificada bajo la norma EN 50171 para alimentar cargas de seguridad vital como luminarias LED y señalización de escape. A diferencia de un UPS informático en línea diseñado para servidores, el EPS opera en modo de reserva pasiva fuera de línea con alta eficiencia (>98 %), soporta altas corrientes de irrupción capacitivas de los drivers LED (120 % continuo, 150 % durante 1 minuto) y cuenta con aislamiento galvánico de grado industrial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tiempo de autonomía debe mantener una fuente de iluminación de emergencia durante un corte de red?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El tiempo mínimo exigido varía según la legislación local: el Código de Seguridad Humana NFPA 101 y UL 924 en América exigen un mínimo de 90 minutos ininterrumpidos. En Europa y Reino Unido, la norma BS 5266-1 y la EN 50172 exigen 180 minutos (3 horas) para edificios con ocupación nocturna o pública con reingreso inmediato, y 60 minutos para edificios evacuados sin reingreso inmediato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué el Fosfato de Hierro y Litio (LiFePO4) está sustituyendo al plomo-ácido VRLA en los armarios EPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las baterías LiFePO4 ofrecen entre 3.000 y 5.000 ciclos de descarga frente a los 300 a 500 ciclos de las baterías VRLA/AGM, extendiendo la vida útil de 3-5 años a más de 10-15 años. Además, reducen el peso y la huella física en un 60 %, toleran temperaturas de -15 °C a +50 °C y se recargan en menos de 4 horas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el tiempo máximo permitido de transferencia a la alimentación de emergencia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De acuerdo con las normas IEC 60598-2-22 y EN 1838, el sistema debe suministrar el 50 % del nivel de iluminación en menos de 5 segundos y el 100 % en menos de 60 segundos tras el corte de red. En áreas de tareas de alto riesgo, se exige una transferencia ultra rápida de 0,25 a 0,5 segundos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula la potencia requerida en kVA para un armario EPS de iluminación LED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se suma la potencia activa en vatios de todas las luminarias y balizas de emergencia, se divide entre el factor de potencia de los drivers (típicamente 0,90 a 0,95) y se multiplica por un factor de seguridad de 1,20 a 1,25 para soportar las corrientes de arranque iniciales."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Inicio</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Productos <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Soluciones</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Proceso</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">Nosotros</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contacto</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: ES">
+        <span id="lf"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span><span id="lc">ES</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt act" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Cotizar</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb">
+      <a href="/">Inicio</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Guía alimentación iluminación de emergencia</span>
+    </div>
+    <h1>Guía de fuentes de alimentación de iluminación de emergencia: selección de EPS vs UPS</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div>
+        <strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-16">16 de diciembre de 2026</time> &bull; <span>12 min de lectura</span> &bull; <span>Guía técnica de ingeniería</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/emergency-lighting-power-supply-guide/hero.webp" alt="Armario inversor centralizado de iluminación de emergencia EPS Yomin" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">
+      Una <strong>fuente de alimentación de iluminación de emergencia</strong> (frecuentemente denominada armario EPS o sistema de alimentación centralizada bajo EN 50171) es un equipo eléctrico industrial diseñado para garantizar la continuidad del alumbrado de evacuación, antipánico y zonas de alto riesgo cuando se interrumpe el suministro eléctrico de red. Cumplir con los códigos de seguridad humana NFPA 101, BS 5266-1 y EN 50172 es un mandato legal para proteger vidas. Los ingenieros proyectistas deben elegir entre luminarias autónomas descentralizadas, SAIs/UPS informáticos o armarios inversores EPS centralizados. Esta guía técnica analiza las topologías de potencia, el dimensionamiento de cargas, la tecnología de baterías LiFePO4 frente a VRLA y los estándares internacionales.
+    </p>
+
+    <h2>1. Topologías de potencia: EPS centralizado frente a luminarias autónomas y UPS</h2>
+    <p>
+      La ingeniería eléctrica moderna contempla tres soluciones para la alimentación de emergencia:
+    </p>
+    <ul>
+      <li><strong>Sistema centralizado EPS (EN 50171 / NFPA 111):</strong> Integra el inversor estático, el cargador industrial y el banco de baterías dentro de un cuadro general ubicado en una sala técnica protegida contra incendios. Las luminarias convencionales alimentadas por circuitos resistentes al fuego actúan como luces de emergencia. El mantenimiento y las pruebas periódicas se realizan en un único punto accesible.</li>
+      <li><strong>Luminarias autónomas con batería individual (IEC 60598-2-22):</strong> Cada equipo o señal de salida incorpora una batería interna (NiCd o litio). Aunque reduce la inversión inicial en instalaciones pequeñas, mantener y sustituir cientos de baterías dispersas en altura genera un costo de mano de obra continuo muy elevado.</li>
+      <li><strong>Sistemas SAI / UPS informáticos estándar:</strong> Diseñados para centros de datos en doble conversión continua, los UPS convencionales generan pérdidas térmicas elevadas y suelen dispararse ante la corriente de irrupción capacitiva producida por el encendido simultáneo de drivers LED.</li>
+    </ul>
+
+    <h2>2. Comparativa técnica de sistemas de alimentación de seguridad</h2>
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Parámetro de diseño</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Armario EPS centralizado (Yomin KR/CYS)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Luminarias autónomas individuales</th>
+            <th style="padding:12px;border:1px solid var(--bd)">UPS / SAI informático On-Line</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Norma aplicable</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">EN 50171, NFPA 111, GB 51309</td>
+            <td style="padding:10px;border:1px solid var(--bd)">IEC 60598-2-22, UL 924</td>
+            <td style="padding:10px;border:1px solid var(--bd)">IEC 62040-3</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Modo de funcionamiento</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Reserva pasiva fuera de línea (&gt;98 % eficiencia)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Carga de flotación constante</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Doble conversión continua (88&ndash;93 %)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Capacidad de sobrecarga</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">120 % continuo, 150 % durante 60 segundos</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Fija por luminaria individual</td>
+            <td style="padding:10px;border:1px solid var(--bd)">110 % 10 min, 125 % 1 min (dispara por inrush)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Tiempo de conmutación</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt; 0,15 s a 0,25 s (estático ultra rápido)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Instantáneo local (&lt; 0,5 s)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 ms</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Vida útil de la batería</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">10&ndash;15 años (LiFePO4) u 8&ndash;10 años (VRLA)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">2&ndash;4 años (calor interno degrada la celda)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">3&ndash;5 años</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Comportamiento frente a cargas LED y corrientes de irrupción</h2>
+    <p>
+      El encendido masivo de drivers LED representa una carga capacitiva severa. La corriente inicial transitoria puede alcanzar entre 30 y 60 veces el valor nominal durante los primeros milisegundos. Los armarios EPS Yomin están construidos con inversores IGBT reforzados y transformadores de aislamiento que absorben este choque transitorio sin caídas de tensión en el embarrado de salida.
+    </p>
+
+    <h2>4. Selección de baterías: LiFePO4 vs Plomo-Ácido Sellado (VRLA)</h2>
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Parámetro</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Litio Ferro-Fosfato (LiFePO4)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Plomo VRLA AGM / Gel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Vida de diseño</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">12 a 15+ años a 25 &deg;C</td>
+            <td style="padding:10px;border:1px solid var(--bd)">4 a 6 años a 20 &deg;C</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Ciclos de descarga profunda (80 % DoD)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3.500 &ndash; 5.000 ciclos</td>
+            <td style="padding:10px;border:1px solid var(--bd)">300 &ndash; 500 ciclos</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Densidad energética</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">110&ndash;140 Wh/kg (ahorro del 60 % de peso)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">30&ndash;40 Wh/kg (requiere refuerzo estructural)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Tiempo de recarga al 80 %</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">2,5 a 4 horas</td>
+            <td style="padding:10px;border:1px solid var(--bd)">12 a 24 horas</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Rango de temperatura</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">-15 &deg;C a +50 &deg;C</td>
+            <td style="padding:10px;border:1px solid var(--bd)">+15 &deg;C a +25 &deg;C</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Fórmulas de dimensionamiento de potencia y baterías</h2>
+    <p>
+      El cálculo de la potencia aparente $S_{load}$ en kVA y de la capacidad energética del banco de baterías $E_{battery}$ en Wh se determina mediante:
+    </p>
+    <p style="text-align:center;font-weight:600;font-size:1.1rem;background:var(--bgc2);padding:1rem;border-radius:8px">
+      S<sub>load</sub> = &Sigma; ( P<sub>luminaire</sub> / PF<sub>driver</sub> ) &times; 1.25
+    </p>
+    <p style="text-align:center;font-weight:600;font-size:1.1rem;background:var(--bgc2);padding:1rem;border-radius:8px">
+      E<sub>battery</sub> = ( P<sub>active</sub> &times; t ) / ( &eta;<sub>inverter</sub> &times; DoD &times; K<sub>temp</sub> )
+    </p>
+
+    <h2>6. Normativas internacionales de seguridad humana</h2>
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Norma</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Región</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Autonomía mínima</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Tiempo de transferencia</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Iluminancia exigida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>BS 5266-1 / EN 50172</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Europa / Reino Unido</td>
+            <td style="padding:10px;border:1px solid var(--bd)">180 min (con ocupación nocturna / reingreso); 60 min resto</td>
+            <td style="padding:10px;border:1px solid var(--bd)">50 % en 5 s; 100 % en 60 s (&lt; 0,5 s zona de riesgo)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1,0 Lux en eje de vía de evacuación; 0,5 Lux antipánico</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>NFPA 101 / UL 924</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Estados Unidos / Internacional</td>
+            <td style="padding:10px;border:1px solid var(--bd)">90 minutos continuo</td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt; 10 segundos</td>
+            <td style="padding:10px;border:1px solid var(--bd)">10,8 Lux promedio inicial; 1,1 Lux mínimo</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>EN 50171</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Sistemas centrales de potencia (Europa)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1 h o 3 h según código nacional</td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt; 0,5 segundos para sistemas centrales</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Regula armarios, cargadores e inmunidad CEM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>7. Controladores digitales y pruebas de autodiagnóstico</h2>
+    <p>
+      La gama de controladores inteligentes Yomin KR-C automatiza las pruebas periódicas requeridas por ley: simulación funcional mensual de 30 segundos y prueba anual de autonomía completa de 180 minutos con registro de eventos y comunicación Modbus RS485 o Ethernet hacia el sistema BMS del edificio.
+    </p>
+
+    <h2>8. Portafolio de productos de iluminación de emergencia Yomin Electric</h2>
+    <ul>
+      <li><strong>Gama Yomin ym-el-2000:</strong> Armarios EPS centralizados trifásicos de 5 kVA a 120 kVA con bypass estático y salida sinusoidal pura.</li>
+      <li><strong>Gamas Yomin ym-el-2001 y ym-el-2002 (Tipo A):</strong> Fuentes centrales en Muy Baja Tensión de Seguridad (MBTS 24V/36V CC) con baterías VRLA o LiFePO4.</li>
+      <li><strong>Armario ignífugo Yomin ym-el-2004:</strong> Envolvente con protección IP54, doble alimentación independiente y aislamiento térmico.</li>
+      <li><strong>Controladores inteligentes KR-C (ym-el-2007 a ym-el-2009):</strong> Unidades de control y supervisión para hasta 2.000 luminarias direccionables.</li>
+    </ul>
+
+    <div style="background:var(--bgc2);border-left:4px solid var(--ac);padding:1.5rem;border-radius:0 8px 8px 0;margin:2rem 0">
+      <h3 style="margin-top:0">Asesoramiento técnico para proyectos y licitaciones</h3>
+      <p style="margin-bottom:1rem">
+        ¿Requiere apoyo en el cálculo de cargas o especificaciones técnicas para un proyecto hospitalario, comercial o industrial?
+      </p>
+      <p style="margin:0">
+        Contacte con nuestros ingenieros por correo a <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac);font-weight:600">salah.eddine@cnyomin.com</a>, por <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac);font-weight:600">WhatsApp (+86 190 1654 3301)</a> o visite nuestra sección de <a href="/products/emergency-lighting" style="color:var(--ac);font-weight:600">Sistemas de Iluminación de Emergencia</a>.
+      </p>
+    </div>
+
+    <h2>Preguntas frecuentes (FAQ)</h2>
+    <div class="faq-section">
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">¿Cuál es la diferencia principal entre un EPS centralizado y un UPS informático para iluminación de emergencia?</h3>
+        <p>Una fuente de alimentación de emergencia (EPS, Emergency Power Supply) está diseñada y certificada bajo la norma EN 50171 para alimentar cargas de seguridad vital como luminarias LED y señalización de escape. A diferencia de un UPS informático en línea diseñado para servidores, el EPS opera en modo de reserva pasiva fuera de línea con alta eficiencia (&gt;98 %), soporta altas corrientes de irrupción capacitivas de los drivers LED (120 % continuo, 150 % durante 1 minuto) y cuenta con aislamiento galvánico de grado industrial.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">¿Cuánto tiempo de autonomía debe mantener una fuente de iluminación de emergencia durante un corte de red?</h3>
+        <p>El tiempo mínimo exigido varía según la legislación local: el Código de Seguridad Humana NFPA 101 y UL 924 en América exigen un mínimo de 90 minutos ininterrumpidos. En Europa y Reino Unido, la norma BS 5266-1 y la EN 50172 exigen 180 minutos (3 horas) para edificios con ocupación nocturna o pública con reingreso inmediato, y 60 minutos para edificios evacuados sin reingreso inmediato.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">¿Por qué el Fosfato de Hierro y Litio (LiFePO4) está sustituyendo al plomo-ácido VRLA en los armarios EPS?</h3>
+        <p>Las baterías LiFePO4 ofrecen entre 3.000 y 5.000 ciclos de descarga frente a los 300 a 500 ciclos de las baterías VRLA/AGM, extendiendo la vida útil de 3-5 años a más de 10-15 años. Además, reducen el peso y la huella física en un 60 %, toleran temperaturas de -15 °C a +50 °C y se recargan en menos de 4 horas.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">¿Cuál es el tiempo máximo permitido de transferencia a la alimentación de emergencia?</h3>
+        <p>De acuerdo con las normas IEC 60598-2-22 y EN 1838, el sistema debe suministrar el 50 % del nivel de iluminación en menos de 5 segundos y el 100 % en menos de 60 segundos tras el corte de red. En áreas de tareas de alto riesgo, se exige una transferencia ultra rápida de 0,25 a 0,5 segundos.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">¿Cómo se calcula la potencia requerida en kVA para un armario EPS de iluminación LED?</h3>
+        <p>Se suma la potencia activa en vatios de todas las luminarias y balizas de emergencia, se divide entre el factor de potencia de los drivers (típicamente 0,90 a 0,95) y se multiplica por un factor de seguridad de 1,20 a 1,25 para soportar las corrientes de arranque iniciales.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

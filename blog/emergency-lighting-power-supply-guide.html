@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>Emergency Lighting Power Supply Guide: Centralized EPS vs UPS Selection | Yomin Electric</title>
+<meta name="description" content="A comprehensive engineering guide to emergency lighting power supplies: centralized EPS inverters vs decentralized battery packs, LiFePO4 vs VRLA battery sizing, transfer switching times, and compliance with BS 5266 and NFPA 101.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Emergency Lighting Power Supply Guide: Centralized EPS vs UPS Selection | Yomin Electric">
+<meta property="og:description" content="A comprehensive engineering guide to emergency lighting power supplies: centralized EPS inverters vs decentralized battery packs, LiFePO4 vs VRLA battery sizing, transfer switching times, and compliance with BS 5266 and NFPA 101.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/emergency-lighting-power-supply-guide/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide">
+<link rel="canonical" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Emergency Lighting Power Supply Guide: Centralized EPS Inverter vs UPS Selection",
+      "description": "A comprehensive engineering guide to emergency lighting power supplies: centralized EPS inverters vs decentralized battery packs, LiFePO4 vs VRLA battery sizing, transfer switching times, and compliance with BS 5266 and NFPA 101.",
+      "image": "https://www.yominelectric.com/assets/images/blog/emergency-lighting-power-supply-guide/hero.png",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.yominelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.yominelectric.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Emergency Lighting Power Supply Guide",
+          "item": "https://www.yominelectric.com/blog/emergency-lighting-power-supply-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the primary difference between a centralized EPS and a computer UPS for emergency lighting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An Emergency Power Supply (EPS) is specifically engineered per EN 50171 to power emergency life-safety loads like LED luminaires and fire evacuation signage. Unlike a standard online computer UPS designed for continuous clean sine-wave IT loads, an EPS operates in standby mode with an off-line passive inverter to maximize efficiency (>98%), features heavy-duty overload capacity (120% continuous, 150% for 1 minute) to withstand high LED inrush currents, and utilizes rugged industrial battery chargers with fire-rated enclosure isolation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long must an emergency lighting power supply run during a mains blackout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Required battery autonomy depends on local life-safety codes: NFPA 101 (Life Safety Code) and UL 924 in North America mandate a minimum of 90 minutes of continuous emergency illumination. In the UK, BS 5266-1 and European standard EN 50172 mandate 180 minutes (3 hours) for commercial premises with sleeping accommodations or entertainment venues where immediate re-occupation is planned, and 60 minutes for premises evacuated immediately and not re-occupied until power restoration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is Lithium Iron Phosphate (LiFePO4) replacing VRLA lead-acid in modern centralized emergency power cabinets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LiFePO4 batteries deliver 3,000 to 5,000 discharge cycles compared to only 300 to 500 cycles for sealed lead-acid (VRLA/AGM), extending operational service life from 3-5 years to over 10-15 years. Furthermore, LiFePO4 reduces battery weight and cabinet physical footprint by approximately 65%, tolerates wider ambient temperature swings (-10 deg C to +50 deg C) without thermal runaway risks, and achieves faster recharge times (<4 hours vs 12-24 hours for VRLA)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum allowable transfer switching time from mains to emergency battery power for escape route illumination?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under international standards IEC 60598-2-22 and EN 1838, the emergency lighting system must deliver 50% of the required illuminance within 5 seconds of normal supply failure, and 100% of the rated illuminance within 60 seconds. High-risk task areas (such as operating theatres, hazardous chemical plants, and switchgear rooms) mandate a fast transfer time of 0.25 seconds to 0.5 seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate the required KVA rating for an emergency lighting EPS cabinet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sum the total active wattage of all emergency luminaires and illuminated exit signs, divide by the luminaire power factor (typically 0.90 to 0.95 for industrial LED drivers), and multiply by a safety margin of at least 1.20 to 1.25 to account for LED driver inrush currents and future circuit expansion. For example, a 10 kW total LED lighting load requires: 10 kW / 0.90 PF x 1.25 = 13.88 kVA, pointing to a standard 15 kVA EPS cabinet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: EN">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Emergency Lighting Power Supply Guide</span>
+    </div>
+    <h1>Emergency Lighting Power Supply Guide: Centralized EPS Inverter vs UPS Selection</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div>
+        <strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-16">December 16, 2026</time> &bull; <span>12 min read</span> &bull; <span>Technical Engineering Guide</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/emergency-lighting-power-supply-guide/hero.webp" alt="Yomin centralized emergency lighting power supply EPS cabinet system featuring battery management and automated static bypass switch" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">
+      An <strong>emergency lighting power supply</strong> (often termed an Emergency Power Supply or EPS cabinet) is a dedicated electrical system that maintains illumination along emergency escape routes, public gathering halls, and industrial facilities when the normal AC grid supply fails. Under global building safety regulations&mdash;including NFPA 101, BS 5266-1, EN 50171, and EN 50172&mdash;emergency illumination is not a luxury; it is a legally mandated life-safety barrier. Electrical consultants and facility engineers face a fundamental design choice: should building illumination rely on decentralized self-contained battery fixtures, standard online IT uninterruptible power supplies (UPS), or centralized industrial EPS inverter cabinets? This engineering guide explores system architectures, load sizing calculations, battery chemistry trade-offs, switching times, and regulatory compliance requirements.
+    </p>
+
+    <h2>1. System Architectures: Centralized EPS vs Decentralized Fixtures vs IT UPS</h2>
+    <p>
+      In modern commercial and industrial projects, emergency illumination power is delivered through three distinct electrical topologies. Selecting the correct topology determines maintenance lifecycle costs, battery replacement logistics, and total system reliability during a structural fire or power loss.
+    </p>
+    <ul>
+      <li><strong>Centralized EPS Inverter System (EN 50171 / NFPA 111):</strong> Houses an industrial static inverter, microcomputer controller, battery charger, and a central battery bank within a single fire-protected electrical room. Standard mains luminaires act as emergency lights via dedicated sub-distribution circuits. Testing, monitoring, and battery replacement occur at one accessible panel, eliminating the need to climb ladders throughout a facility.</li>
+      <li><strong>Decentralized Self-Contained Battery Packs (IEC 60598-2-22):</strong> Each individual emergency fitting or exit sign incorporates its own internal NiCd, NiMH, or small lithium battery and charging circuit. While initial equipment procurement is lower for small retail units, maintaining hundreds or thousands of distributed internal batteries across sprawling industrial plants incurs massive ongoing labor costs and high failure rates.</li>
+      <li><strong>Standard Commercial Online IT UPS:</strong> While an online double-conversion computer UPS can technically invert DC battery power to AC, it is fundamentally optimized for continuous IT server loads with high cooling requirements. Standard UPS systems operate at higher internal idle losses, lack fire-rated enclosures, and struggle with high-capacitance LED driver inrush currents unless heavily oversized.</li>
+    </ul>
+
+    <h2>2. Technical Comparison: Power Architectures for Life-Safety Illumination</h2>
+    <p>
+      The following matrix contrasts the operational characteristics of industrial centralized EPS cabinets, self-contained decentralized fixtures, and commercial IT UPS systems.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Design Parameter</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Centralized EPS Cabinet (Yomin KR/CYS)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Decentralized Self-Contained Fixtures</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Standard Online IT UPS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Governing Standard</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">EN 50171, NFPA 111, GB 51309</td>
+            <td style="padding:10px;border:1px solid var(--bd)">IEC 60598-2-22, UL 924</td>
+            <td style="padding:10px;border:1px solid var(--bd)">IEC 62040-3</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Standby Operating Mode</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Off-line passive standby (&gt;98% efficiency)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Continuous trickle float charge</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Continuous online double-conversion (88&ndash;93%)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Overload Capability</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">120% continuous, 150% for 60 seconds</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Fixed to individual luminaire rating</td>
+            <td style="padding:10px;border:1px solid var(--bd)">110% for 10 min, 125% for 1 min (trips on inrush)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Switching Transfer Time</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt;0.15 s to 0.25 s (fast static switch)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Instantaneous local DC switch (&lt;0.5 s)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 ms (continuous conversion)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Battery Maintenance</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Single central battery bank in dedicated plant room</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Distributed in every luminaire (high inspection labor)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Centralized, but frequent cycling degrades cells</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Operating Battery Life</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">10&ndash;15 years (LiFePO4) or 8&ndash;10 years (VRLA)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">2&ndash;4 years (heat from LED driver degrades cell)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">3&ndash;5 years (elevated thermal enclosure profile)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Inverter Topologies and LED Load Dynamics</h2>
+    <p>
+      Traditional emergency power supplies were engineered for resistive incandescent or magnetic fluorescent ballast loads. However, virtually all modern building illumination uses solid-state light-emitting diode (LED) luminaires powered by switch-mode constant-current drivers. This transition introduces critical electrical dynamics:
+    </p>
+    <p>
+      When an EPS static bypass switch transfers from utility mains to battery-driven inverter operation, dozens or hundreds of LED drivers experience simultaneous input capacitor charging. This produces an initial <strong>inrush current pulse</strong> that can reach 30 to 60 times nominal operating current for 1 to 5 milliseconds. Standard computer UPS units detect this sudden $di/dt$ spike as a dead short-circuit and trip into fault bypass mode.
+    </p>
+    <p>
+      In contrast, dedicated centralized emergency lighting EPS systems&mdash;such as the Yomin KR and CYS series&mdash;feature reinforced insulated-gate bipolar transistor (IGBT) power stages with dynamic short-circuit current limiting and an isolation output transformer. This heavy-duty magnetics design absorbs instantaneous current surges without collapsing the AC output bus voltage, ensuring that life-safety exit routes remain illuminated without flicker.
+    </p>
+
+    <h2>4. Battery Chemistries: LiFePO4 vs Valve-Regulated Lead-Acid (VRLA)</h2>
+    <p>
+      The energy storage reservoir represents 40% to 60% of an EPS system's capital expenditure and 90% of its routine maintenance focus. While sealed VRLA (AGM and Gel) batteries have served the industry for decades, Lithium Iron Phosphate (LiFePO4) has become the gold standard for high-reliability municipal and industrial installations.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Performance Metric</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Lithium Iron Phosphate (LiFePO4)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Valve-Regulated Lead-Acid (VRLA AGM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Expected Calendar Life</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">12 to 15+ years at 25&deg;C</td>
+            <td style="padding:10px;border:1px solid var(--bd)">4 to 6 years at 20&deg;C (drops 50% per 8&deg;C rise)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Deep Discharge Cycles (80% DoD)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3,500 &ndash; 5,000 cycles</td>
+            <td style="padding:10px;border:1px solid var(--bd)">300 &ndash; 500 cycles</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Specific Energy Density</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">110&ndash;140 Wh/kg (60% weight reduction)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">30&ndash;40 Wh/kg (heavy floor loading requirement)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Recharge Time to 80% Capacity</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">2.5 to 4 hours</td>
+            <td style="padding:10px;border:1px solid var(--bd)">12 to 24 hours</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Operating Temperature Tolerance</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">-15&deg;C to +50&deg;C (broad resilience)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">+15&deg;C to +25&deg;C (rapid sulfation above 30&deg;C)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Integrated Battery Management (BMS)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Mandatory cell-level voltage, current &amp; temp balancing</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Optional string-level monitoring (often omitted)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Load Calculation and Cabinet Sizing Methodology</h2>
+    <p>
+      Accurately sizing a centralized emergency power cabinet requires a disciplined mathematical process that considers not only total connected wattage, but also driver power factor, harmonic distortion, battery aging derating, and emergency autonomy duration.
+    </p>
+
+    <h3>Step 1: Calculate Total Connected Apparent Power ($S_{load}$)</h3>
+    <p>
+      Calculate the total apparent volt-amperes ($VA$) by summing the active wattage of all emergency luminaires and illuminated exit signs, divided by their measured or rated input power factor ($PF$):
+    </p>
+    <p style="text-align:center;font-weight:600;font-size:1.1rem;background:var(--bgc2);padding:1rem;border-radius:8px">
+      S<sub>load</sub> = &Sigma; ( P<sub>luminaire</sub> / PF<sub>driver</sub> ) &times; 1.25
+    </p>
+    <p>
+      Where the $1.25$ factor provides a 25% mandatory headroom margin required by NFPA 111 and EN 50171 for future luminaire additions and component aging.
+    </p>
+
+    <h3>Step 2: Determine Battery Bank Energy Capacity ($E_{battery}$)</h3>
+    <p>
+      To support the load for the statutory duration ($t$ in hours, e.g., 1.5 hours for NFPA 101 or 3.0 hours for BS 5266), the required DC battery bank capacity in watt-hours ($Wh$) is:
+    </p>
+    <p style="text-align:center;font-weight:600;font-size:1.1rem;background:var(--bgc2);padding:1rem;border-radius:8px">
+      E<sub>battery</sub> = ( P<sub>active</sub> &times; t ) / ( &eta;<sub>inverter</sub> &times; DoD &times; K<sub>temp</sub> )
+    </p>
+    <p>
+      Where:
+    </p>
+    <ul>
+      <li>$P_{active}$ is total connected active power in watts ($W$).</li>
+      <li>$t$ is required backup duration ($1.5 ext{ h}$ or $3.0 ext{ h}$).</li>
+      <li>$eta_{inverter}$ is full-load inverter conversion efficiency (typically $0.92$ to $0.94$).</li>
+      <li>$DoD$ is maximum battery depth-of-discharge ($0.85$ for LiFePO4, $0.75$ for VRLA).</li>
+      <li>$K_{temp}$ is ambient temperature derating factor ($1.0$ at $25^circ ext{C}$, $0.85$ at $10^circ ext{C}$).</li>
+    </ul>
+
+    <h2>6. Regulatory Standards and Global Life-Safety Codes</h2>
+    <p>
+      Emergency lighting power supplies must comply with stringent national and international standards. The table below outlines key regulatory benchmarks governing system duration, required illumination, and transfer time thresholds.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Code / Standard</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Jurisdiction</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Minimum Backup Duration</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Required Switching Time</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Mandatory Light Levels</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>BS 5266-1 / EN 50172</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">United Kingdom / Europe</td>
+            <td style="padding:10px;border:1px solid var(--bd)">180 minutes (3 hours) for re-occupied sites; 60 min for non-re-occupied</td>
+            <td style="padding:10px;border:1px solid var(--bd)">50% output within 5 s; 100% within 60 s (&lt;0.5 s for high-risk)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1.0 Lux along center line of escape routes; 0.5 Lux anti-panic open areas</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>NFPA 101 / UL 924</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">United States / International</td>
+            <td style="padding:10px;border:1px solid var(--bd)">90 minutes continuous</td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt; 10 seconds transfer</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Initial average of 1.0 Foot-Candle (10.8 Lux); 0.1 FC (1.1 Lux) minimum</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>EN 50171</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">European Union (Centralized Power)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1 hr or 3 hr depending on national building annex</td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt; 0.5 seconds for central power systems</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Specifies inverter enclosure, charger sizing, and battery test isolation</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>GB 51309-2018</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">China (Centralized Fire Lighting)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">30 min (standard), 60 min (medical/high-rise), 90 min (transit/tunnels)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">&lt; 5.0 s (general), &lt; 0.25 s (high-risk areas)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Type A central power (SELV &le; 36V DC) mandated for public gathering areas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>7. Centralized Emergency Lighting Controller &amp; Automated Testing</h2>
+    <p>
+      Manual testing of hundreds of emergency luminaires using physical keys or local test switches represents a severe compliance vulnerability. In large hospitals, airport terminals, and manufacturing plants, missing an expired fixture battery can result in severe municipal penalties or catastrophic evacuation failure.
+    </p>
+    <p>
+      State-of-the-art emergency lighting power cabinets integrate an automated microcomputer controller (such as the Yomin KR-C series intelligent controller). Connected via RS485 Modbus RTU or industrial Ethernet, the central controller automatically executes:
+    </p>
+    <ul>
+      <li><strong>Weekly / Monthly Functional Tests:</strong> Initiates a 30-second simulation of mains power failure, verifying that all output contactors, inverters, and luminaire relays trigger without manual intervention.</li>
+      <li><strong>Annual Full Duration Discharge Tests:</strong> Conducts an automated 90-minute or 180-minute battery discharge cycle to validate actual battery ampere-hour retention against original factory specifications, logging cell voltage degradation and signaling maintenance alarms prior to actual field failure.</li>
+      <li><strong>Centralized Fault Annunciation:</strong> Continuously monitors battery internal resistance, float voltage, inverter temperature, and individual branch circuit overcurrent trip status, reporting telemetry directly to the building management system (BMS).</li>
+    </ul>
+
+    <h2>8. Yomin Electric Industrial Emergency Power Product Portfolio</h2>
+    <p>
+      Zhejiang Yomin Electric Co., Ltd. manufactures an extensive range of high-efficiency centralized emergency lighting power supply cabinets, intelligent fire controllers, and DC panel systems engineered for global electrical contractors and panel builders:
+    </p>
+    <ul>
+      <li><strong>Yomin ym-el-2000 Series:</strong> Energy-saving centralized emergency lighting power supply EPS cabinet (5 kVA to 120 kVA, 3P4W 380V/400V/415V AC output) with static bypass and pure sine wave inverter.</li>
+      <li><strong>Yomin ym-el-2001 &amp; ym-el-2002 Type A Series:</strong> Safe Extra-Low Voltage (SELV 24V/36V DC) centralized emergency lighting power supplies equipped with maintenance-free lead-acid or advanced LiFePO4 battery modules for moisture-prone commercial basements and transit hubs.</li>
+      <li><strong>Yomin ym-el-2004 Fire Protection EPS Cabinet:</strong> IP54 reinforced steel enclosure with thermal fire barrier, dual independent AC input feeds, and Class F insulation transformers.</li>
+      <li><strong>Yomin ym-el-2007 to ym-el-2009 KR-C Controllers:</strong> Wall-mounted and floor-standing microcomputer controllers supporting up to 2,000 addressable emergency lighting nodes over optical fiber or twisted-pair bus.</li>
+    </ul>
+
+    <div style="background:var(--bgc2);border-left:4px solid var(--ac);padding:1.5rem;border-radius:0 8px 8px 0;margin:2rem 0">
+      <h3 style="margin-top:0">Engineering Consultation &amp; Tender Support</h3>
+      <p style="margin-bottom:1rem">
+        Need assistance sizing a centralized EPS cabinet, calculating battery discharge curves, or selecting Type A vs Type B emergency distribution panels for your upcoming commercial or municipal tender?
+      </p>
+      <p style="margin:0">
+        Contact our technical engineering team at <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac);font-weight:600">salah.eddine@cnyomin.com</a>, connect directly via <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac);font-weight:600">WhatsApp (+86 190 1654 3301)</a>, or explore our full range on the <a href="/products/emergency-lighting" style="color:var(--ac);font-weight:600">Emergency Lighting Product Portal</a>.
+      </p>
+    </div>
+
+    <h2>Frequently Asked Questions (FAQ)</h2>
+    <div class="faq-section">
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">What is the primary difference between a centralized EPS and a computer UPS for emergency lighting?</h3>
+        <p>An Emergency Power Supply (EPS) is specifically engineered per EN 50171 to power emergency life-safety loads like LED luminaires and fire evacuation signage. Unlike a standard online computer UPS designed for continuous clean sine-wave IT loads, an EPS operates in standby mode with an off-line passive inverter to maximize efficiency (&gt;98%), features heavy-duty overload capacity (120% continuous, 150% for 1 minute) to withstand high LED inrush currents, and utilizes rugged industrial battery chargers with fire-rated enclosure isolation.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">How long must an emergency lighting power supply run during a mains blackout?</h3>
+        <p>Required battery autonomy depends on local life-safety codes: NFPA 101 (Life Safety Code) and UL 924 in North America mandate a minimum of 90 minutes of continuous emergency illumination. In the UK, BS 5266-1 and European standard EN 50172 mandate 180 minutes (3 hours) for commercial premises with sleeping accommodations or entertainment venues where immediate re-occupation is planned, and 60 minutes for premises evacuated immediately and not re-occupied until power restoration.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">Why is Lithium Iron Phosphate (LiFePO4) replacing VRLA lead-acid in modern centralized emergency power cabinets?</h3>
+        <p>LiFePO4 batteries deliver 3,000 to 5,000 discharge cycles compared to only 300 to 500 cycles for sealed lead-acid (VRLA/AGM), extending operational service life from 3-5 years to over 10-15 years. Furthermore, LiFePO4 reduces battery weight and cabinet physical footprint by approximately 65%, tolerates wider ambient temperature swings (-10 deg C to +50 deg C) without thermal runaway risks, and achieves faster recharge times (&lt;4 hours vs 12-24 hours for VRLA).</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">What is the maximum allowable transfer switching time from mains to emergency battery power for escape route illumination?</h3>
+        <p>Under international standards IEC 60598-2-22 and EN 1838, the emergency lighting system must deliver 50% of the required illuminance within 5 seconds of normal supply failure, and 100% of the rated illuminance within 60 seconds. High-risk task areas (such as operating theatres, hazardous chemical plants, and switchgear rooms) mandate a fast transfer time of 0.25 seconds to 0.5 seconds.</p>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <h3 style="margin-bottom:0.4rem">How do you calculate the required KVA rating for an emergency lighting EPS cabinet?</h3>
+        <p>Sum the total active wattage of all emergency luminaires and illuminated exit signs, divide by the luminaire power factor (typically 0.90 to 0.95 for industrial LED drivers), and multiply by a safety margin of at least 1.20 to 1.25 to account for LED driver inrush currents and future circuit expansion. For example, a 10 kW total LED lighting load requires: 10 kW / 0.90 PF x 1.25 = 13.88 kVA, pointing to a standard 15 kVA EPS cabinet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
