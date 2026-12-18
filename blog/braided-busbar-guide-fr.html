@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des Barres Cuivre Tress&eacute;es : Types, Dimensionnement et Applications BESS | Yomin Electric</title>
+<meta name="description" content="Guide d'ing&eacute;nierie des barres tress&eacute;es en cuivre : g&eacute;om&eacute;trie des brins, &eacute;tamage vs cuivre nu, calcul d'intensit&eacute; admissible, absorption des vibrations et batteries BESS.">
+<meta property="og:title" content="Guide des Barres Cuivre Tress&eacute;es : Types, Dimensionnement et Applications BESS | Yomin Electric">
+<meta property="og:description" content="Guide d'ing&eacute;nierie des barres tress&eacute;es en cuivre : g&eacute;om&eacute;trie des brins, &eacute;tamage vs cuivre nu, calcul d'intensit&eacute; admissible, absorption des vibrations et batteries BESS.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/braided-busbar-guide/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/braided-busbar-guide-fr">
+<link rel="canonical" href="https://www.yominelectric.com/blog/braided-busbar-guide-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/braided-busbar-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/braided-busbar-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/braided-busbar-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/braided-busbar-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/braided-busbar-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Guide des Barres Cuivre Tressées : Types, Dimensionnement et Applications BESS",
+      "description": "Guide d'ingénierie des barres tressées en cuivre : géométrie des brins, étamage vs cuivre nu, calcul d'intensité admissible, absorption des vibrations et batteries BESS.",
+      "image": "https://www.yominelectric.com/assets/images/blog/braided-busbar-guide/hero.png",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/braided-busbar-guide-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre une barre tressée et une barre flexible feuilletée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une barre de cuivre tressée est tissée à partir de centaines de fils individuels très fins (0,10 mm à 0,20 mm de diamètre), offrant une flexibilité omnidirectionnelle tridimensionnelle et une résistance remarquable aux vibrations. Une barre flexible feuilletée est composée de feuilles de cuivre empilées ne fléchissant que sur un seul plan et ne pouvant supporter de torsion sans fatigue mécanique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi les tresses de cuivre sont-elles indispensables dans les systèmes BESS ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les cellules prismatiques lithium-ion gonflent et se contractent à chaque cycle de charge et décharge. Les barres rigides transmettent ces contraintes mécaniques directement aux bornes fragiles des cellules, risquant de fissurer les soudures. Les barres tressées absorbent intégralement les variations dimensionnelles et les vibrations sans solliciter les bornes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il choisir du cuivre étamé ou du cuivre nu ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le cuivre étamé est recommandé pour les environnements industriels humides, marins ou corrosifs, ainsi que pour les raccordements sur bornes en aluminium afin d'éviter la corrosion galvanique. Le cuivre nu convient uniquement aux armoires intérieures climatisées avec une humidité relative inférieure à 60%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment calcule-t-on le courant admissible d'une barre tressée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'intensité admissible dépend de la section nominale en mm², de l'échauffement toléré (30°C ou 50°C au-dessus de l'ambiance) et de la ventilation. Une densité de 3,0 à 4,5 A/mm² est courante jusqu'à 50 mm², puis diminue entre 2,0 et 2,5 A/mm² pour les fortes sections (200 mm² et plus) en raison des transferts thermiques internes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel couple de serrage appliquer aux plages de raccordement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les couples recommandés sont de 9,5 Nm pour M6, 24 Nm pour M8, 48 Nm pour M10 et 80 Nm pour M12. Il est impératif d'intercaler des rondelles coniques Belleville (DIN 6796) pour maintenir une pression de contact constante malgré les dilatations thermiques répétées."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.yominelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.yominelectric.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guide Barres Tressées",
+          "item": "https://www.yominelectric.com/blog/braided-busbar-guide-fr"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<nav class="n-bar" role="navigation" aria-label="Navigation principale">
+  <a href="/" class="n-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44"></a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Accueil</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">Produits <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Compteurs d'&Eacute;nergie</span></a>
+        <a href="/products/flexible-busbar"><span class="mega-icon">&#128268;</span><span class="mega-name">Barres Souples Cuivre</span></a>
+        <a href="/products/voltage-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">R&eacute;gulateurs de Tension</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Transformateurs de Courant</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Bornes et Connecteurs</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fusibles et Protection</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">Tous les Produits &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem">Processus</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem">&Agrave; Propos</a></li>
+    <li role="none"><a href="/contact" role="menuitem">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la langue">
+      <button class="lbtn" id="lbtn" aria-label="Langue actuelle : Fran&ccedil;ais">
+        <span id="lf"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span><span id="lc">FR</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt act" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Mode sombre" aria-label="Activer le mode sombre">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Mode clair" aria-label="Activer le mode clair">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta">Devis</a>
+    <button class="ham" id="ham" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Menu de navigation mobile">
+  <button class="mob-x" id="mobX" aria-label="Fermer le menu">&#10005;</button>
+  <a href="/">Accueil</a>
+  <a href="/products">Produits</a>
+  <a href="/solutions">Solutions</a>
+  <a href="/process">Processus</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about">&Agrave; propos</a>
+  <a href="/contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb act" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb">
+      <a href="/">Accueil</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Guide Barres Cuivre Tress&eacute;es</span>
+    </div>
+    <h1>Guide des Barres Cuivre Tress&eacute;es : Types, Dimensionnement et Applications BESS</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div>
+        <strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-17">17 d&eacute;cembre 2026</time> &bull; <span>Lecture : 14 min</span> &bull; <span>Guide Technique d'Ing&eacute;nierie</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/braided-busbar-guide/hero.webp" alt="Tresses de cuivre industrielles flexibles Yomin avec plages de raccordement massives pour armoires electriques et stockage BESS" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">
+      Une <strong>barre cuivre tress&eacute;e</strong> (ou tresse de masse et de puissance souple) est un conducteur &eacute;lectrique con&ccedil;u pour acheminer de fortes intensit&eacute;s tout en absorbant les vibrations, les chocs et les mouvements thermiques r&eacute;p&eacute;t&eacute;s. Constitu&eacute;e de milliers de brins de cuivre &eacute;lectrolytique tiss&eacute;s en nappe avec des extr&eacute;mit&eacute;s massives serties ou soud&eacute;es par diffusion mol&eacute;culaire, la tresse de cuivre est devenue indispensable dans les armoires &eacute;lectriques industrielles, les raccordements de transformateurs, les syst&egrave;mes de stockage d'&eacute;nergie par batterie (BESS) et les v&eacute;hicules &eacute;lectriques. Ce guide technique d&eacute;taille les proc&eacute;d&eacute;s de fabrication, les r&egrave;gles de dimensionnement de l'intensit&eacute; admissible, le choix des rev&ecirc;tements de surface (nu, &eacute;tam&eacute;, argent&eacute;) et les bonnes pratiques de montage boulonn&eacute;.
+    </p>
+
+    <h2>1. Conception et Proc&eacute;d&eacute;s de Fabrication des Tresses de Cuivre</h2>
+    <p>
+      La flexibilit&eacute; exceptionnelle et la conductivit&eacute; &eacute;lev&eacute;e des tresses de cuivre reposent sur l'utilisation exclusive de cuivre &eacute;lectrolytique sans oxyg&egrave;ne (OFC) ou &agrave; haute conductivit&eacute; (ETP, puret&eacute; minimale 99,90%).
+    </p>
+
+    <h3>Diam&egrave;tre des Brins &eacute;l&eacute;mentaires (0,10 mm &agrave; 0,20 mm)</h3>
+    <p>
+      Le diam&egrave;tre des fils &eacute;l&eacute;mentaires d&eacute;termine directement le rayon de courbure et la durabilit&eacute; en fatigue cyclique :
+    </p>
+    <ul>
+      <li><strong>Brins de 0,10 mm (Ultra-Flexible) :</strong> Destin&eacute;s aux environnements soumis &agrave; des millions de cycles de micro-vibrations rapides ou aux liaisons &eacute;lectroniques de puissance de pr&eacute;cision.</li>
+      <li><strong>Brins de 0,15 mm (Standard Industriel) :</strong> Le compromis id&eacute;al entre souplesse m&eacute;canique, densit&eacute; de courant et co&ucirc;t, universellement adopt&eacute; dans les tableaux de distribution et les racks de batteries LiFePO4.</li>
+      <li><strong>Brins de 0,20 mm (Usage Lourd) :</strong> Privil&eacute;gi&eacute;s pour les tresses de mise &agrave; la terre, les circuits ferroviaires et les applications n&eacute;cessitant une grande r&eacute;sistance &agrave; l'arrachement m&eacute;canique.</li>
+    </ul>
+
+    <h3>Consolidation des Extr&eacute;mit&eacute;s et Plages de Raccordement</h3>
+    <p>
+      Le raccordement &eacute;lectrique sur jeu de barres ou bornes d'appareillage exige des plages de contact planes et rigides :
+    </p>
+    <ul>
+      <li><strong>Sertissage &agrave; Froid sous Presse Hydraulique :</strong> Les extr&eacute;mit&eacute;s tress&eacute;es sont ins&eacute;r&eacute;es dans des douilles tubulaires en cuivre sans soudure puis compact&eacute;es sous 50 &agrave; 200 tonnes. Cette m&eacute;thode cr&eacute;e un bloc compact &eacute;tanche aux gaz, &eacute;vitant toute surchauffe thermique lors de l'assemblage.</li>
+      <li><strong>Soudure par Diffusion Mol&eacute;culaire (Diffusion Bonding) :</strong> Par compression &eacute;lectrique sous haute intensit&eacute;, les fils de cuivre fusionnent &agrave; l'&eacute;tat solide sans apport de mati&egrave;re, r&eacute;alisant un bloc 100% cuivre massif avec une r&eacute;sistance de contact strictement nulle.</li>
+      <li><strong>Bain d'&Eacute;tamage / Brasage :</strong> Proc&eacute;d&eacute; traditionnel consistant &agrave; tremper l'extr&eacute;mit&eacute; dans de l'&eacute;tain en fusion. Bien qu'&eacute;conomique, il rigidifie la zone de transition (effet de m&egrave;che) et r&eacute;duit la dur&eacute;e de vie sous vibrations intenses.</li>
+    </ul>
+
+    <h2>2. Comparatif Technique : Barres Tress&eacute;es vs Barres Feuillet&eacute;es vs Barres Rigides</h2>
+    <p>
+      Le tableau comparatif ci-dessous r&eacute;sume les crit&egrave;res de d&eacute;cision pour le choix du conducteur en fonction des contraintes de l'installation.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Param&egrave;tre</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Barre Tress&eacute;e Souple</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Barre Feuillet&eacute;e (Lamell&eacute;e)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Barre de Cuivre Rigide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Flexibilit&eacute; et Degr&eacute;s de Libert&eacute;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3D omnidirectionnelle (traction, flexion, torsion axiale)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Flexion 2D uniquement (sur un seul axe perpendiculaire)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Aucune flexibilit&eacute; (conducteur rigide)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Amortissement des Vibrations</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Excellent (&gt;10 000 000 de cycles sans rupture)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Moyen (&eacute;caillage ou fatigue des feuillets)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Nul (transmet 100% des contraintes aux isolateurs)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Effet de Peau en Courant Alternatif</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Faible r&eacute;sistance AC gr&acirc;ce &agrave; la surface d&eacute;velopp&eacute;e des brins</td>
+            <td style="padding:10px;border:1px solid var(--bd)">R&eacute;duction mod&eacute;r&eacute;e de l'effet pelliculaire</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Pertes &eacute;lev&eacute;es par effet de peau au-del&agrave; de 400 Hz</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Densit&eacute; de Courant Recommand&eacute;e</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">2,5 &agrave; 4,0 A/mm&sup2; (dissipation par convection interne)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">2,8 &agrave; 4,5 A/mm&sup2;</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1,8 &agrave; 3,0 A/mm&sup2;</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Compensation de Dilatation Batteries BESS</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Absorbe le gonflement des cellules sans contrainte axiale</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Exige un pliage en boucle d'expansion (arche Omega)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Casse les bornes de cellules lors du gonflement</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Calcul de l'Intensit&eacute; Admissible et Tableau de Dimensionnement</h2>
+    <p>
+      Le dimensionnement thermique d'une tresse de cuivre est fonction de l'&eacute;chauffement maximal autoris&eacute; (&Delta;T) par rapport &agrave; la temp&eacute;rature ambiante. Les vides interstitiels de la tresse augmentent la surface d'&eacute;change thermique avec l'air ambiant.
+    </p>
+    <p>
+      Le tableau ci-dessous indique les valeurs nominales de courant continu admissible pour les sections standard Yomin dans une ambiance &agrave; 30&deg;C.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Section Cuivre (mm&sup2;)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Dimensions L &times; &Eacute; (mm)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Courant Admissible (&Delta;T = 30&deg;C)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Courant Admissible (&Delta;T = 50&deg;C)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">R&eacute;sistance Lin&eacute;ique &agrave; 20&deg;C (m&Omega;/m)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>16 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">15 &times; 1,5 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">105 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">135 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1,12 m&Omega;/m</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>25 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">20 &times; 2,0 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">145 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">185 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,72 m&Omega;/m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>35 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">25 &times; 2,5 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">180 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">230 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,51 m&Omega;/m</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>50 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">25 &times; 3,0 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">225 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">290 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,36 m&Omega;/m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>70 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">30 &times; 3,5 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">285 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">365 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,26 m&Omega;/m</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>95 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">35 &times; 4,0 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">340 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">440 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,19 m&Omega;/m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>120 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">40 &times; 4,5 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">395 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">510 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,15 m&Omega;/m</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>150 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">50 &times; 5,0 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">460 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">590 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,12 m&Omega;/m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>200 mm&sup2;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">60 &times; 5,5 mm</td>
+            <td style="padding:10px;border:1px solid var(--bd)">560 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">720 A</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,09 m&Omega;/m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Choix du Rev&ecirc;tement : Cuivre Nu vs &Eacute;tam&eacute; vs Argent&eacute;</h2>
+    <p>
+      Le choix du traitement de surface prot&egrave;ge le conducteur contre l'oxydation et garantit la compatibilit&eacute; &eacute;lectrochimique avec les bornes de raccordement.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Type de Finition</th>
+            <th style="padding:12px;border:1px solid var(--bd)">&Eacute;paisseur Usuelle</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Temp&eacute;rature Max Continue</th>
+            <th style="padding:12px;border:1px solid var(--bd)">R&eacute;sistance &agrave; la Corrosion</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Compatibilit&eacute; Galvanique</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Cuivre Nu &Eacute;lectrolytique</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Sans rev&ecirc;tement</td>
+            <td style="padding:10px;border:1px solid var(--bd)">100&deg;C</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Faible (s'oxyde &agrave; l'air humide)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Cuivre uniquement (corrosion s&eacute;v&egrave;re sur aluminium)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Cuivre &Eacute;tam&eacute; &Eacute;lectrolytique</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 &mu;m &agrave; 12 &mu;m</td>
+            <td style="padding:10px;border:1px solid var(--bd)">135&deg;C</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Excellente (&eacute;cran contre l'humidit&eacute; et le soufre)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Compatible cuivre, &eacute;tain et aluminium sans rondelle bim&eacute;tallique</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Cuivre Argent&eacute;</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">5 &mu;m &agrave; 15 &mu;m</td>
+            <td style="padding:10px;border:1px solid var(--bd)">200&deg;C</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Maximale (le sulfure d'argent reste conducteur)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Id&eacute;al pour disjoncteurs d&eacute;brochables et haute fr&eacute;quence</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Applications Strat&eacute;giques : Syst&egrave;mes BESS et Tableaux de Distribution</h2>
+    <p>
+      Les batteries de stockage stationnaire (BESS) utilisant des cellules LiFePO4 de 280Ah et 314Ah constituent aujourd'hui l'un des principaux d&eacute;bouch&eacute;s des tresses souples.
+    </p>
+
+    <h3>1. Absorption du Gonflement des Cellules Lithium</h3>
+    <p>
+      Durant les phases de charge et d&eacute;charge, les &eacute;lectrodes des accumulateurs prismatiques gonflent et se r&eacute;tractent microscopiquement. Sur une cha&icirc;ne de 16 cellules, le d&eacute;placement cumul&eacute; peut atteindre 15 mm sur la dur&eacute;e de vie du pack. Les barres rigides transmettraient ce couple d'arrachement aux bornes en aluminium des cellules. Les tresses de cuivre souples &eacute;liminent totalement cette contrainte.
+    </p>
+
+    <h3>2. Joints de Dilatation pour Transformateurs et TGBT</h3>
+    <p>
+      Les transformateurs de distribution &agrave; huile ou &agrave; r&eacute;sine g&eacute;n&egrave;rent une vibration permanente &agrave; 100 Hz due &agrave; la magn&eacute;tostriction du circuit magn&eacute;tique. Raccorder directement les jeux de barres rigides du TGBT transmet ces vibrations au ch&acirc;ssis, provoquant le desserrage des vis et des amor&ccedil;ages d'arc &eacute;lectrique. Les raccords tress&eacute;s assurent un d&eacute;couplage vibratoire int&eacute;gral.
+    </p>
+
+    <h2>6. Recommandations de Montage et Couples de Serrage</h2>
+    <p>
+      Pour garantir une r&eacute;sistance de contact minimale et &eacute;viter les points chauds :
+    </p>
+    <ul>
+      <li><strong>Pr&eacute;paration des Surfaces :</strong> D&eacute;graisser les plages de contact &agrave; l'alcool isopropylique. Appliquer une fine pellicule de graisse de contact &eacute;lectrique neutre pour emp&ecirc;cher l'oxyg&egrave;ne p&eacute;n&eacute;trer l'interface.</li>
+      <li><strong>Rondelles Ressorts Belleville :</strong> Utiliser des rondelles coniques Belleville (DIN 6796) sous l'&eacute;crou afin de compenser les cycles de dilatation thermique et maintenir une pression constante.</li>
+      <li><strong>Couples de Serrage Normalis&eacute;s :</strong>
+        <ul>
+          <li><strong>Boulon M6 :</strong> 9,5 N&middot;m</li>
+          <li><strong>Boulon M8 :</strong> 24 N&middot;m</li>
+          <li><strong>Boulon M10 :</strong> 48 N&middot;m</li>
+          <li><strong>Boulon M12 :</strong> 80 N&middot;m</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Foire Aux Questions (FAQ)</h2>
+    <div class="faq-item">
+      <h3>Quelle est la différence entre une barre tressée et une barre flexible feuilletée ?</h3>
+      <p>Une barre de cuivre tressée est tissée à partir de centaines de fils individuels très fins offrant une flexibilité 3D omnidirectionnelle. Une barre feuilletée ne fléchit que sur un seul plan et ne peut supporter de torsion sans fatigue mécanique.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Pourquoi les tresses de cuivre sont-elles indispensables dans les systèmes BESS ?</h3>
+      <p>Les cellules prismatiques lithium-ion gonflent à chaque cycle de charge et décharge. Les barres tressées absorbent intégralement les variations dimensionnelles et les vibrations sans solliciter les bornes des cellules.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Faut-il choisir du cuivre étamé ou du cuivre nu ?</h3>
+      <p>Le cuivre étamé est recommandé pour les environnements humides ou industriels et pour les raccordements sur aluminium. Le cuivre nu convient uniquement aux armoires intérieures climatisées avec une humidité relative inférieure à 60%.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Comment calcule-t-on le courant admissible d'une barre tressée ?</h3>
+      <p>L'intensité admissible dépend de la section nominale en mm², de l'échauffement toléré et de la ventilation. Une densité de 3,0 à 4,5 A/mm² est courante jusqu'à 50 mm², puis diminue entre 2,0 et 2,5 A/mm² pour les fortes sections.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Quel couple de serrage appliquer aux plages de raccordement ?</h3>
+      <p>Les couples recommandés sont de 9,5 Nm pour M6, 24 Nm pour M8, 48 Nm pour M10 et 80 Nm pour M12 avec des rondelles coniques Belleville (DIN 6796).</p>
+    </div>
+  </section>
+
+  <section class="blog-cta" style="background:var(--bgc2);border-radius:12px;padding:2.5rem;margin:3rem 0;text-align:center;border:1px solid var(--bd)">
+    <h2 style="font-size:1.75rem;margin-bottom:1rem">Barres Souples Cuivre pour Tableaux et Syst&egrave;mes BESS</h2>
+    <p style="font-size:1.05rem;max-width:650px;margin:0 auto 1.5rem;color:var(--text)">
+      Zhejiang Yomin Electric fabrique sur mesure des barres tress&eacute;es en cuivre &eacute;tam&eacute; ou nu, des shunts soud&eacute;s par diffusion et des connecteurs souples isol&eacute;s selon vos plans et sp&eacute;cifications.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/contact" class="ncta" style="font-size:1rem;padding:0.75rem 1.75rem">Demander un Devis Technique</a>
+      <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" class="ncta" style="background:#25D366;border-color:#25D366;font-size:1rem;padding:0.75rem 1.75rem">Discuter sur WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div class="ftr-c">
+      <h3>Zhejiang Yomin Electric Co., Ltd.</h3>
+      <p>Fabricant de mat&eacute;riel de distribution &eacute;lectrique, compteurs d'&eacute;nergie, transformateurs de courant et barres souples en cuivre.</p>
+      <p>Adresse : Zone industrielle de Qiaoqian, Liushi, Yueqing, Zhejiang, Chine</p>
+      <p>Email : info@cnyomin.com | T&eacute;l : +86 190 1654 3301</p>
+    </div>
+    <div class="ftr-c">
+      <h3>Cat&eacute;gories de Produits</h3>
+      <ul>
+        <li><a href="/products/flexible-busbar">Barres de Cuivre Souples</a></li>
+        <li><a href="/products/energy-meter">Compteurs d'&Eacute;nergie</a></li>
+        <li><a href="/products/current-transformer">Transformateurs de Courant</a></li>
+        <li><a href="/products/voltage-regulator">R&eacute;gulateurs de Tension</a></li>
+        <li><a href="/products/terminal-connector">Bornes et Connecteurs</a></li>
+      </ul>
+    </div>
+    <div class="ftr-c">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/about">&Agrave; Propos</a></li>
+        <li><a href="/solutions">Solutions</a></li>
+        <li><a href="/blog">Blog Technique</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-bot">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. Tous droits r&eacute;serv&eacute;s.</p>
+  </div>
+</footer>
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>

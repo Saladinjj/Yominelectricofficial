@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل قضبان التوصيل النحاسية المضفرة: الأنواع وحسابات التيار وتطبيقات تخزين الطاقة | Yomin Electric</title>
+<meta name="description" content="دليل هندسي شامل حول قضبان التوصيل النحاسية المضفرة المرنة: هندسة الجدائل، النحاس المعلب مقابل النقي، امتصاص الاهتزازات وتوصيلات بطاريات BESS.">
+<meta property="og:title" content="دليل قضبان التوصيل النحاسية المضفرة: الأنواع وحسابات التيار وتطبيقات تخزين الطاقة | Yomin Electric">
+<meta property="og:description" content="دليل هندسي شامل حول قضبان التوصيل النحاسية المضفرة المرنة: هندسة الجدائل، النحاس المعلب مقابل النقي، امتصاص الاهتزازات وتوصيلات بطاريات BESS.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/braided-busbar-guide/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/braided-busbar-guide-ar">
+<link rel="canonical" href="https://www.yominelectric.com/blog/braided-busbar-guide-ar">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/braided-busbar-guide">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/braided-busbar-guide-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/braided-busbar-guide-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/braided-busbar-guide-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/braided-busbar-guide">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "دليل قضبان التوصيل النحاسية المضفرة: الأنواع وحسابات التيار وتطبيقات تخزين الطاقة",
+      "description": "دليل هندسي شامل حول قضبان التوصيل النحاسية المضفرة المرنة: هندسة الجدائل، النحاس المعلب مقابل النقي، امتصاص الاهتزازات وتوصيلات بطاريات BESS.",
+      "image": "https://www.yominelectric.com/assets/images/blog/braided-busbar-guide/hero.png",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/braided-busbar-guide-ar"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هو الفرق بين قضيب التوصيل المضفر والقضيب المرن الصفائحي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يُنسج قضيب التوصيل النحاسي المضفر من مئات الأسلاك النحاسية الدقيقة للغاية (قطر 0.10 مم إلى 0.20 مم)، مما يوفر مرونة ثلاثية الأبعاد 3D في كافة الاتجاهات ومقاومة فائقة للاهتزازات المستمرة. أما القضيب الصفائحي فيتكون من رقائق نحاسية متراصة تنثني في مستوى واحد فقط 2D ولا تتحمل اللي المحوري دون إجهاد ميكانيكي."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "لماذا تفضل الوصلات النحاسية المضفرة في أنظمة تخزين الطاقة بالبطاريات (BESS)؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تتعرض خلايا الليثيوم المنشورية للتمدد والانكماش المجهري المستمر أثناء دورات الشحن والتفريغ. تنقل القضبان الصلبة هذا الإجهاد الميكانيكي مباشرة إلى أقطاب الخلايا مما يسبب تصدع اللحامات. تمتص الوصلات المضفرة التمدد الحراري والاهتزازات بالكامل دون تسليط قوى قص على أقطاب البطاريات."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "متى يجب اختيار النحاس المطلي بالقصدير بدلاً من النحاس النقي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يجب تحديد النحاس المطلي بالقصدير في البيئات الرطبة أو الساحلية أو الصناعية المسببة للتآكل، وعند التوصيل بأطراف الألمنيوم لمنع التآكل الجلفاني. أما النحاس النقي فيصلح فقط داخل اللوحات المغلقة والمكيفة ذات الرطوبة النسبية الأقل من 60%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف يتم حساب سعة الحمل للتيار (Ampacity) للقضبان المضفرة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تعتمد سعة التيار المستمر على مساحة المقطع الاسمي بالمم المربع ومعدل الارتفاع الحراري المسموح به وظروف التهوية. تتراوح الكثافة النموذجية بين 3.0 إلى 4.5 أمبير/مم² للمقاطع حتى 50 مم²، وتنخفض إلى 2.0 - 2.5 أمبير/مم² للمقاطع الكبيرة فوق 200 مم²."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هو عزم الربط الموصى به لأطراف التوصيل المضفرة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عزوم الربط القياسية هي 9.5 نيوتن.متر لمسامير M6، و24 نيوتن.متر لـ M8، و48 نيوتن.متر لـ M10، و80 نيوتن.متر لـ M12. يجب دائمًا تركيب حلقات بيلفيل المخروطية الزنبركية (DIN 6796) للحفاظ على ضغط اتصال ثابت مع التمدد والانكماش الدوري."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://www.yominelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "المدونة",
+          "item": "https://www.yominelectric.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "دليل القضبان المضفرة",
+          "item": "https://www.yominelectric.com/blog/braided-busbar-guide-ar"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page ar">
+<nav class="n-bar" role="navigation" aria-label="التنقل الرئيسي">
+  <a href="/" class="n-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44"></a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">الرئيسية</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">المنتجات <span class="n-arrow" style="font-size:10px;margin-right:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">عدادات الطاقة</span></a>
+        <a href="/products/flexible-busbar"><span class="mega-icon">&#128268;</span><span class="mega-name">قضبان التوصيل المرنة</span></a>
+        <a href="/products/voltage-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">مثبتات الجهد والمحولات</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">محولات التيار</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">أطراف التوصيل والروابط</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">المصاهر والحماية</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">عرض جميع المنتجات &larr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem">الحلول</a></li>
+    <li role="none"><a href="/process" role="menuitem">عملية التصنيع</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">المدونة</a></li>
+    <li role="none"><a href="/about" role="menuitem">من نحن</a></li>
+    <li role="none"><a href="/contact" role="menuitem">اتصل بنا</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="اختيار اللغة">
+      <button class="lbtn" id="lbtn" aria-label="اللغة الحالية: العربية">
+        <span id="lc">AR</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt act" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="الوضع الداكن" aria-label="تفعيل الوضع الداكن">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="الوضع الفاتح" aria-label="تفعيل الوضع الفاتح">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta">طلب عرض سعر</a>
+    <button class="ham" id="ham" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="قائمة التنقل للهواتف">
+  <button class="mob-x" id="mobX" aria-label="إغلاق القائمة">&#10005;</button>
+  <a href="/">الرئيسية</a>
+  <a href="/products">المنتجات</a>
+  <a href="/solutions">الحلول</a>
+  <a href="/process">عملية التصنيع</a>
+  <a href="/blog" class="active">المدونة</a>
+  <a href="/about">من نحن</a>
+  <a href="/contact">اتصل بنا</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb act" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb">
+      <a href="/">الرئيسية</a> &rsaquo; <a href="/blog">المدونة</a> &rsaquo; <span>دليل قضبان التوصيل المضفرة</span>
+    </div>
+    <h1>دليل قضبان التوصيل النحاسية المضفرة: الأنواع وحسابات التيار وتطبيقات تخزين الطاقة</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div>
+        <strong>شركة تشجيانغ يومين للكهرباء المحدودة (Zhejiang Yomin Electric Co., Ltd.)</strong><br>
+        <time datetime="2026-12-17">17 ديسمبر 2026</time> &bull; <span>وقت القراءة: 14 دقيقة</span> &bull; <span>دليل هندسي متخصص</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/braided-busbar-guide/hero.webp" alt="قضبان نحاسية مضفرة مرنة صناعية من يومين مع نهايات توصيل مصمتة للوحات الكهربائية وأنظمة تخزين الطاقة" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">
+      يُعد <strong>قضيب التوصيل النحاسي المضفر</strong> (أو شريط التوصيل النحاسي المرن) موصلاً كهربائياً هندسياً فائق الكفاءة، صُمم لنقل تيارات الحمل العالية مع امتصاص الاهتزازات الميكانيكية وإجهادات التمدد الحراري والانحرافات التجميعية. يتكون القضيب من نسج آلاف الأسلاك النحاسية الإلكتروليتية النقية بنسبة 99.90% في شريط مرن متعدد الاتجاهات مع أطراف توصيل مصمتة عالية الكثافة. وتلعب هذه القضبان دوراً حيوياً في لوحات التوزيع الكهربائية، ومحولات القدرة، وأنظمة تخزين الطاقة بالبطاريات (BESS)، والسيارات الكهربائية. يوضح هذا الدليل الهندسي طرق التصنيع، وحسابات سعة التيار، واختيار طبقات الطلاء، وإرشادات التركيب المعتمدة.
+    </p>
+
+    <h2>1. ما هو قضيب التوصيل المضفر وكيف يتم تصنيعه؟</h2>
+    <p>
+      تتحقق المرونة العالية والموصلية الفائقة من خلال تقسيم مساحة المقطع إلى شبكة منسوجة من مئات أو آلاف الأسلاك النحاسية النقية الخالية من الأكسجين (OFC / ETP).
+    </p>
+
+    <h3>أقطار الأسلاك المجدولة (0.10 مم إلى 0.20 مم)</h3>
+    <p>
+      يحدد قطر السلك الفردي نصف قطر الانحناء وعمر الكلال الميكانيكي:
+    </p>
+    <ul>
+      <li><strong>أسلاك 0.10 مم (مرونة فائقة):</strong> مخصصة للأجهزة الدقيقة والوصلات الإلكترونية الحساسة المعرضة لملايين دورات الاهتزاز السريع.</li>
+      <li><strong>أسلاك 0.15 مم (المعيار الصناعي المعتمد):</strong> التوازن الأمثل بين المرونة الميكانيكية وكثافة التيار والتكلفة الاقتصادية، وتُستخدم على نطاق واسع في لوحات التوزيع وحزم بطاريات LiFePO4.</li>
+      <li><strong>أسلاك 0.20 مم (الخدمة الشاقة):</strong> تُستخدم في أحزمة التأريض ذات التيارات العالية والحماية المهبطية وقاطرات السكك الحديدية.</li>
+    </ul>
+
+    <h3>طرق تشكيل نهايات وأطراف التوصيل</h3>
+    <p>
+      لتثبيت الشريط المضفر بمسامير في اللوحات الكهربائية، يجب دمج الأطراف في ألسنة توصيل مصمتة منخفضة المقاومة:
+    </p>
+    <ul>
+      <li><strong>الضغط الهيدروليكي البارد بأكمام نحاسية:</strong> تُدخل نهايات الجدائل في جلب نحاسية غير ملحومة وتُضغط تحت قوة 50 إلى 200 طن، مما يشكل كتلة مصمتة محكمة ضد تسرب الغازات.</li>
+      <li><strong>اللحام بالضغط والانتشار الجزيئي (Diffusion Bonding):</strong> يتم تسخير تيار كهربائي مرتفع مع ضغط ميكانيكي لدمج الأسلاك جزيئياً دون أي مادة لحام وسيطة، محققاً موصلية نقية بنسبة 100%.</li>
+      <li><strong>الغمر في القصدير المنصهر:</strong> أسلوب تقليدي أقل تكلفة، لكنه يسبب تصلباً عند منطقة الانتقال مما يجعله أكثر عرضة للكسر تحت الاهتزازات القوية.</li>
+    </ul>
+
+    <h2>2. مقارنة فنية: القضبان المضفرة مقابل الصفائحية والمصمتة</h2>
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:right">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">المعيار الهندسي</th>
+            <th style="padding:12px;border:1px solid var(--bd)">القضيب المضفر المرن</th>
+            <th style="padding:12px;border:1px solid var(--bd)">القضيب الصفائحي المرن</th>
+            <th style="padding:12px;border:1px solid var(--bd)">قضيب النحاس الصلب المصمت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>المرونة ودرجات الحرية</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">مرونة ثلاثية الأبعاد 3D (انحناء، لي محوري، تمدد)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">انحناء في مستوى واحد 2D فقط</td>
+            <td style="padding:10px;border:1px solid var(--bd)">منعدمة (قضيب صلب تماماً)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>امتصاص الاهتزازات</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">ممتاز (&gt;10,000,000 دورة اهتزازية دون كسر)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">متوسط (عرضة لتصدع الصفائح)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">منعدم (ينقل كامل الاهتزاز إلى العوازل)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>التأثير السطحي (Skin Effect)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">مقاومة مترددة منخفضة بفضل كبر المساحة السطحية</td>
+            <td style="padding:10px;border:1px solid var(--bd)">انخفاض معتدل في التأثير السطحي</td>
+            <td style="padding:10px;border:1px solid var(--bd)">مفاقيد سطحية عالية عند الترددات فوق 400 هرتز</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>كثافة التيار الموصى بها</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">2.5 إلى 4.0 أمبير/مم² (تبريد حراري ذاتي)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">2.8 إلى 4.5 أمبير/مم²</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1.8 إلى 3.0 أمبير/مم²</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>امتصاص تمدد خلايا بطاريات BESS</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">يمتص تمدد وانتفاخ الخلايا بالكامل دون إجهاد</td>
+            <td style="padding:10px;border:1px solid var(--bd)">يتطلب تشكيل قوس انحناء مسبق (Omega)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">يؤدي لتكسر أقطاب الخلايا واللحامات</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. حسابات سعة التيار وجدول المقاطع القياسية</h2>
+    <p>
+      يعتمد تحديد مقطع القضيب المضفر على مقدار الارتفاع الحراري المسموح به فوق درجة الحرارة المحيطة (30 أو 50 درجة مئوية). ويوضح الجدول التالي سعات التيار المستمر لمقاطع يومين القياسية عند حرارة محيطة 30 درجة مئوية.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:right">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">مساحة المقطع (مم²)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">الأبعاد الاسرية ع &times; س (مم)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">التيار المستمر (&Delta;T = 30&deg;C)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">التيار المستمر (&Delta;T = 50&deg;C)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">المقاومة عند 20&deg;C (مللي أوم/م)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>16 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">15 &times; 1.5 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">105 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">135 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">1.12 م.أوم/م</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>25 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">20 &times; 2.0 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">145 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">185 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.72 م.أوم/م</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>35 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">25 &times; 2.5 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">180 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">230 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.51 م.أوم/م</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>50 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">25 &times; 3.0 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">225 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">290 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.36 م.أوم/م</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>70 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">30 &times; 3.5 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">285 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">365 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.26 م.أوم/م</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>95 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">35 &times; 4.0 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">340 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">440 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.19 م.أوم/م</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>120 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">40 &times; 4.5 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">395 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">510 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.15 م.أوم/م</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>150 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">50 &times; 5.0 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">460 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">590 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.12 م.أوم/م</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>200 مم²</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">60 &times; 5.5 مم</td>
+            <td style="padding:10px;border:1px solid var(--bd)">560 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">720 أمبير</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.09 م.أوم/م</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. أنواع الطلاء السطحي: النحاس النقي مقابل المطلي بالقصدير والفضة</h2>
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:right">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">نوع الطلاء</th>
+            <th style="padding:12px;border:1px solid var(--bd)">السماكة النموذجية</th>
+            <th style="padding:12px;border:1px solid var(--bd)">أقصى حرارة تشغيل مستمرة</th>
+            <th style="padding:12px;border:1px solid var(--bd)">مقاومة التآكل</th>
+            <th style="padding:12px;border:1px solid var(--bd)">التوافق الجلفاني</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>النحاس الإلكتروليتي النقي (الأحمر)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">بدون طلاء</td>
+            <td style="padding:10px;border:1px solid var(--bd)">100 درجة مئوية</td>
+            <td style="padding:10px;border:1px solid var(--bd)">منخفضة (يتأكسد في الرطوبة)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">نحاس مع نحاس فقط (تآكل جلفاني شديد مع الألمنيوم)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>النحاس المطلي بالقصدير كهربائياً</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 إلى 12 ميكرومتر</td>
+            <td style="padding:10px;border:1px solid var(--bd)">135 درجة مئوية</td>
+            <td style="padding:10px;border:1px solid var(--bd)">عالية (حاجز ممتاز ضد الرطوبة والكبريت)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">متوافق مع النحاس والقصدير والألمنيوم دون رقائق ثنائية المعدن</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>النحاس المطلي بالفضة</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">5 إلى 15 ميكرومتر</td>
+            <td style="padding:10px;border:1px solid var(--bd)">200 درجة مئوية</td>
+            <td style="padding:10px;border:1px solid var(--bd)">استثنائية (كبريتيد الفضة يظل موصلاً)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">مثالي لنقاط التلامس المتحركة والترددات العالية</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. التطبيقات الحيوية: تخزين الطاقة BESS واللوحات الكهربائية</h2>
+    <p>
+      في محطات تخزين الطاقة باستخدام بطاريات LiFePO4 سعة 280Ah و314Ah، تتمدد الخلايا المنشورية وتتقلص مجهرياً مع كل دورة شحن وتفريغ. ويؤدي استخدام القضبان الصلبة إلى كسر أقطاب التوصيل المسحوبة بالليزر مما يسبب تسرب السائل الإلكتروليتي. وتضمن الوصلات المضفرة التكيف التام مع هذا التمدد، فضلاً عن امتصاص اهتزازات محولات القدرة العالية.
+    </p>
+
+    <h2>6. أفضل ممارسات التركيب وعزوم الربط</h2>
+    <ul>
+      <li><strong>تنظيف الأسطح:</strong> إزالة الزيوت بكحول الإيزوبروبيل ووضع طبقة مجهرية من شحم التلامس الكهربائي المانع للأكسدة.</li>
+      <li><strong>حلقات بيلفيل الزنبركية:</strong> تركيب حلقات مخروطية DIN 6796 تحت الصواميل للحفاظ على ضغط ميكانيكي مستمر عند تغير درجات الحرارة.</li>
+      <li><strong>عزوم الربط المعتمدة:</strong> M6 (9.5 نيوتن.متر)، M8 (24 نيوتن.متر)، M10 (48 نيوتن.متر)، M12 (80 نيوتن.متر).</li>
+    </ul>
+
+    <h2>الأسئلة الشائعة (FAQ)</h2>
+    <div class="faq-item">
+      <h3>ما هو الفرق بين قضيب التوصيل المضفر والقضيب المرن الصفائحي؟</h3>
+      <p>يُنسج قضيب التوصيل النحاسي المضفر من مئات الأسلاك النحاسية الدقيقة موفراً مرونة ثلاثية الأبعاد 3D في كافة الاتجاهات. أما القضيب الصفائحي فينثني في مستوى واحد فقط 2D ولا يتحمل اللي المحوري دون إجهاد ميكانيكي.</p>
+    </div>
+    <div class="faq-item">
+      <h3>لماذا تفضل الوصلات النحاسية المضفرة في أنظمة تخزين الطاقة بالبطاريات (BESS)؟</h3>
+      <p>تتعرض خلايا الليثيوم للتمدد والانكماش المجهري المستمر أثناء دورات الشحن والتفريغ. تمتص الوصلات المضفرة هذا التمدد والاهتزازات بالكامل دون تسليط إجهادات على أقطاب البطاريات.</p>
+    </div>
+    <div class="faq-item">
+      <h3>متى يجب اختيار النحاس المطلي بالقصدير بدلاً من النحاس النقي؟</h3>
+      <p>يجب اختيار النحاس المطلي بالقصدير في البيئات الرطبة أو الصناعية وعند التوصيل بأطراف الألمنيوم لمنع التآكل الجلفاني.</p>
+    </div>
+    <div class="faq-item">
+      <h3>كيف يتم حساب سعة الحمل للتيار (Ampacity) للقضبان المضفرة؟</h3>
+      <p>تعتمد سعة التيار على مساحة المقطع بالمم المربع ومعدل الارتفاع الحراري والتهوية. تتراوح الكثافة بين 3.0 إلى 4.5 أمبير/مم² للمقاطع حتى 50 مم²، وتنخفض إلى 2.0 - 2.5 أمبير/مم² للمقاطع الكبيرة فوق 200 مم².</p>
+    </div>
+    <div class="faq-item">
+      <h3>ما هو عزم الربط الموصى به لأطراف التوصيل المضفرة؟</h3>
+      <p>عزوم الربط القياسية هي 9.5 نيوتن.متر لـ M6، و24 نيوتن.متر لـ M8، و48 نيوتن.متر لـ M10، و80 نيوتن.متر لـ M12 مع حلقات بيلفيل الزنبركية (DIN 6796).</p>
+    </div>
+  </section>
+
+  <section class="blog-cta" style="background:var(--bgc2);border-radius:12px;padding:2.5rem;margin:3rem 0;text-align:center;border:1px solid var(--bd)">
+    <h2 style="font-size:1.75rem;margin-bottom:1rem">قضبان نحاسية مرنة مخصصة للوحات وأنظمة BESS</h2>
+    <p style="font-size:1.05rem;max-width:650px;margin:0 auto 1.5rem;color:var(--text)">
+      تصنع شركة تشجيانغ يومين للكهرباء قضبان التوصيل النحاسية المضفرة حسب الطلب بطلاء القصدير أو النحاس النقي ووصلات اللحام بالانتشار الجزيئي وفقاً لمخططاتكم الهندسية الدقيقة.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/contact" class="ncta" style="font-size:1rem;padding:0.75rem 1.75rem">طلب عرض سعر هندسي</a>
+      <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" class="ncta" style="background:#25D366;border-color:#25D366;font-size:1rem;padding:0.75rem 1.75rem">محادثة عبر واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div class="ftr-c">
+      <h3>شركة تشجيانغ يومين للكهرباء المحدودة</h3>
+      <p>مصنع متخصص في معدات توزيع الطاقة الكهربائية، وعدادات الطاقة، ومحولات التيار، وقضبان التوصيل النحاسية المرنة.</p>
+      <p>العنوان: المنطقة الصناعية تشاوتشيان، بلدة ليوشي، يويهتشينغ، تشجيانغ، الصين</p>
+      <p>البريد الإلكتروني: info@cnyomin.com | هاتف: +86 190 1654 3301</p>
+    </div>
+    <div class="ftr-c">
+      <h3>فئات المنتجات</h3>
+      <ul>
+        <li><a href="/products/flexible-busbar">قضبان التوصيل النحاسية المرنة</a></li>
+        <li><a href="/products/energy-meter">عدادات الطاقة الرقمية</a></li>
+        <li><a href="/products/current-transformer">محولات التيار الكهربائي</a></li>
+        <li><a href="/products/voltage-regulator">مثبتات الجهد ومحولات التباين</a></li>
+        <li><a href="/products/terminal-connector">أطراف التوصيل والروابط</a></li>
+      </ul>
+    </div>
+    <div class="ftr-c">
+      <h3>التنقل</h3>
+      <ul>
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/about">من نحن</a></li>
+        <li><a href="/solutions">الحلول الهندسية</a></li>
+        <li><a href="/blog">المدونة الفنية</a></li>
+        <li><a href="/contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-bot">
+    <p>&copy; 2026 شركة تشجيانغ يومين للكهرباء المحدودة. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu'est-ce qu'un transformateur variable : principe, types et dimensionnement | Yomin Electric</title>
+<meta name="description" content="Guide explicatif sur les transformateurs variables (variacs) : autotransformateur torique, balai de charbon, r&eacute;gulation monophas&eacute;e et triphas&eacute;e motoris&eacute;e.">
+<meta property="og:title" content="Qu'est-ce qu'un transformateur variable : principe, types et dimensionnement | Yomin Electric">
+<meta property="og:description" content="Guide explicatif sur les transformateurs variables (variacs) : autotransformateur torique, balai de charbon, r&eacute;gulation monophas&eacute;e et triphas&eacute;e motoris&eacute;e.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-variable-transformer/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/what-is-variable-transformer-fr">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-variable-transformer-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-variable-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-variable-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-variable-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-variable-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-variable-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Qu'est-ce qu'un transformateur variable : principe de fonctionnement, types et dimensionnement",
+      "description": "Guide explicatif sur les transformateurs variables (variacs) : autotransformateur torique, balai de charbon, régulation monophasée et triphasée motorisée.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-variable-transformer/hero.png",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "fr",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-variable-transformer-fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence fondamentale entre un transformateur variable et un transformateur abaisseur classique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un transformateur classique possède deux enroulements séparés au rapport de spires fixe délivrant une tension constante. Un transformateur variable (variac) est un autotransformateur bobiné sur un noyau toroïdal continu, muni d'un curseur à balai de charbon frottant sur les spires mises à nu pour ajuster de façon continue la tension de 0V à 100% ou 115% de la tension d'entrée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un transformateur variable offre-t-il une isolation galvanique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Les variacs standard sont des autotransformateurs partageant un bobinage continu entre le primaire et le secondaire avec un neutre commun. En cas de besoin d'isolation diélectrique totale pour des bancs d'essais sécurisés, un transformateur d'isolement 1:1 dédié doit être raccordé en série."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi utilise-t-on un balai de charbon au lieu d'un contact en cuivre ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lors de la rotation du curseur, le contact ponte inévitablement deux spires adjacentes. Un contact métallique en cuivre pur créerait une spire fermée en court-circuit conduisant des centaines d'ampères, provoquant la soudure immédiate du contact et la destruction du bobinage. Le balai de graphite possède une résistance transversale spécialement calibrée limitant les courants de circulation à des valeurs inoffensives."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre le raccordement direct et le raccordement survolteur (boost) ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En raccordement direct (0 à 100%), le secteur est appliqué sur la totalité du bobinage (0 à 230V). En raccordement survolteur (boost), le réseau est raccordé sur une prise intermédiaire, permettant au curseur de balayer jusqu'à 115% ou 117% de la tension d'entrée (jusqu'à 250V ou 280V) pour compenser les chutes de tension de ligne."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment dimensionner un transformateur variable pour un moteur électrique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les moteurs asynchrones appellent un courant de démarrage de 5 à 7 fois leur intensité nominale. Il convient de surdimensionner le variac à 150% - 200% du courant nominal du moteur pour éviter l'érosion par arcs microscopiques sur le balai de charbon lors des démarrages."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.yominelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.yominelectric.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Qu'est-ce qu'un Transformateur Variable",
+          "item": "https://www.yominelectric.com/blog/what-is-variable-transformer-fr"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<nav class="n-bar" role="navigation" aria-label="Navigation principale">
+  <a href="/" class="n-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44"></a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Accueil</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">Produits <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Compteurs d'&Eacute;nergie</span></a>
+        <a href="/products/voltage-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">R&eacute;gulateurs de Tension</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Transformateurs Variables</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Transformateurs de Courant</span></a>
+        <a href="/products/flexible-busbar"><span class="mega-icon">&#128268;</span><span class="mega-name">Barres Souples Cuivre</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Bornes et Connecteurs</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">Tous les Produits &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem">Processus</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem">&Agrave; Propos</a></li>
+    <li role="none"><a href="/contact" role="menuitem">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la langue">
+      <button class="lbtn" id="lbtn" aria-label="Langue actuelle : Fran&ccedil;ais">
+        <span id="lf"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span><span id="lc">FR</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt act" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Mode sombre" aria-label="Activer le mode sombre">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Mode clair" aria-label="Activer le mode clair">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta">Devis</a>
+    <button class="ham" id="ham" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Menu de navigation mobile">
+  <button class="mob-x" id="mobX" aria-label="Fermer le menu">&#10005;</button>
+  <a href="/">Accueil</a>
+  <a href="/products">Produits</a>
+  <a href="/solutions">Solutions</a>
+  <a href="/process">Processus</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about">&Agrave; propos</a>
+  <a href="/contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb act" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb">
+      <a href="/">Accueil</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Qu'est-ce qu'un Transformateur Variable</span>
+    </div>
+    <h1>Qu'est-ce qu'un transformateur variable : principe de fonctionnement, types et dimensionnement</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div>
+        <strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-17">17 d&eacute;cembre 2026</time> &bull; <span>Lecture : 15 min</span> &bull; <span>Article Technique Explicatif</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/what-is-variable-transformer/hero.webp" alt="Autotransformateurs variables industriels Yomin TDGC2 et TSGC2 a noyau torique et balai de charbon" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">
+      Un <strong>transformateur variable</strong> (souvent d&eacute;sign&eacute; par l'antonomase <strong>variac</strong> ou autotransformateur &agrave; r&eacute;glage continu) est un appareil &eacute;lectrom&eacute;canique permettant de faire varier une tension alternative de mani&egrave;re continue et progressive, de z&eacute;ro volt jusqu'&agrave; la pleine tension du r&eacute;seau ou m&ecirc;me &agrave; une valeur l&eacute;g&egrave;rement sup&eacute;rieure (mode survolteur). Contrairement aux gradateurs &eacute;lectroniques &agrave; triacs ou &agrave; d&eacute;coupage qui hachent la sinuso&iuml;de, le variac fonctionne par pure induction &eacute;lectromagn&eacute;tique sur un noyau toro&iuml;dal, garantissant une onde sinuso&iuml;dale parfaite, sans harmoniques parasites ni perturbations radio&eacute;lectriques (CEM). Cet article technique d&eacute;taille le principe physique, le r&ocirc;le du balai en graphite, les configurations monophas&eacute;es et triphas&eacute;es motoris&eacute;es et les r&egrave;gles de s&eacute;lection industrielle.
+    </p>
+
+    <h2>1. Principe de Fonctionnement et Topologie &Eacute;lectrom&eacute;canique</h2>
+    <p>
+      Le transformateur variable repose sur la topologie de l'autotransformateur : un unique enroulement continu sert &agrave; la fois de primaire et de secondaire.
+    </p>
+
+    <h3>Noyau Toro&iuml;dal en T&ocirc;le Magn&eacute;tique &agrave; Grains Orient&eacute;s</h3>
+    <p>
+      Le circuit magn&eacute;tique est constitu&eacute; d'une bande continue d'acier au silicium &agrave; grains orient&eacute;s (CRGO) enroul&eacute;e en un tore sans entrefer, assurant un rendement &eacute;lev&eacute; (&gt;98%) et un tr&egrave;s faible courant magn&eacute;tisant &agrave; vide.
+    </p>
+    <p>
+      Sur la piste circulaire de commutation, l'&eacute;mail isolant du fil de cuivre est rectifi&eacute; et poli au micron pr&egrave;s, exposant les spires successives au contact du balai mobile.
+    </p>
+
+    <h3>La M&eacute;canique du Balai en Graphite et la R&eacute;sistance Transversale</h3>
+    <p>
+      Pour &eacute;viter qu'un contact m&eacute;tallique ne court-circuite deux spires cons&eacute;cutives lors de la man&oelig;uvre du curseur (ce qui engendrerait des centaines d'amp&egrave;res de circulation et br&ucirc;lerait le cuivre), on utilise un balai en graphite &agrave; haute r&eacute;sistance transversale et faible r&eacute;sistance axiale. Cette propri&eacute;t&eacute; limite le courant de circulation inter-spires &agrave; quelques milliamp&egrave;res tout en conduisant le courant de charge sans surchauffe.
+    </p>
+
+    <h2>2. Formulation Math&eacute;matique du Rapport de Transformation</h2>
+    <p>
+      Chaque spire de l'enroulement embrassant le m&ecirc;me flux magn&eacute;tique dans le tore, la tension par spire ($e_t$) est uniforme :
+    </p>
+    <div style="background:var(--bgc2);border-left:4px solid var(--ac);padding:1.2rem;margin:1.5rem 0;font-family:monospace;font-size:1.05rem">
+      V<sub>out</sub> = V<sub>in</sub> &times; (N<sub>actif</sub> / N<sub>total</sub>)
+    </div>
+    <p>
+      En tournant le bouton de commande sur un angle de 0&deg; &agrave; 320&deg;, l'utilisateur r&egrave;gle le nombre de spires actives $N_{actif}$, fournissant une r&eacute;solution analogique continue avec une stabilit&eacute; remarquable.
+    </p>
+
+    <h2>3. Tableau Comparatif : Variac vs Gradateur &agrave; Triac vs Gradateur Num&eacute;rique</h2>
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Caract&eacute;ristique</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Autotransformateur Variable (Variac)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Gradateur &agrave; Triac / Thyristor</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Variateur &Eacute;lectronique (Onduleur PWM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Forme de l'Onde de Sortie</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Sinuso&iuml;de pure non d&eacute;form&eacute;e (THD &lt; 0,5%)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Onde hach&eacute;e fortement d&eacute;form&eacute;e (THD &gt; 40%)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Sinuso&iuml;de reconstitu&eacute;e par MLI (THD 2&ndash;5%)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Perturbations CEM / Rayonnement</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Nulles (pas de commutation rapide)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Tr&egrave;s &eacute;lev&eacute;es (n&eacute;cessite filtres RFI lourds)</td>
+            <td style="padding:10px;border:1px solid var(--bd)&Eacute;lev&eacute;es (dv/dt de commutation)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Rendement &Eacute;nerg&eacute;tique (&eta;)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">98% &agrave; 99%</td>
+            <td style="padding:10px;border:1px solid var(--bd)">95% &agrave; 97%</td>
+            <td style="padding:10px;border:1px solid var(--bd)">88% &agrave; 94%</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Comportement sur Charges Inductives</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Parfaitement insensible au cosinus &phi;</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Instabilit&eacute; et surtensions de coupure</td>
+            <td style="padding:10px;border:1px solid var(--bd)">D&eacute;classement en puissance r&eacute;active</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Gamme Industrielle : Mod&egrave;les Monophas&eacute;s TDGC2 et Triphas&eacute;s TSGC2</h2>
+    <p>
+      Yomin Electric fabrique deux s&eacute;ries principales r&eacute;pondant aux normes industrielles internationales :
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">S&eacute;rie Yomin</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Phase</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Tension d'Entr&eacute;e</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Tension de Sortie</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Puissance (kVA)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Commande</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TDGC2 (Monophas&eacute;)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">1 Phase, 2 Fils</td>
+            <td style="padding:10px;border:1px solid var(--bd)">220 V AC / 230 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &agrave; 250 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0,5 kVA &agrave; 10 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Bouton rotatif manuel</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TSGC2 (Triphas&eacute;)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 Phases, 4 Fils (Y)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">380 V AC / 400 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &agrave; 430 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 kVA &agrave; 30 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Volant manuel synchronis&eacute;</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TSGC2J (Motoris&eacute;)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 Phases, 4 Fils (Y)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">380 V / 400 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &agrave; 430 V / 0 &agrave; 500 V</td>
+            <td style="padding:10px;border:1px solid var(--bd)">10 kVA &agrave; 100 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Servomoteur synchrone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. R&egrave;gles de Dimensionnement Industriel</h2>
+    <p>
+      Le dimensionnement d'un variac est dict&eacute; par le <strong>courant maximal admissible par le balai ($I_{max}$)</strong>, et non par la puissance apparente kVA &agrave; basse tension :
+    </p>
+    <ul>
+      <li><strong>Courant Limite :</strong> Sur un appareil de 5 kVA sous 250V ($I_{max} = 20	ext{ A}$), si la tension r&eacute;gl&eacute;e est de 50V, le courant disponible reste limit&eacute; &agrave; 20A, soit une puissance effective de $50	ext{ V} 	imes 20	ext{ A} = 1\,000	ext{ VA}$ (1 kVA).</li>
+      <li><strong>Pointes de D&eacute;marrage Moteur :</strong> Pr&eacute;voir un coefficient de s&eacute;curit&eacute; de 1,5 &agrave; 2 pour absorber les courants d'appel des moteurs et transformateurs sans &eacute;roder le balai.</li>
+    </ul>
+
+    <h2>6. Maintenance et Remplacement du Balai de Charbon</h2>
+    <p>
+      Tous les 12 &agrave; 18 mois :
+    </p>
+    <ul>
+      <li>Nettoyer la piste de cuivre avec un chiffon non pelucheux imbib&eacute; d'alcool isopropylique. Ne jamais utiliser de papier de verre.</li>
+      <li>Remplacer le balai de graphite lorsque son &eacute;paisseur r&eacute;siduelle est inf&eacute;rieure &agrave; 3 mm pour &eacute;viter que le support m&eacute;tallique ne raye l'enroulement.</li>
+    </ul>
+
+    <h2>Foire Aux Questions (FAQ)</h2>
+    <div class="faq-item">
+      <h3>Quelle est la différence fondamentale entre un transformateur variable et un transformateur abaisseur classique ?</h3>
+      <p>Un transformateur classique possède deux enroulements séparés au rapport de spires fixe. Un transformateur variable est un autotransformateur toroïdal à curseur permettant d'ajuster de façon continue la tension de 0V à 100% ou 115% de la tension d'entrée.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Un transformateur variable offre-t-il une isolation galvanique ?</h3>
+      <p>Non. Les variacs standard partagent un bobinage continu entre entrée et sortie avec un neutre commun. En cas de besoin d'isolement, un transformateur d'isolement 1:1 doit être ajouté en amont.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Pourquoi utilise-t-on un balai de charbon au lieu d'un contact en cuivre ?</h3>
+      <p>Un contact métallique ponterait deux spires adjacentes en court-circuit franc, détruisant l'enroulement. Le balai de graphite possède une résistance transversale spécialement calibrée limitant les courants de circulation.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Quelle est la différence entre le raccordement direct et le raccordement survolteur (boost) ?</h3>
+      <p>En raccordement direct, la sortie va de 0 à 100%. En raccordement survolteur, l'entrée est connectée sur une prise intermédiaire, permettant d'atteindre jusqu'à 115% de la tension réseau pour compenser les chutes de tension.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Comment dimensionner un transformateur variable pour un moteur électrique ?</h3>
+      <p>Les moteurs asynchrones appelant un courant d'appel important, il convient de surdimensionner le variac à 150% - 200% du courant nominal du moteur.</p>
+    </div>
+  </section>
+
+  <section class="blog-cta" style="background:var(--bgc2);border-radius:12px;padding:2.5rem;margin:3rem 0;text-align:center;border:1px solid var(--bd)">
+    <h2 style="font-size:1.75rem;margin-bottom:1rem">Transformateurs Variables et R&eacute;gulateurs Industriels</h2>
+    <p style="font-size:1.05rem;max-width:650px;margin:0 auto 1.5rem;color:var(--text)">
+      Zhejiang Yomin Electric fabrique des autotransformateurs variables TDGC2 et TSGC2, des ensembles motoris&eacute;s et des r&eacute;gulateurs de tension &agrave; servomoteur de 0,5 kVA &agrave; 100 kVA.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/contact" class="ncta" style="font-size:1rem;padding:0.75rem 1.75rem">Demander les Sp&eacute;cifications</a>
+      <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" class="ncta" style="background:#25D366;border-color:#25D366;font-size:1rem;padding:0.75rem 1.75rem">Contacter sur WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div class="ftr-c">
+      <h3>Zhejiang Yomin Electric Co., Ltd.</h3>
+      <p>Fabricant sp&eacute;cialis&eacute; de transformateurs variables toro&iuml;daux, r&eacute;gulateurs de tension servomoteurs et compteurs d'&eacute;nergie.</p>
+      <p>Adresse : Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, Chine</p>
+      <p>Email : info@cnyomin.com | T&eacute;l : +86 190 1654 3301</p>
+    </div>
+    <div class="ftr-c">
+      <h3>Cat&eacute;gories de Produits</h3>
+      <ul>
+        <li><a href="/products/voltage-regulator">R&eacute;gulateurs et Stabilisateurs</a></li>
+        <li><a href="/products/variac-transformer">Transformateurs Variables (Variacs)</a></li>
+        <li><a href="/products/energy-meter">Compteurs d'&Eacute;nergie</a></li>
+        <li><a href="/products/current-transformer">Transformateurs de Courant</a></li>
+        <li><a href="/products/flexible-busbar">Barres de Cuivre Souples</a></li>
+      </ul>
+    </div>
+    <div class="ftr-c">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/about">&Agrave; Propos</a></li>
+        <li><a href="/solutions">Solutions</a></li>
+        <li><a href="/blog">Blog Technique</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-bot">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. Tous droits r&eacute;serv&eacute;s.</p>
+  </div>
+</footer>
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>

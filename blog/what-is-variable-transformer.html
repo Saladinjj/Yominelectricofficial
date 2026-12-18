@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Variable Transformer: Working Principle, Types and Sizing | Yomin Electric</title>
+<meta name="description" content="Technical explainer on variable transformers (variacs): toroidal autotransformer topology, carbon brush commutator, single vs three-phase motorized units, and voltage regulation sizing.">
+<meta property="og:title" content="What Is Variable Transformer: Working Principle, Types and Sizing | Yomin Electric">
+<meta property="og:description" content="Technical explainer on variable transformers (variacs): toroidal autotransformer topology, carbon brush commutator, single vs three-phase motorized units, and voltage regulation sizing.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-variable-transformer/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/what-is-variable-transformer">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-variable-transformer">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-variable-transformer">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-variable-transformer-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-variable-transformer-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-variable-transformer-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-variable-transformer">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What Is Variable Transformer: Working Principle, Types and Sizing",
+      "description": "Comprehensive technical explainer on variable transformers (variacs): toroidal autotransformer topology, carbon brush commutator, single vs three-phase motorized units, and voltage regulation sizing.",
+      "image": "https://www.yominelectric.com/assets/images/blog/what-is-variable-transformer/hero.png",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.yominelectric.com/#organization",
+        "name": "Zhejiang Yomin Electric Co., Ltd.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yominelectric.com/assets/images/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.yominelectric.com/blog/what-is-variable-transformer"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the primary difference between a variable transformer and a standard step-down transformer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A standard step-down transformer has fixed primary and secondary windings with a permanent turns ratio, delivering a constant output voltage. A variable transformer (variac) is an autotransformer wound on a continuous toroidal magnetic core, with an adjustable carbon brush mechanism that sweeps across exposed copper turns to deliver smooth, continuously variable AC voltage from 0 volts up to 100% or 115% of the input voltage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a variable transformer provide galvanic isolation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Standard variable transformers operate as autotransformers sharing a single continuous winding between primary input and secondary output. The neutral is common, and the output is electrically referenced directly to the mains supply. If galvanic isolation is required for safety testing or medical equipment, a dedicated 1:1 isolation transformer must be connected in series with the variac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a variable transformer use a carbon brush instead of a copper contact roller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As the wiper transitions between adjacent turns, it inevitably bridges two consecutive copper windings. If a zero-resistance metallic copper contact were used, bridging consecutive turns would create a direct short-circuit loop carrying hundreds of circulating amperes, instantly welding the contact and burning out the winding. A specialized carbon brush possesses engineered transverse resistance that limits circulating inter-turn currents to harmless milliamp levels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between line-voltage rating and over-voltage (boost) connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a standard line-voltage connection (0 to 100%), the AC mains is connected across the full winding (terminals 1 and 5), allowing output adjustment from 0 to 230V or 240V. In an over-voltage boost connection, the input mains is connected to an intermediate tap (terminals 1 and 4), allowing the output brush to sweep beyond the input voltage up to 110% or 117% (e.g., 0 to 250V or 0 to 280V) to compensate for severe line voltage drop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you size a variable transformer for an inductive motor load?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because induction motors draw starting inrush currents of 5 to 7 times full-load current (FLA), variable transformers supplying motorized equipment must be sized based on peak inrush withstand or paired with a soft-start ramp. Sizing the variac for 150% to 200% of continuous motor running current prevents carbon brush pitting and thermal overload during rotor acceleration."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.yominelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.yominelectric.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Is Variable Transformer",
+          "item": "https://www.yominelectric.com/blog/what-is-variable-transformer"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<nav class="n-bar" role="navigation" aria-label="Main navigation">
+  <a href="/" class="n-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44"></a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/flexible-busbar"><span class="mega-icon">&#128268;</span><span class="mega-name">Flexible Busbars</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: English">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>What Is Variable Transformer</span>
+    </div>
+    <h1>What Is Variable Transformer: Working Principle, Types and Sizing</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div>
+        <strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-17">December 17, 2026</time> &bull; <span>14 min read</span> &bull; <span>Technical Explainer</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/what-is-variable-transformer/hero.webp" alt="Yomin TDGC2 and TSGC2 industrial variable autotransformers featuring toroidal core and carbon brush commutator mechanism" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">
+      A <strong>variable transformer</strong> (commonly known by the genericized trademark <strong>variac</strong>, or continuously adjustable autotransformer) is an electrical AC voltage regulating machine that delivers a stepless, distortion-free output voltage from zero up to line voltage or elevated over-voltage levels. Unlike solid-state electronic phase-angle thyristor (SCR) dimmers or switched-mode power converters, a variable transformer modifies AC voltage through true electromagnetic induction across a toroidal magnetic core. This preserves a pure sinusoidal output waveform with zero harmonic distortion, negligible radio-frequency interference (RFI), and high efficiency exceeding 98%. From precision industrial testing laboratories and dielectric breakdown testers to automated servo voltage stabilizers, variable transformers serve as the foundational hardware for variable AC power control. This technical explainer examines core electromagnetic topologies, carbon brush commutator dynamics, manual versus motorized configurations, and rigorous engineering selection criteria.
+    </p>
+
+    <h2>1. Core Working Principle and Electromechanical Topology</h2>
+    <p>
+      To understand how a variable transformer operates, one must examine its magnetic circuit and winding architecture. Standard double-wound transformers rely on two physically isolated windings (primary and secondary) linked via magnetic flux in a laminated silicon steel core. In contrast, a variable transformer is built as a single continuous winding sharing primary and secondary turns&mdash;an <strong>autotransformer topology</strong>.
+    </p>
+
+    <h3>Toroidal Core and Polished Commutator Track</h3>
+    <p>
+      The magnetic circuit consists of a high-permeability, grain-oriented silicon steel (CRGO) tape tightly wound into a seamless, gapless toroid. A single layer of heavy-gauge magnet copper wire with Class H ($180^\circ	ext{C}$) polyimide enamel insulation is wound symmetrically around the circumference of the toroid.
+    </p>
+    <p>
+      Along an annular surface of the winding, the insulating enamel is ground away and polished with microscopic precision to expose bare copper turn segments, forming a continuous circular commutator track.
+    </p>
+
+    <h3>The Carbon Brush Commutator Mechanism</h3>
+    <p>
+      A spring-loaded wiper assembly rotates around the central shaft of the toroid. Attached to the arm is a specialized carbon-graphite brush designed with precise directional electrical resistance:
+    </p>
+    <ul>
+      <li><strong>Longitudinal Resistance (Low):</strong> The brush maintains very low contact resistance along its axial height, conducting full load current into the output terminal with minimal voltage drop.</li>
+      <li><strong>Transverse Resistance (High):</strong> As the brush traverses the exposed commutator track, it inevitably bridges two adjacent copper turns. If a metallic contact were used, bridging consecutive turns would create a closed short-circuit loop around the core carrying hundreds of amperes, causing instantaneous contact welding and burning the winding. The engineered transverse resistance of the carbon brush limits inter-turn circulating current to harmless milliampere levels while maintaining unbroken contact with the load.</li>
+    </ul>
+
+    <h2>2. Mathematical Voltage Transformation and Turns Ratio</h2>
+    <p>
+      Because all turns reside on the same magnetic core and encompass the exact same magnetic flux ($\Phi$), the voltage induced per turn ($e_t$) is strictly uniform across the entire winding:
+    </p>
+    <div style="background:var(--bgc2);border-left:4px solid var(--ac);padding:1.2rem;margin:1.5rem 0;font-family:monospace;font-size:1.05rem">
+      e<sub>t</sub> = &minus;N &times; (d&Phi; / dt) = V<sub>in</sub> / N<sub>total</sub>
+    </div>
+    <p>
+      The output voltage ($V_{out}$) tapped between the common neutral terminal and the rotating carbon brush contact is directly proportional to the number of active turns ($N_{active}$) selected by the shaft position:
+    </p>
+    <div style="background:var(--bgc2);border-left:4px solid var(--ac);padding:1.2rem;margin:1.5rem 0;font-family:monospace;font-size:1.05rem">
+      V<sub>out</sub> = V<sub>in</sub> &times; (N<sub>active</sub> / N<sub>in</sub>)
+    </div>
+    <p>
+      By rotating the control dial from 0&deg; to approximately 320&deg;, the engineer continuously modulates $N_{active}$ from 0 turns up to $N_{total}$, providing smooth stepless voltage regulation with infinite resolution.
+    </p>
+
+    <h2>3. Technical Comparison: Variable Transformer vs SCR Dimmer vs Tap Changer vs Inverter</h2>
+    <p>
+      Engineers have several technological choices when regulating AC power. The following matrix compares the core performance parameters of variable transformers against solid-state phase controllers, on-load tap changers, and electronic frequency inverters.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Design Parameter</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Variable Autotransformer (Variac)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">SCR Phase-Angle Controller (Dimmer)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Step-Tap Relay Transformer</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Solid-State Inverter (PWM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Output Waveform Quality</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Pure undistorted sine wave (THD &lt; 0.5%)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Chopped non-sinusoidal (THD &gt; 30&ndash;60%)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Sinusoidal (stepped transitions)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Synthesized PWM sine wave (THD 2&ndash;5%)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Voltage Regulation Resolution</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Continuous, stepless analog resolution</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Continuous electronic gate firing</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Coarse discrete steps (typically &plusmn;2.5% to &plusmn;5%)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Digital software resolution</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Electromagnetic Noise (EMI/RFI)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Zero EMI/RFI generation</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Severe high-frequency RFI and line noise</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Minor relay contact arcing</td>
+            <td style="padding:10px;border:1px solid var(--bd)">High switching dv/dt noise (requires filters)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Short-Circuit &amp; Inrush Withstand</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">High (heavy copper wire handles 10&times; surge)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Very low (semiconductors blow in micro-seconds)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">High (copper winding withstand)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Moderate (trips electronic overload)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Power Efficiency (&eta;)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">98% &ndash; 99% (negligible magnetizing losses)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">95% &ndash; 97% (heat sink losses)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">97% &ndash; 98.5%</td>
+            <td style="padding:10px;border:1px solid var(--bd)">88% &ndash; 94% (switching &amp; filter losses)</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>Load Power Factor Sensitivity</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">Independent of PF (unity, inductive, capacitive)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Severe instability on low inductive PF</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Independent of PF</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Requires reactive current derating</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Classifications: Manual vs Motorized, Single-Phase vs Three-Phase</h2>
+    <p>
+      Industrial variable transformers are manufactured in distinct physical formats to serve manual testing or automated process control.
+    </p>
+
+    <h3>Single-Phase Models (Yomin TDGC2 Series)</h3>
+    <p>
+      Consisting of a single toroidal winding wound on an annular core, single-phase units accept standard 110V, 120V, 220V, or 240V AC inputs and provide output voltage adjustment from 0 to 250V or 0 to 300V. They are primarily applied in benchtop power supplies, instrument calibration, and laboratory environmental burn-in ovens.
+    </p>
+
+    <h3>Three-Phase Ganged Models (Yomin TSGC2 Series)</h3>
+    <p>
+      Three identical single-phase toroidal cores are stacked vertically on a common stainless steel central shaft. Each phase winding operates independently across a 3-phase, 4-wire Wye (Star) system with a shared neutral line. A synchronized mechanical linkage rotates all three carbon brush assemblies simultaneously, maintaining phase balance within &plusmn;0.5% across output spans from 0 to 430V or 0 to 500V line-to-line.
+    </p>
+
+    <h3>Manual Rotary Dial vs Motorized Servo Actuation</h3>
+    <p>
+      While benchtop units feature a direct-drive front-panel control knob, automated industrial applications incorporate a reversible synchronous AC or stepper gear motor coupled to the wiper shaft. When wired to an electronic micro-controller and sensing circuit, the motorized variac forms the core regulating element of a high-precision, heavy-duty <strong>servo voltage stabilizer</strong>, automatically correcting grid fluctuations at up to 20 to 40 volts per second.
+    </p>
+
+    <div style="overflow-x:auto;margin:2rem 0">
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+        <thead>
+          <tr style="background:var(--bgc2);border-bottom:2px solid var(--bd)">
+            <th style="padding:12px;border:1px solid var(--bd)">Yomin Model Series</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Phase Configuration</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Standard Input Voltage</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Output Voltage Range</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Rated Power Capacity (kVA)</th>
+            <th style="padding:12px;border:1px solid var(--bd)">Drive Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TDGC2-0.5 / 1 / 2</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">1-Phase, 2-Wire</td>
+            <td style="padding:10px;border:1px solid var(--bd)">220 V AC (50/60 Hz)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &ndash; 250 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0.5 kVA &ndash; 2 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Manual Rotary Dial</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TDGC2-3 / 5 / 10</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">1-Phase, 2-Wire</td>
+            <td style="padding:10px;border:1px solid var(--bd)">220 V AC (50/60 Hz)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &ndash; 250 V / 0 &ndash; 300 V</td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 kVA &ndash; 10 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Manual Dial / Motorized Optional</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TSGC2-3 / 6 / 9</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3-Phase, 4-Wire Wye</td>
+            <td style="padding:10px;border:1px solid var(--bd)">380 V AC (50/60 Hz)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &ndash; 430 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">3 kVA &ndash; 9 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Manual Multi-Deck Ganged</td>
+          </tr>
+          <tr style="background:var(--bgc2)">
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TSGC2-15 / 20 / 30</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3-Phase, 4-Wire Wye</td>
+            <td style="padding:10px;border:1px solid var(--bd)">380 V AC (50/60 Hz)</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &ndash; 430 V AC</td>
+            <td style="padding:10px;border:1px solid var(--bd)">15 kVA &ndash; 30 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Manual Handwheel / Servo Motor</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--bd)"><strong>TSGC2J (Motorized)</strong></td>
+            <td style="padding:10px;border:1px solid var(--bd)">3-Phase, 4-Wire Wye</td>
+            <td style="padding:10px;border:1px solid var(--bd)">380 V / 400 V / 415 V</td>
+            <td style="padding:10px;border:1px solid var(--bd)">0 &ndash; 430 V / 0 &ndash; 500 V</td>
+            <td style="padding:10px;border:1px solid var(--bd)">10 kVA &ndash; 100 kVA</td>
+            <td style="padding:10px;border:1px solid var(--bd)">Integrated Synchronous Servo Motor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Sizing and Engineering Selection Guide</h2>
+    <p>
+      Specifying a variable transformer requires careful evaluation of electrical parameters to avoid early brush failure or thermal degradation of the toroidal core insulation:
+    </p>
+
+    <h3>1. Output Current Rating vs kVA Rating</h3>
+    <p>
+      Unlike standard step-down transformers where full kVA is available at any tap, a variable autotransformer is strictly limited by the <strong>maximum continuous wiper current ($I_{max}$)</strong> of its carbon brush. For example, a 5 kVA, 250 V single-phase unit has a maximum rated current of:
+    </p>
+    <div style="background:var(--bgc2);border-left:4px solid var(--ac);padding:1.2rem;margin:1.5rem 0;font-family:monospace;font-size:1.05rem">
+      I<sub>max</sub> = S<sub>rated</sub> / V<sub>max</sub> = 5,000 VA / 250 V = 20 Amperes
+    </div>
+    <p>
+      When operating the transformer at an adjusted output of 50 V, the maximum deliverable current is still 20 A&mdash;yielding an available power output of $50	ext{ V} 	imes 20	ext{ A} = 1,000	ext{ VA}$ (1 kVA). Sizing must be governed by maximum load current, not nominal nameplate kVA at low voltages!
+    </p>
+
+    <h3>2. Line-Voltage vs Over-Voltage (Boost) Wiring Connections</h3>
+    <p>
+      Most industrial variacs feature five terminal studs allowing two wiring topologies:
+    </p>
+    <ul>
+      <li><strong>Line-Voltage Connection:</strong> Input connected across terminals 1 and 5. Output voltage adjusts from 0 to 100% of input voltage (0 to 220V). Full rated current can be drawn across the entire voltage range.</li>
+      <li><strong>Over-Voltage (Boost) Connection:</strong> Input connected across terminals 1 and 4 (intermediate tap). Output voltage adjusts from 0 to 115% or 117% of input voltage (0 to 250V on a 220V line). This enables engineers to compensate for severe line voltage drop or boost voltage during endurance testing. When operating in over-voltage mode, the output current must be derated by 15% to avoid overheating the common input winding section.</li>
+    </ul>
+
+    <h3>3. Motor Inrush and Inductive Sizing Derating</h3>
+    <p>
+      When feeding induction motors, industrial pumps, or high-capacitance power supply banks, starting inrush current can reach 500% to 700% of full-load running current for 1 to 5 seconds. Although copper windings withstand short-duration thermal surges, carbon brushes will suffer surface micro-arcing if inrush current exceeds $3	imes I_{rated}$. For heavy inductive or motor loads, select a variable transformer rated for at least 150% to 200% of continuous running current.
+    </p>
+
+    <h2>6. Maintenance and Carbon Brush Inspection Protocols</h2>
+    <p>
+      To ensure decades of reliable service life, maintenance technicians should conduct periodic physical inspections every 12 to 18 months:
+    </p>
+    <ul>
+      <li><strong>Commutator Track Cleaning:</strong> De-energize the unit and remove the protective perforated steel cover. Wipe the polished copper track with a lint-free cotton cloth dampened with pure isopropyl alcohol to remove accumulated carbon dust and atmospheric oil residue. Never use abrasive sandpaper or emery cloth, which leaves non-conductive particles embedded between copper turns.</li>
+      <li><strong>Carbon Brush Wear Measurement:</strong> Measure the remaining height of the carbon brush block. When the brush has worn down to less than 3 mm of usable thickness above its brass holder, replace the brush assembly immediately. Running a variac with a worn-out brush allows the metallic holder to drag across the copper winding, scoring the turns and causing fatal short circuits.</li>
+      <li><strong>Spring Tension and Alignment:</strong> Verify that the brush arm spring maintains firm, perpendicular pressure against the commutator track. Ensure smooth mechanical travel across the entire 0&deg; to 320&deg; rotation without binding or lateral play.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions (FAQ)</h2>
+    <div class="faq-item">
+      <h3>What is the primary difference between a variable transformer and a standard step-down transformer?</h3>
+      <p>A standard transformer has fixed primary and secondary windings delivering a constant output voltage. A variable transformer is an autotransformer wound on a continuous toroidal magnetic core, with an adjustable carbon brush mechanism that sweeps across exposed copper turns to deliver smooth, continuously variable AC voltage from 0 volts up to 100% or 115% of input voltage.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does a variable transformer provide galvanic isolation?</h3>
+      <p>No. Standard variable transformers operate as autotransformers sharing a single continuous winding between input and output with a common neutral. If galvanic isolation is required for safety testing or medical equipment, a separate 1:1 isolation transformer must be connected in series.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why does a variable transformer use a carbon brush instead of a copper contact roller?</h3>
+      <p>As the wiper transitions between adjacent turns, it inevitably bridges two consecutive copper windings. A metallic copper contact would create a dead short-circuit loop carrying hundreds of amperes, immediately welding the contact. A specialized carbon brush possesses engineered transverse resistance that limits circulating current to harmless levels.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the difference between line-voltage rating and over-voltage (boost) connection?</h3>
+      <p>In a standard line-voltage connection, output adjusts from 0 to 100%. In an over-voltage boost connection, input is wired to an intermediate tap, allowing the output brush to sweep beyond the input voltage up to 115% to compensate for severe utility line voltage drops.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do you size a variable transformer for an inductive motor load?</h3>
+      <p>Because induction motors draw starting inrush currents of 5 to 7 times full-load current, variable transformers supplying motorized equipment must be sized for at least 150% to 200% of continuous running current to prevent carbon brush pitting and thermal overload.</p>
+    </div>
+  </section>
+
+  <section class="blog-cta" style="background:var(--bgc2);border-radius:12px;padding:2.5rem;margin:3rem 0;text-align:center;border:1px solid var(--bd)">
+    <h2 style="font-size:1.75rem;margin-bottom:1rem">Industrial Variable Transformers &amp; Voltage Stabilizers</h2>
+    <p style="font-size:1.05rem;max-width:650px;margin:0 auto 1.5rem;color:var(--text)">
+      Zhejiang Yomin Electric manufactures single-phase TDGC2 and three-phase TSGC2 variable autotransformers, motorized variac assemblies, and high-precision servo voltage stabilizers from 0.5 kVA to 100 kVA.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/contact" class="ncta" style="font-size:1rem;padding:0.75rem 1.75rem">Inquire for Specifications</a>
+      <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" class="ncta" style="background:#25D366;border-color:#25D366;font-size:1rem;padding:0.75rem 1.75rem">Connect on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div class="ftr-c">
+      <h3>Zhejiang Yomin Electric Co., Ltd.</h3>
+      <p>Specialist manufacturer of toroidal variable transformers, servo voltage stabilizers, energy meters, and current transformers.</p>
+      <p>Address: Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+      <p>Email: info@cnyomin.com | Phone: +86 190 1654 3301</p>
+    </div>
+    <div class="ftr-c">
+      <h3>Product Categories</h3>
+      <ul>
+        <li><a href="/products/voltage-regulator">Voltage Stabilizers &amp; Regulators</a></li>
+        <li><a href="/products/variac-transformer">Variac &amp; Variable Transformers</a></li>
+        <li><a href="/products/energy-meter">Digital Energy Meters</a></li>
+        <li><a href="/products/current-transformer">Current Transformers</a></li>
+        <li><a href="/products/flexible-busbar">Flexible Copper Busbars</a></li>
+      </ul>
+    </div>
+    <div class="ftr-c">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/solutions">Solutions</a></li>
+        <li><a href="/blog">Technical Blog</a></li>
+        <li><a href="/contact">Contact &amp; Inquiries</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ftr-bot">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+  </div>
+</footer>
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>
