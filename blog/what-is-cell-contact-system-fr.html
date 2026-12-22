@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>Qu'est-ce qu'un Cell Contact System (CCS) : conception et choix</title>
+<meta name="description" content="Le cell contact system remplace le faisceau d'un module batterie par une barre soudée, une mesure de tension et une protection par cellule.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qu'est-ce qu'un Cell Contact System (CCS) : conception et choix">
+<meta property="og:description" content="Le cell contact system remplace le faisceau d'un module batterie par une barre soudée, une mesure de tension et une protection par cellule.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-cell-contact-system/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/what-is-cell-contact-system-fr">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-cell-contact-system">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-cell-contact-system">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BlogPosting", "headline": "Qu'est-ce qu'un Cell Contact System (CCS) : conception et choix", "description": "Le cell contact system remplace le faisceau de câbles dans un module batterie par une barre soudée, une mesure de tension et une protection par cellule. Ce qu'il est, où il échoue, et quoi spécifier.", "image": "https://www.yominelectric.com/assets/images/blog/what-is-cell-contact-system/hero.png",
+     "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "fr",
+     "author": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd."},
+     "publisher": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd.",
+       "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}},
+     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/what-is-cell-contact-system-fr"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.yominelectric.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.yominelectric.com/blog"},
+      {"@type": "ListItem", "position": 3, "name": "Qu'est-ce qu'un Cell Contact System", "item": "https://www.yominelectric.com/blog/what-is-cell-contact-system-fr"}]},
+    {"@type": "FAQPage", "inLanguage": "fr", "mainEntity": [
+        {"@type": "Question", "name": "Un CCS est-il identique à une barre ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La barre n'est qu'une couche. Un CCS porte aussi le circuit de mesure, la protection par cellule et le support qui positionne le tout pour le soudage automatisé."}},
+        {"@type": "Question", "name": "Faut-il un fusible sur chaque prise de cellule ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas nécessairement. La protection peut se situer au niveau du module ou du pack. L'essentiel est que le choix soit écrit, car l'hypothèse implicite sur qui assure la protection est une cause fréquente de défaillance."}},
+        {"@type": "Question", "name": "Pourquoi préférer le soudage laser au brasage ?", "acceptedAnswer": {"@type": "Answer", "text": "Une soudure laser forme une liaison métallurgique en millisecondes avec très peu d'apport thermique, ce qui compte à côté d'une borne de cellule et d'un fusible. Le brasage laisse des résidus de flux, une zone affectée plus large et un cycle plus lent."}},
+        {"@type": "Question", "name": "Un CCS est-il réparable sur le terrain ?", "acceptedAnswer": {"@type": "Answer", "text": "En général non. Il est conçu comme un composant remplaçable, et ressouder une languette en service n'est pas un procédé maîtrisé. La réparation consiste à remplacer l'ensemble."}},
+        {"@type": "Question", "name": "Quelles informations sur la cellule faut-il pour démarrer ?", "acceptedAnswer": {"@type": "Answer", "text": "La référence de cellule, le matériau et le revêtement des bornes, l'entraxe entre bornes et le profil de courant du module. Sans ces quatre éléments, un devis n'est qu'une estimation de forme."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Accueil</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Produits <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Processus</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">À Propos</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: FR">
+        <span id="lf"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span><span id="lc">FR</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt act" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Devis</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Menu de navigation mobile">
+  <button class="mob-x" id="mobX" aria-label="Fermer le menu">&#10005;</button>
+  <a href="/">Accueil</a>
+  <a href="/products">Produits</a>
+  <a href="/solutions">Solutions</a>
+  <a href="/process">Processus</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about">&Agrave; propos</a>
+  <a href="/contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb act" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Accueil</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Qu'est-ce qu'un Cell Contact System</span></div>
+    <h1>Qu'est-ce qu'un Cell Contact System (CCS) : conception et choix</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div><strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-22">22 décembre 2026</time> &bull; <span>9 min de lecture</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/what-is-cell-contact-system/hero.webp" alt="Qu'est-ce qu'un Cell Contact System (CCS) : conception et choix" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">Un cell contact system, abrégé CCS, est la pièce qui, dans un module batterie, prélève le courant sur chaque cellule, le rassemble sur un conducteur commun et renvoie la tension de chaque cellule au système de gestion de batterie. Il remplace ce qui était auparavant un faisceau de câbles assemblé à la main par un ensemble soudé unique. Le nom décrit la fonction, pas la forme : la même idée apparaît en barre lamellée avec des languettes soudées, en circuit imprimé souple collé sur un conducteur, ou en support plastique surmoulé sur des pièces métalliques. Cet article explique ce que fait la pièce, pourquoi les modules l'ont adoptée, et les détails de spécification qui décident de sa tenue sur dix ans de cyclage thermique.</p>
+    <h2>Ce que contient réellement un cell contact system</h2>
+    <p>Quatre fonctions cohabitent dans un seul ensemble. Le chemin de puissance transporte le courant du module de la borne de cellule à la borne de module. Le chemin de mesure relève le potentiel de chaque cellule pour que le BMS puisse équilibrer et protéger. La couche de protection limite ce qu'une cellule seule peut délivrer en défaut. Le support fixe la géométrie pour qu'un robot place la pièce et la soude en une passe.</p>
+    <p>Dans un module prismatique typique, le conducteur de puissance est une barre aluminium ou cuivre, souvent lamellée, avec des languettes qui viennent sur chaque borne de cellule. La mesure de tension circule en circuit imprimé souple ou en faisceau fin collé sur le même support, et se termine par un connecteur unique en bord de module. Les fusibles peuvent être des éléments discrets sur chaque prise, une piste fusible imprimée, ou absents parce que la protection est assurée au niveau du module.</p>
+    <p>La pièce est donc à la fois un composant électrique, un faisceau de mesure et un élément de positionnement mécanique. C'est pourquoi elle se spécifie comme un seul article, et pourquoi un changement de format de cellule invalide toute la conception.</p>
+    <h2>Pourquoi les modules ont abandonné le faisceau de câbles</h2>
+    <p>Le temps d'assemblage est le facteur décisif en production. Un faisceau impose de dénuder, sertir, serrer et contrôler des dizaines de connexions par module, chacune étant une occasion de brin coupé ou de couple oublié. Un CCS arrive en une pièce, est positionné par son support et soudé par une machine en une passe.</p>
+    <p>Le comportement électrique s'améliore également. Des conducteurs courts et larges réduisent la résistance et l'échauffement associé, et une géométrie définie donne un chemin de courant reproductible au lieu d'un faisceau dont le cheminement varie d'une unité à l'autre.</p>
+    <p>La qualité du signal est la troisième raison. Un faisceau de mesure collé sur un support rigide garde une faible surface de boucle et un cheminement fixe : les tensions lues par le BMS sont cohérentes et moins exposées au bruit induit par le chemin de puissance.</p>
+    <h2>Les quatre couches et leurs interactions</h2>
+    <p>La couche de puissance et la couche de mesure sont liées électriquement mais mécaniquement différentes. Le conducteur se dilate avec le courant et la température ; le circuit de mesure, généralement à base de polyimide, se dilate beaucoup moins. Si les deux sont collés rigidement au même support sans reprise de contrainte, chaque cycle thermique tire sur les pistes de mesure.</p>
+    <p>La protection ajoute une troisième contrainte. Un fusible sur chaque prise a son propre environnement thermique, et le placer près de la soudure signifie qu'il subit la chaleur du soudage. C'est pourquoi la position du fusible et le procédé de soudage se choisissent ensemble, jamais l'un après l'autre.</p>
+    <p>Le support décide de la fabricabilité. Il fixe la référence de soudage, le dégagement autour de chaque borne et le chemin du circuit vers le connecteur. Un support conçu pour l'assemblage manuel ne survit pas à un usage comme gabarit de soudage.</p>
+    <h2>Où les conceptions CCS échouent réellement</h2>
+    <p>La qualité de soudure est le premier mode de défaillance. Une soudure laser d'apparence complète peut manquer de pénétration, et la résistance ne se voit qu'en charge. La conséquence est une jonction chaude qui se dégrade lentement, exactement le défaut qui échappe au test de fin de ligne.</p>
+    <p>La dilatation différentielle est le deuxième. Assembler des métaux différents est inévitable dans la plupart des modules, et l'interface accumule des contraintes à chaque cycle. La réponse est géométrique : une languette souple entre le conducteur rigide et le noyau de soudure absorbe le mouvement au lieu de le transmettre.</p>
+    <p>La fatigue des pistes de mesure est le troisième, et le moins visible. Un circuit souple collé en continu sur un conducteur finit par fissurer là où le conducteur se courbe. Laisser une longueur non collée, ou ajouter une boucle formée, coûte presque rien et supprime la défaillance.</p>
+    <p>La corrosion aux bornes est le quatrième. Toute humidité qui atteint une interface bimétallique la trouvera : l'isolation et l'étanchéité en bord de module décident donc du résultat à long terme autant que le métal.</p>
+    <h2>Ce qu'il faut spécifier avant de demander un devis</h2>
+    <p>Partez de la cellule, pas de la barre. La référence de cellule fixe la géométrie des bornes, leur matériau et l'entraxe, et toutes les autres décisions en découlent. Un fournisseur qui chiffre sans le plan de la cellule chiffre une forme, pas une pièce.</p>
+    <p>Indiquez ensuite la contrainte électrique : courant continu, courant de crête et durée, température ambiante et cycle de service. Indiquez la température de surface maximale admise par le module. Puis la mesure : nombre de voies, référence du connecteur et encombrement de cheminement disponible.</p>
+    <p>Précisez enfin la stratégie de protection. Si chaque prise est fusible, donnez le calibre. Si la protection est ailleurs, écrivez-le : c'est l'hypothèse qui se perd entre le client et le fournisseur et qui réapparaît en réclamation.</p>
+    <div style="overflow-x:auto;margin:2rem 0"><table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+      <thead><tr style="background:#f4f1ec"><th style="padding:0.6rem;border:1px solid #ddd">Décision</th><th style="padding:0.6rem;border:1px solid #ddd">Ce qui la détermine</th><th style="padding:0.6rem;border:1px solid #ddd">Ce qu'il faut indiquer sur le plan</th></tr></thead><tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Format de cellule</td><td style="padding:0.6rem;border:1px solid #ddd">Prismatique, cylindrique ou poche ; géométrie et pas des bornes</td><td style="padding:0.6rem;border:1px solid #ddd">Référence de la cellule, matériau des bornes, entraxe</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Section du conducteur</td><td style="padding:0.6rem;border:1px solid #ddd">Courant continu et crête par cellule, ambiance, cycle de service</td><td style="padding:0.6rem;border:1px solid #ddd">Profil de courant et température à tenir</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Stratégie de fusible</td><td style="padding:0.6rem;border:1px solid #ddd">Chaque prise de cellule est-elle protégée individuellement</td><td style="padding:0.6rem;border:1px solid #ddd">Calibre du fusible, ou mention explicite que la protection est ailleurs</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Mesure de tension</td><td style="padding:0.6rem;border:1px solid #ddd">FPC ou faisceau filaire, nombre de voies, type de connecteur</td><td style="padding:0.6rem;border:1px solid #ddd">Nombre de voies, référence du connecteur, encombrement de cheminement</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Isolation</td><td style="padding:0.6rem;border:1px solid #ddd">Type de film et classe de température du module</td><td style="padding:0.6rem;border:1px solid #ddd">Matériau du film, classe, niveau d'essai diélectrique</td></tr>
+      </tbody></table></div>
+    <h2>Comment évaluer un fournisseur de CCS</h2>
+    <p>Demandez quel procédé de soudage est utilisé et comment la soudure est vérifiée. Soudage laser, ultrasonique et par résistance laissent chacun une signature différente et exigent une méthode de contrôle différente. Un fournisseur qui décrit la fenêtre de paramètres et la fréquence des essais destructifs décrit un procédé maîtrisé.</p>
+    <p>Demandez ce qui est mesuré sur chaque pièce et ce qui l'est sur échantillon. La résistance à l'arrachement sur coupon, la résistance électrique de chaque jonction et un contrôle vision de la position des languettes sont les trois contrôles qui interceptent l'essentiel. Demandez comment un coupon en échec est rattaché aux pièces déjà livrées.</p>
+    <p>Demandez comment la pièce est protégée en transport. Un CCS est un ensemble mince avec des languettes apparentes ; un support qui arrive déformé ne se soude pas de façon fiable, et la déformation est généralement imputée à la conception plutôt qu'à l'emballage.</p>
+    <h2>Questions fréquentes</h2>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Un CCS est-il identique à une barre ?</h3><p>Non. La barre n'est qu'une couche. Un CCS porte aussi le circuit de mesure, la protection par cellule et le support qui positionne le tout pour le soudage automatisé.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Faut-il un fusible sur chaque prise de cellule ?</h3><p>Pas nécessairement. La protection peut se situer au niveau du module ou du pack. L'essentiel est que le choix soit écrit, car l'hypothèse implicite sur qui assure la protection est une cause fréquente de défaillance.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Pourquoi préférer le soudage laser au brasage ?</h3><p>Une soudure laser forme une liaison métallurgique en millisecondes avec très peu d'apport thermique, ce qui compte à côté d'une borne de cellule et d'un fusible. Le brasage laisse des résidus de flux, une zone affectée plus large et un cycle plus lent.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Un CCS est-il réparable sur le terrain ?</h3><p>En général non. Il est conçu comme un composant remplaçable, et ressouder une languette en service n'est pas un procédé maîtrisé. La réparation consiste à remplacer l'ensemble.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Quelles informations sur la cellule faut-il pour démarrer ?</h3><p>La référence de cellule, le matériau et le revêtement des bornes, l'entraxe entre bornes et le profil de courant du module. Sans ces quatre éléments, un devis n'est qu'une estimation de forme.</p></div>
+    <div style="margin:2.5rem 0;padding:1.25rem;border-left:4px solid #c96a2b;background:#faf8f4">
+      <p style="margin:0 0 0.6rem"><strong>Besoin d'un CCS conçu pour un format de cellule et un module précis ?</strong></p>
+      <p style="margin:0">Envoyez le plan des cellules à notre bureau d'études: <a href="/contact">/contact</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp +86 190 1654 3301</a></p>
+    </div>
+    <p style="font-size:0.95rem;color:#555">À lire aussi : <a href="/blog/bess-battery-packs-what-is-an-energy-storage-connector">/blog/bess-battery-packs-what-is-an-energy-storage-connector</a> &middot; <a href="/blog/flexible-busbar-guide">/blog/flexible-busbar-guide</a> &middot; <a href="/products">/products</a></p>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>What Is Cell Contact System (CCS): Design, Materials and Selection</title>
+<meta name="description" content="A cell contact system replaces a battery module's cable harness with a welded busbar, cell voltage sensing and per-cell protection. Design and selection.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Is Cell Contact System (CCS): Design, Materials and Selection">
+<meta property="og:description" content="A cell contact system replaces a battery module's cable harness with a welded busbar, cell voltage sensing and per-cell protection. Design and selection.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/what-is-cell-contact-system/card.png">
+<meta property="og:url" content="https://www.yominelectric.com/blog/what-is-cell-contact-system">
+<link rel="canonical" href="https://www.yominelectric.com/blog/what-is-cell-contact-system">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/what-is-cell-contact-system">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/what-is-cell-contact-system-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/what-is-cell-contact-system">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BlogPosting", "headline": "What Is Cell Contact System (CCS): Design, Materials and Selection", "description": "A cell contact system replaces the cable harness inside a battery module with a welded busbar, voltage sensing and per-cell protection. What it is, where it fails, and what to specify.", "image": "https://www.yominelectric.com/assets/images/blog/what-is-cell-contact-system/hero.png",
+     "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en",
+     "author": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd."},
+     "publisher": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd.",
+       "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}},
+     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/what-is-cell-contact-system"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yominelectric.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.yominelectric.com/blog"},
+      {"@type": "ListItem", "position": 3, "name": "What Is Cell Contact System", "item": "https://www.yominelectric.com/blog/what-is-cell-contact-system"}]},
+    {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [
+        {"@type": "Question", "name": "Is a CCS the same as a busbar?", "acceptedAnswer": {"@type": "Answer", "text": "No. The busbar is one layer of it. A CCS also carries the voltage-sense circuit, the per-cell protection and the carrier that locates everything for automated welding."}},
+        {"@type": "Question", "name": "Does every CCS need a fuse on each cell tap?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Protection can sit at module or pack level instead. What matters is that the choice is written down, because an unstated assumption about who provides protection is a common source of field failures."}},
+        {"@type": "Question", "name": "Why is laser welding preferred over soldering?", "acceptedAnswer": {"@type": "Answer", "text": "A laser weld forms a metallurgical joint in milliseconds with very little heat input, which matters next to a cell terminal and next to a fuse. Soldering introduces flux residue, a larger heat-affected zone and a slower cycle."}},
+        {"@type": "Question", "name": "Can a CCS be repaired in the field?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no. It is designed as a single replaceable module component, and re-welding a tap in service is not a controlled process. Field repair means replacing the assembly."}},
+        {"@type": "Question", "name": "What cell information is needed to start a design?", "acceptedAnswer": {"@type": "Answer", "text": "The cell part number, the terminal material and plating, the centre distance between terminals, and the current profile the module must carry. Without those four, a quotation is only an estimate of shape."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: EN">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>What Is Cell Contact System</span></div>
+    <h1>What Is Cell Contact System (CCS): Design, Materials and Selection</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div><strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-22">December 22, 2026</time> &bull; <span>9 min read</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/what-is-cell-contact-system/hero.webp" alt="What Is Cell Contact System (CCS): Design, Materials and Selection" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+  <section class="blog-body">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">A cell contact system, usually shortened to CCS, is the part inside a battery module that takes current off every individual cell, gathers it onto a common conductor, and reports each cell voltage back to the battery management system. It replaces what used to be a hand-built cable harness with a single welded assembly. The name describes the function rather than the shape: the same idea appears as a laminated busbar with welded taps, a flexible printed circuit bonded to a conductor, or a moulded plastic carrier with insert-moulded metal. This article explains what the part does, why modules moved to it, and the specification details that decide whether it survives a decade of thermal cycling.</p>
+    <h2>What a cell contact system actually contains</h2>
+    <p>Four functions sit in one assembly. The power path carries the module current from cell terminal to module terminal. The sense path measures the potential at each cell so the BMS can balance and protect. The protection layer limits what a single cell can deliver into a fault. The carrier holds the geometry so a robot can place the part and weld it in one pass.</p>
+    <p>In a typical prismatic module the power conductor is an aluminium or copper busbar, often laminated, with tabs that land on each cell terminal. Voltage sense runs as a flexible printed circuit or a fine wire harness bonded to the same carrier, terminating in one connector at the module edge. Fuses may be discrete elements on each tap, a printed fuse track, or absent because protection is handled at module level.</p>
+    <p>The result is a part that is simultaneously an electrical component, a sensing harness and a mechanical locator. That combination is why it is specified as one item rather than three, and why a change to the cell format invalidates the whole design.</p>
+    <h2>Why modules moved away from cable harnesses</h2>
+    <p>Assembly time is the driver that matters most in production. A cable harness means stripping, crimping, torquing and inspecting dozens of connections per module, each one a chance for a strand break or a missed torque. A CCS arrives as one part, is located by the carrier, and is joined by an automated welder in a single pass.</p>
+    <p>Electrical behaviour improves as well. Short, wide conductors reduce resistance and the heat that comes with it, and a defined conductor geometry gives a repeatable current path instead of a bundle whose routing varies from unit to unit. That matters both for efficiency and for the predictability of the module's behaviour in a fault.</p>
+    <p>Signal quality is the third reason. A sense harness that is bonded to a rigid carrier keeps its loop area small and its routing fixed, so the voltage readings the BMS sees are consistent and less exposed to induced noise from the power path. With a loose harness, that quality depends on how carefully the operator dressed the wires.</p>
+    <h2>The four layers and how they interact</h2>
+    <p>The power layer and the sense layer are electrically related but mechanically different. The conductor expands with current and temperature; the sense circuit, usually polyimide-based, expands far less. If both are rigidly bonded to the same carrier without a strain relief feature, every thermal cycle pulls at the sense traces.</p>
+    <p>The protection layer adds a third constraint. A fuse on every tap needs its own thermal environment, and placing it close to the weld means it sees the welding heat. That is why fuse placement and the welding process have to be chosen together rather than sequentially.</p>
+    <p>The carrier is the layer that decides manufacturability. It sets the datum for welding, the clearance around each terminal, and the path the sense circuit takes to the connector. A carrier designed for hand assembly will not survive being used as a welding fixture.</p>
+    <h2>Where CCS designs actually fail</h2>
+    <p>Weld quality is the first failure mode. A laser weld that looks complete can have poor penetration, and the resistance is only visible under load. The consequence is a hot joint that degrades slowly, which is exactly the kind of fault that escapes end-of-line testing and appears in the field.</p>
+    <p>Thermal expansion mismatch is the second. Joining dissimilar metals is unavoidable in most modules, and the interface accumulates stress at every cycle. The mitigation is geometry, not material choice: a compliant tab between the rigid conductor and the weld nugget absorbs the movement instead of transmitting it into the joint.</p>
+    <p>Sense-trace fatigue is the third, and the least visible. A flexible circuit that is bonded continuously to a conductor will eventually crack where the conductor bends. Leaving an unbonded length, or adding a formed loop, costs almost nothing and removes the failure.</p>
+    <p>Corrosion at the terminal is the fourth. Any moisture that reaches a bimetallic interface will find it, so the insulation and the sealing at the module edge decide the long-term outcome as much as the metal does.</p>
+    <h2>What to specify before requesting a quotation</h2>
+    <p>Start with the cell, not the busbar. The cell part number fixes the terminal geometry, the material and the centre distance, and every other decision follows from those three values. A supplier who quotes without the cell drawing is quoting a shape, not a part.</p>
+    <p>Then state the electrical duty: continuous current, peak current and duration, ambient temperature and duty cycle. State the maximum surface temperature the module allows. Then state the sense requirement: channel count, connector part number and the routing envelope available.</p>
+    <p>Finally state the protection strategy explicitly. If every tap is fused, give the rating. If protection lives elsewhere, say so in writing, because the assumption is the one that gets lost between customer and supplier and reappears as a warranty claim.</p>
+    <div style="overflow-x:auto;margin:2rem 0"><table style="width:100%;border-collapse:collapse;font-size:0.95rem;text-align:left">
+      <thead><tr style="background:#f4f1ec"><th style="padding:0.6rem;border:1px solid #ddd">Decision</th><th style="padding:0.6rem;border:1px solid #ddd">What drives it</th><th style="padding:0.6rem;border:1px solid #ddd">What to state on the drawing</th></tr></thead><tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Cell format</td><td style="padding:0.6rem;border:1px solid #ddd">Prismatic, cylindrical or pouch; terminal geometry and pitch</td><td style="padding:0.6rem;border:1px solid #ddd">Cell part number, terminal material and centre distance</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Conductor section</td><td style="padding:0.6rem;border:1px solid #ddd">Continuous and peak current per cell, ambient, duty cycle</td><td style="padding:0.6rem;border:1px solid #ddd">Current profile and the temperature the part must hold</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Fuse strategy</td><td style="padding:0.6rem;border:1px solid #ddd">Whether each cell tap is individually protected</td><td style="padding:0.6rem;border:1px solid #ddd">Fuse rating, or an explicit statement that protection sits elsewhere</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Voltage sense</td><td style="padding:0.6rem;border:1px solid #ddd">FPC or wire harness, channel count, connector type</td><td style="padding:0.6rem;border:1px solid #ddd">Channel count, connector part number, routing envelope</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">Insulation</td><td style="padding:0.6rem;border:1px solid #ddd">Film type and temperature class of the module</td><td style="padding:0.6rem;border:1px solid #ddd">Film material, class rating, dielectric test level</td></tr>
+      </tbody></table></div>
+    <h2>How to evaluate a CCS supplier</h2>
+    <p>Ask which welding process is used and how the weld is verified. Laser welding, ultrasonic welding and resistance welding each leave a different signature, and each needs a different inspection method. A supplier who describes the process parameter window and the destructive test frequency is describing a controlled process, not an assembly bench.</p>
+    <p>Ask what is measured on every part and what is measured on a sample. Weld peel or pull strength on a coupon, resistance across each joint, and a vision check on tab position are the three that catch most escapes. Ask how a failed coupon is traced back to the parts already shipped.</p>
+    <p>Ask how the part is protected in transit. A CCS is a thin assembly with exposed tabs; a carrier that arrives distorted will not weld reliably, and the distortion is usually blamed on the design rather than the packaging.</p>
+    <h2>Frequently Asked Questions</h2>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Is a CCS the same as a busbar?</h3><p>No. The busbar is one layer of it. A CCS also carries the voltage-sense circuit, the per-cell protection and the carrier that locates everything for automated welding.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Does every CCS need a fuse on each cell tap?</h3><p>Not necessarily. Protection can sit at module or pack level instead. What matters is that the choice is written down, because an unstated assumption about who provides protection is a common source of field failures.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Why is laser welding preferred over soldering?</h3><p>A laser weld forms a metallurgical joint in milliseconds with very little heat input, which matters next to a cell terminal and next to a fuse. Soldering introduces flux residue, a larger heat-affected zone and a slower cycle.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">Can a CCS be repaired in the field?</h3><p>Generally no. It is designed as a single replaceable module component, and re-welding a tap in service is not a controlled process. Field repair means replacing the assembly.</p></div>
+    <div style="margin-bottom:1.5rem"><h3 style="margin-bottom:0.4rem">What cell information is needed to start a design?</h3><p>The cell part number, the terminal material and plating, the centre distance between terminals, and the current profile the module must carry. Without those four, a quotation is only an estimate of shape.</p></div>
+    <div style="margin:2.5rem 0;padding:1.25rem;border-left:4px solid #c96a2b;background:#faf8f4">
+      <p style="margin:0 0 0.6rem"><strong>Need a CCS designed around a specific cell format and module layout?</strong></p>
+      <p style="margin:0">Send the cell drawing to our engineering team: <a href="/contact">/contact</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp +86 190 1654 3301</a></p>
+    </div>
+    <p style="font-size:0.95rem;color:#555">Related reading: <a href="/blog/bess-battery-packs-what-is-an-energy-storage-connector">/blog/bess-battery-packs-what-is-an-energy-storage-connector</a> &middot; <a href="/blog/flexible-busbar-guide">/blog/flexible-busbar-guide</a> &middot; <a href="/products">/products</a></p>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
