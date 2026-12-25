@@ -1017,3 +1017,22 @@ Reports live in `reports/indexing/YYYY-MM-DD.md`; machine-readable per-URL detai
 - **QA (measured):** 0 horizontal overflow at 1440 and 390 on all four pages; 0 images failed; H1 DM Serif Display 52/25 px; hero and body section edges Δ0; table header band rgb(244,241,236); switcher clicks land on the right slugs (404 only pre-deploy); blog index card first and image loads. Screenshots in `reports/qa-20261224/`.
 - **Pre-existing defects logged, not fixed:** Arabic forced LTR by `main.js` (`isRTL=false`); `localStorage.ym_lang` leaking onto the plain EN URL; Arabic H1 has no Arabic font in its stack; inline light `th` background not theme-aware; `.blog-body` on five earlier articles.
 - **Ledger:** recovered 26 uncommitted 2026-12-23 rows from the previous worktree → 3,387 rows, backup `submissions-ledger.csv.bak-20261224`.
+
+#### 2026-12-24 — post-push outcome (addendum)
+
+- Commit `ae721bcd`, pushed once (`3088c6d1..ae721bcd`), remote equals local HEAD, exactly one commit dated 2026-12-24.
+- Propagation: 404 at 15:44:33, 15:46:11, 15:49:02, 15:52:35; **live 15:53:39** (37,236 bytes) — about 12 minutes after the push.
+- Live validation PASSED ×4: 200 on default/Googlebot/Bingbot, exact self-canonical, 5 hreflang, 1 H1, no noindex, no X-Robots-Tag, sitemap 2,150 locs, linked from `/blog`, `.html` → 308.
+- **IndexNow accepted**: one batch to api.indexnow.org and www.bing.com/indexnow, both HTTP 200, empty body. Bing and Yandex covered through IndexNow; no duplicate direct submission.
+- **Google not attempted** — the live gate passed after the browser-console budget was spent. Carry forward, ahead of new work: the 4 URLs from today, the 4 EMS URLs from 2026-12-23, and the six 2026-12-04 backlog URLs.
+- Ledger +16 rows; `reports/indexing/2026-12-24-urls.csv` written. Both, plus the §11 edit and this addendum, are on disk but uncommitted (one-commit rule); they ride into the next single commit because `reports/` is tracked.
+
+### 2026-12-25 — combined cycle, Day 15: busbar weight reference, one topic, 4 locales
+
+- **Guard passed.** `origin/main` = `ae721bcd` (2026-12-24 15:41 +0800); nothing dated 2026-12-25. Clean worktree `.worktrees/cycle-20261225`. Carried forward yesterday's uncommitted post-push rows (ledger 3,388 → 3,404 lines).
+- **Semrush blocked.** Keyword Gap report returned "Something went wrong" with `Database: n/a`; Keyword Magic then hit the auth wall (`dash.3ue.co/en/#/login`, "Logout Token 无效或过期"). 0 rows captured; recorded as a measurement gap. Trends not attempted (same session dead; prior two cycles returned guard -3016).
+- **Topic selected on corpus-gap evidence:** `busbar-weight-per-meter` — zero of 393 slugs cover mass per metre (one incidental mention in `busbar-current-carrying-capacity.html`); 254 busbar SKUs; category anchor `/products/rigid-busbar`; product ym-0675 as the image reference. Zero what-is topics. **No volume/KD/CPC figure claimed.**
+- **Content:** EN 2,047 / FR 2,234 / ES 2,232 / AR 1,671 body words, 8 H2, 5 tables, 6 FAQ each. Deterministic validator → ALL CHECKS PASSED ×4. `verify_article.py`: EN/FR/ES PASS after one targeted fix (added a paragraph to the aluminium chart section in every locale); AR fails only on the script's word tokenizer (counts 429 words in a 1,671-word Arabic page).
+- **Images:** one reference-based edit from ym-0675; logo composited deterministically from `logo_transparent.png` at 54 px / 78 % alpha. hero.webp 58,210 B · card.webp 37,070 B · card.jpg 65,998 B. Alt text says "plated finish", not "tin".
+- **Integration:** blog.html +1 card +1 BlogPosting (397); sitemap 2,150 → 2,154; llms.txt 74 → 78 lines, +4 entry points (busbar weight, composite busbar, braided busbar, busbar trunking) — the day's GEO action.
+- **QA (measured):** 0 page overflow at 1440/390; 0 failed images; H1 52/25 px; hero and body x both 0; th band rgb(244,241,236); 5/5 tables scroll on mobile; switcher active state and targets correct; blog index card first. 9 screenshots in `reports/qa-20261225/`. Observed: blog index 3 px scrollWidth excess (not verified against baseline).
