@@ -1036,3 +1036,21 @@ Reports live in `reports/indexing/YYYY-MM-DD.md`; machine-readable per-URL detai
 - **Images:** one reference-based edit from ym-0675; logo composited deterministically from `logo_transparent.png` at 54 px / 78 % alpha. hero.webp 58,210 B · card.webp 37,070 B · card.jpg 65,998 B. Alt text says "plated finish", not "tin".
 - **Integration:** blog.html +1 card +1 BlogPosting (397); sitemap 2,150 → 2,154; llms.txt 74 → 78 lines, +4 entry points (busbar weight, composite busbar, braided busbar, busbar trunking) — the day's GEO action.
 - **QA (measured):** 0 page overflow at 1440/390; 0 failed images; H1 52/25 px; hero and body x both 0; th band rgb(244,241,236); 5/5 tables scroll on mobile; switcher active state and targets correct; blog index card first. 9 screenshots in `reports/qa-20261225/`. Observed: blog index 3 px scrollWidth excess (not verified against baseline).
+
+#### 2026-12-25 — post-push outcome
+
+- Commit `aa0cfc48`, pushed once (`ae721bcd..aa0cfc48`), remote equals local HEAD, exactly one commit dated 2026-12-25.
+- Live gate: 15:48:27 CST, HTTP 40511 bytes.
+- IndexNow: Accepted (HTTP 200).
+- Google console not opened this run (iteration budget). Bing and Yandex covered through IndexNow; no duplicate submissions.
+- Ledger +16 rows; `reports/indexing/2026-12-25-urls.csv` written after the push — both uncommitted and carried into the next single commit.
+
+#### 2026-12-26 — Day 16/90 — current transformer secondary earthing (4 locales)
+
+- **Guard:** origin/main `aa0cfc48` (2026-12-25), no commit dated 2026-12-26; clean worktree `.worktrees/cycle-20261226`; 2026-12-25 report + ledger + log carried in uncommitted.
+- **Research:** Semrush BLOCKED at auth wall (`Token 无效或过期` / `semrush 授权信息无效`) — 0 rows; Google Trends not queried. Topic chosen by corpus gap, recorded as a gap analysis (`reports/semrush-research/2026-12-26-semrush-blocked.md`).
+- **Topic:** `current-transformer-secondary-earthing` — one-point CT secondary earthing, S1/S2 polarity, earthing-point options, shorting links, burden maths for 1 A vs 5 A. `secondary earthing` appeared in 2 of 394 EN pages before this batch; CT family = 148 SKUs.
+- **Content:** EN 2,887 / FR 3,240 / ES 3,222 / AR 2,272 body words, 9 H2, 7 tables, 6 FAQ each. Deterministic validator → ALL CHECKS PASSED ×4. `verify_article.py`: EN/FR/ES PASS after two targeted repairs (prose before the checklist, intro to the mistakes table, plus ES re-wording of "todo"); AR fails only on the script's English tokenizer.
+- **Images:** one reference-based edit from ym-0179 (BH-0.66 MSQ-0.66-30I 150/5A); first draft rejected (busbar stepped across the window), regenerated once. Logo composited deterministically at 54 px / 78 % alpha. hero.webp 55,026 B · card.webp 35,044 B · card.jpg 67,728 B.
+- **Integration:** blog.html +1 card +1 BlogPosting (398); sitemap 2,154 → 2,158; llms.txt 78 → 81 lines, +3 entry points (today's article, split-core CT guide, solid-core CT guide) — the day's GEO action.
+- **QA (measured):** 0 page overflow at 1440/390; 0 failed images; H1 52/25 px; 7/7 tables scroll inside their container on mobile; switcher active state and all four dropdown targets correct on a clean browser context; blog index card first (image 960 natural). 11 screenshots in `reports/qa-20261226/`. Pre-existing defect re-confirmed, not introduced: stored `ym_lang` makes the plain EN URL highlight AR after an Arabic visit (`assets/js/main.js`, outside allow-list).

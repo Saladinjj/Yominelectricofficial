@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>Mise à la terre du secondaire d'un transformateur de courant : S1/S2, règle du point unique et erreurs courantes | Yomin Electric</title>
+<meta name="description" content="Mettez le secondaire d'un TC à la terre en un seul point : polarité S1/S2, emplacement de la terre, shunts, calcul de charge et erreurs qui décalent la mesure.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mise à la terre du secondaire d'un transformateur de courant : S1/S2, règle du point unique et erreurs courantes | Yomin Electric">
+<meta property="og:description" content="Mettez le secondaire d'un TC à la terre en un seul point : polarité S1/S2, emplacement de la terre, shunts, calcul de charge et erreurs qui décalent la mesure.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/card.jpg">
+<meta property="og:url" content="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BlogPosting", "headline": "Mise à la terre du secondaire d'un transformateur de courant : S1/S2, règle du point unique et erreurs courantes | Yomin Electric", "description": "Mettez le secondaire d'un TC à la terre en un seul point : polarité S1/S2, emplacement de la terre, shunts, calcul de charge et erreurs qui décalent la mesure.", "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/hero.webp",
+     "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "fr",
+     "author": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd."},
+     "publisher": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd.",
+       "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}},
+     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yominelectric.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.yominelectric.com/blog"},
+      {"@type": "ListItem", "position": 3, "name": "Mise à la terre du secondaire d'un TC", "item": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr"}]},
+    {"@type": "FAQPage", "inLanguage": "fr", "mainEntity": [
+        {"@type": "Question", "name": "Faut-il mettre le secondaire à la terre sur S1 ou sur S2 ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux bornes peuvent être mises à la terre, mais S2 est la convention courante et celle avec laquelle la plupart des armoires sont dessinées. L'essentiel est qu'une seule borne de la boucle soit à la terre et que la même convention soit appliquée à tous les TC du schéma, afin que la polarité du signal de courant reste cohérente."}},
+        {"@type": "Question", "name": "Que se passe-t-il si le secondaire est mis à la terre en deux points ?", "acceptedAnswer": {"@type": "Answer", "text": "Le réseau de terre devient un conducteur de retour parallèle à l'enroulement secondaire. Toute différence de potentiel entre les deux points de terre fait circuler un courant qui s'ajoute au courant mesuré ou s'en retranche : la mesure est décalée et tend à dériver quand d'autres équipements de l'installation commutent."}},
+        {"@type": "Question", "name": "Pourquoi un secondaire de TC ouvert est-il dangereux ?", "acceptedAnswer": {"@type": "Answer", "text": "Un TC est une source de courant : secondaire ouvert, la tension entre les bornes monte jusqu'à ce que l'isolation cède ou que le noyau sature. Le secondaire est normalement de quelques volts, ce qui rend le risque facile à sous-estimer. Shuntez le secondaire au bornier d'essai avant de retirer un compteur ou un relais."}},
+        {"@type": "Question", "name": "Secondaire 1 A ou 5 A pour une longue liaison ?", "acceptedAnswer": {"@type": "Answer", "text": "1 A, car une même charge assignée correspond à vingt-cinq fois plus d'impédance. Une charge de 5 VA représente 0,20 Ω à 5 A et 5 Ω à 1 A : une boucle longue qui dépasserait la marge d'un TC 5 A reste confortable sur un TC 1 A avec le même câble."}},
+        {"@type": "Question", "name": "La mise à la terre du secondaire change-t-elle la classe de précision ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas en elle-même. La précision dépend du respect de la charge assignée et de la plage de courant assignée. La terre ne devient un problème de précision que lorsqu'elle est faite deux fois, car le chemin parallèle transporte alors un courant que le TC n'a pas livré au compteur."}},
+        {"@type": "Question", "name": "Comment contrôler la liaison de terre à la mise en service ?", "acceptedAnswer": {"@type": "Answer", "text": "Consignez le circuit, suivez le conducteur de S2 jusqu'à la barre de terre et vérifiez au contrôleur de continuité qu'il n'existe qu'un seul chemin. Confirmez ensuite qu'aucune autre borne de la boucle n'est reliée à la terre et reportez le point de terre sur le schéma de l'armoire."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: FR">
+        <span id="lf"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span><span id="lc">FR</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt act" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb act" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Mise à la terre du secondaire d'un TC</span></div>
+    <h1 class="bh-title">Mise à la terre du secondaire d'un transformateur de courant : S1/S2, règle du point unique et erreurs courantes</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div><strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-26">26 décembre 2026</time> &bull; <span>9 min de lecture</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/current-transformer-secondary-earthing/hero.webp" alt="Transformateur de courant Yomin gris marqué S1, S2 et P1 monté dans une armoire, avec une barre de cuivre traversant sa fenêtre et un conducteur de terre du bornier à la barre de terre en cuivre" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+  <section class="content-section">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">Mettez à la terre le secondaire d'un transformateur de courant en un seul point, et en un seul. La convention consiste à relier S2 à la terre &mdash; une seule fois, au compteur, sur un bornier d'essai ou sur une barre de terre unique &mdash; tandis que S1 alimente l'élément de mesure et que toutes les autres bornes de la boucle restent isolées de la terre. Une seule liaison de terre fixe l'ensemble du circuit secondaire au voisinage du potentiel de terre : une défaillance de l'isolation primaire ne peut donc pas porter le circuit de mesure à la tension du réseau. Une deuxième liaison transforme le chemin de terre en conducteur de retour parallèle, et tout courant qui y circule s'ajoute à ce que voit le compteur ou s'en retranche.</p>
+
+    <h2>Pourquoi le secondaire d'un transformateur de courant doit être mis à la terre</h2>
+    <p>Un transformateur de courant est une source de courant, pas une source de tension. Son noyau couple une fraction fixe du courant primaire dans le secondaire, et la tension secondaire monte simplement jusqu'à la valeur nécessaire pour faire passer ce courant dans la charge raccordée. C'est ce comportement qui rend le TC utile, et c'est aussi ce qui le rend dangereux. Ouvrez le secondaire d'un TC sous tension et le courant n'a plus où passer : la tension entre les bornes ouvertes grimpe jusqu'à ce que l'isolation claque, que le noyau sature, ou que quelqu'un touche la borne. Le secondaire est normalement de quelques volts. En circuit ouvert, il ne l'est plus.</p>
+    <p>La mise à la terre du secondaire remplit deux fonctions. D'abord, elle maintient l'ensemble de la boucle secondaire, la bobine courant du compteur et le câblage à un potentiel défini proche de la terre : une personne qui travaille dans l'armoire n'est donc pas exposée à ce que l'isolation primaire retient. Ensuite, elle donne un chemin au courant de défaut. Si l'isolation du conducteur primaire cède et que la tension réseau atteint l'enroulement secondaire, la liaison de terre renvoie ce courant vers la source et permet au dispositif de protection en amont de fonctionner, au lieu de laisser l'enveloppe du compteur sous tension.</p>
+    <p>La règle n'est pas « mettre le secondaire à la terre quelque part ». Elle est « mettre le secondaire à la terre exactement une fois ». Les deux erreurs &mdash; aucune terre, ou deux terres ou plus &mdash; produisent des défauts différents, et toutes deux sont assez fréquentes pour être reconnues à leurs symptômes.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">État du secondaire</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Ce qui se passe électriquement</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Ce que l'on constate sur site</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Non mis à la terre (flottant)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">La boucle se trouve à un potentiel indéfini. Un défaut d'isolation entre primaire et secondaire porte tout le circuit de mesure vers la tension réseau, et les charges induites n'ont aucun chemin pour s'écouler.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une sensation de picotement au contact d'une borne ou du boîtier du compteur ; des mesures de résistance d'isolement instables ; des valeurs qui changent quand on touche le câblage.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Mis à la terre une fois (correct)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">La boucle est maintenue près du potentiel de terre. Le courant de défaut venant du primaire repart par le conducteur de terre et est coupé par le dispositif en amont.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une mesure stable qui suit la charge, et des bornes que l'on peut toucher sans risque armée sous tension.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Mis à la terre en deux points ou plus</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Le réseau de terre devient un chemin de retour parallèle à l'enroulement secondaire. Toute différence de potentiel entre les deux points de terre &mdash; normale dans une grande installation &mdash; fait circuler un courant dans la boucle.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une mesure décalée de la valeur réelle, qui dérive avec la charge ou avec l'enclenchement d'autres équipements ; un conducteur de terre tiède ou décoloré ; du bruit sur le signal de courant.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Ouvert sous charge sans shunt de court-circuit</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">La tension secondaire monte jusqu'à ce que l'isolation ou l'enroulement cède. Le noyau peut rester magnétisé après le rétablissement du circuit.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Un TC qui mesure durablement bas ou de façon erratique après rebranchement, ou une défaillance d'isolement à l'intérieur du boîtier.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>S1, S2 et polarité : quelle borne va à la terre</h2>
+    <p>Le repérage des bornes suit une convention, pas une préférence de fabricant. Les bornes primaires sont marquées P1 et P2, les bornes secondaires S1 et S2, et les paires se correspondent : quand le courant primaire entre par P1, le courant secondaire sort par S1. C'est la convention de point, et c'est pour cela qu'un TC peut être raccordé à l'envers sans que rien d'apparemment anormal ne se produise.</p>
+    <p>Dans la pratique du comptage, c'est S2 que l'on porte à la terre et S1 qui alimente l'entrée courant du compteur. Certains concepteurs mettent S1 à la terre et amènent S2 au compteur ; électriquement, l'une ou l'autre liaison unique convient, à condition de tenir la même convention pour tous les TC du schéma et de respecter la polarité du signal de courant. L'essentiel est la cohérence : mélanger les deux conventions dans un même jeu triphasé inverse un courant par rapport aux deux autres, et la somme de puissance obtenue est alors fausse d'une manière difficile à repérer.</p>
+    <p>Si un TC affiche une valeur négative sur un compteur qui devrait compter une puissance soutirée, ou si le total triphasé est inférieur à la somme des puissances par phase, les fils secondaires sont la première chose à vérifier. Inverser S1 et S2 au bornier d'essai inverse le signal ; le <a href="/blog/ct-polarity-guide">guide de polarité des TC</a> détaille l'essai qui le prouve avant de déplacer le moindre fil.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Connexion</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Raccordée à</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Remarque</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Le côté du conducteur orienté vers l'alimentation</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Définit le sens que le secondaire signalera comme soutiré</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Le côté du conducteur orienté vers la charge</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Un câble passé à l'envers dans la fenêtre inverse la mesure</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Entrée courant du compteur (côté source de la bobine)</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Isolée de la terre sur toute sa longueur</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Retour courant du compteur, et point de terre unique</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une seule liaison de terre dans toute la boucle galvaniquement reliée</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Où doit se trouver le point de terre unique</h2>
+    <p>Quatre emplacements sont habituellement utilisés, et le choix relève de l'accès de maintenance plus que de la précision. La règle qui ne change pas est que le conducteur de terre doit aboutir une seule fois, sur une borne réellement reliée à la barre de terre de protection de l'armoire.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Point de terre</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Avantage</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Précaution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Sur la borne du TC (S2)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Conducteur de terre le plus court ; la terre subsiste quand le compteur est retiré</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Le TC se trouve souvent dans un compartiment de câbles difficile d'accès pour les essais ; le conducteur doit être protégé contre les chocs</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Sur un bornier d'essai</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Shunt et mise à la terre dans un seul organe ; le compteur peut être isolé sans ouvrir le circuit du TC</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une seule barrette de terre doit être montée dans le bornier ; une deuxième liaison vers la barre de terre recrée le défaut à deux points</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Sur la borne du compteur</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Pratique à la mise en service, proche de l'instrument</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Retirer le compteur retire aussi la terre ; la boucle flotte pendant l'intervention si le bornier d'essai n'a pas été shunté auparavant</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Sur la barre de terre de l'armoire</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une connexion visible et repérée, vérifiable par un contrôleur</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Le conducteur du TC à la barre ne doit pas être partagé avec un second circuit lui-même mis à la terre ailleurs</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Dans un schéma triphasé à trois TC séparés, chaque secondaire constitue son propre circuit galvaniquement relié : chacun est donc mis à la terre une fois, sur son propre S2. Lorsque les trois bornes S2 sont réunies pour former un retour commun &mdash; un point étoile &mdash; ce point étoile est mis à la terre une fois, et les TC individuels ne le sont plus séparément. Les deux montages sont courants ; ce qui ne l'est pas, c'est de réunir les S2 puis de mettre à la terre à la fois le point commun <em>et</em> la borne d'un TC.</p>
+
+    <h2>Secondaire ouvert, shunts et ordre des opérations</h2>
+    <p>Comme un secondaire de TC sous tension ne doit jamais être ouvert, la liaison de terre ne constitue que la moitié de la disposition de maintenance. L'autre moitié est le moyen de court-circuiter. Un bornier d'essai ou une barrette de shunt permet de relier S1 à S2 avant de toucher au compteur, au relais ou au câblage : le courant secondaire continue de circuler dans une boucle fermée pendant que l'instrument est hors circuit. Le shunt est posé sur le bornier ; la terre, elle, reste en place.</p>
+    <p>La séquence qui protège le TC est : shunter, isoler, intervenir, rebrancher, retirer le shunt. Shuntez d'abord le secondaire au bornier d'essai. Isolez le compteur ou le relais. Faites l'intervention. Rebranchez et vérifiez le serrage des bornes du compteur. Retirez le shunt et contrôlez que la mesure revient. Dans l'autre ordre &mdash; ouvrir le compteur d'abord et shunter ensuite &mdash; le TC reste en circuit ouvert pendant les quelques secondes nécessaires pour s'apercevoir de l'erreur, ce qui suffit à l'endommager.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Pratique</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">TC de comptage</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">TC de protection</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Règle de terre</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une terre par circuit secondaire, normalement sur S2</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Une terre pour tout le schéma de protection, pas une par enroulement</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Moyen de shunt</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Barrette de shunt ou bornier d'essai au niveau du compteur</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Bornier d'essai à shunt « make-before-break »</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Vérification</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Comparaison avec un compteur de référence ou un banc d'injection primaire</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Injection secondaire dans le relais, TC isolé</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Défaut typique imputable à la terre</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Décalage de mesure qui varie avec la charge</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Élément de défaut terre qui détecte un courant qu'il ne devrait pas voir</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Câblage secondaire, charge et le choix 1 A ou 5 A</h2>
+    <p>Le conducteur de terre fait partie de la boucle secondaire, et chaque mètre de boucle ajoute une impédance que le TC doit alimenter. C'est pourquoi le choix entre un secondaire 1 A et un secondaire 5 A compte plus qu'il n'y paraît. La charge assignée s'exprime en volt-ampères au courant secondaire assigné : la même valeur en VA correspond donc à une impédance très différente selon le courant, puisque l'impédance vaut VA divisés par le carré du courant. Le tableau ci-dessous applique cette relation ; on retrouve les mêmes chiffres dans le <a href="/blog/current-transformer-burden-guide">guide de la charge des TC</a>.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Charge assignée</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Impédance à 5 A secondaire</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Impédance à 1 A secondaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2,5 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,10 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">2,5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">5 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">10 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,40 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">10 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">15 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,60 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">15 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">30 VA</td><td style="padding:0.6rem;border:1px solid #ddd">1,20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">30 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>La résistance de ligne suit le calcul de tout conducteur en cuivre : R = résistivité &times; longueur &divide; section, avec environ 0,0175 &Omega;&middot;mm&sup2;/m pour le cuivre à 20 &deg;C, la longueur aller-retour comptant deux fois. Vingt mètres de cuivre 2,5 mm&sup2; donnent 0,0175 &times; 20 &divide; 2,5 = 0,14 &Omega; par conducteur, soit 0,28 &Omega; pour la boucle. À 5 A, cette seule boucle absorbe 0,28 &times; 25 = 7,0 VA ; à 1 A, elle absorbe 0,28 VA. Ce facteur vingt-cinq justifie à lui seul le secondaire 1 A sur les longues distances, et explique pourquoi un TC 5 A câblé en 2,5 mm&sup2; ne se sent à l'aise que sur de courtes liaisons.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Section cuivre</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Résistance boucle à 10 m</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Résistance boucle à 20 m</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Résistance boucle à 50 m</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2,5 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0,14 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,28 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,70 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">4 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0,09 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,18 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,44 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">6 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0,06 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,12 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,29 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>Lisez ce tableau par rapport à la charge assignée du TC, pas par rapport à une règle empirique. Un TC 5 VA à secondaire 5 A ne dispose que de 0,20 &Omega; d'impédance totale, et une boucle de 20 m en 2,5 mm&sup2; en consomme déjà 0,28 &Omega; : plus que toute la marge, avant même de compter la bobine du compteur. Ce n'est pas une erreur marginale : le TC fonctionnera hors de sa classe de précision. Il faut alors raccourcir la liaison, augmenter la section, ou spécifier un secondaire 1 A. Le rapport, lui, se choisit séparément, sur le courant de charge maximal, comme l'explique le <a href="/blog/ct-ratio-guide">guide du rapport de transformation</a>.</p>
+
+    <h2>Contrôles avant la fermeture de l'armoire</h2>
+    <p>La mise en service est le dernier moment où une deuxième liaison de terre peut être ajoutée par accident : ces contrôles gagnent donc à être déroulés comme une séquence écrite plutôt que de mémoire. Chacun demande un contrôleur de continuité et une minute, et chacun ferme un mode de défaillance coûteux à diagnostiquer ensuite.</p>
+    <ul>
+      <li>Suivez le conducteur de terre de S2 jusqu'à la barre de terre et vérifiez qu'il n'existe qu'une seule liaison dans la boucle &mdash; pas une au TC et une autre au compteur.</li>
+      <li>Confirmez la polarité : S1 sur la borne courant côté source du compteur, et P1 tourné vers l'alimentation.</li>
+      <li>Vérifiez que toutes les barrettes de shunt sont ouvertes après la mise en service et que le capot du bornier d'essai est remis.</li>
+      <li>Confirmez que le conducteur de terre aboutit sur la barre de terre de protection par une borne visible et repérée, et que sa section suit le schéma de terre de l'armoire.</li>
+      <li>Débranchez le TC avant de mesurer la résistance d'isolement du câblage secondaire : un mégohmmètre appliqué à un TC raccordé peut laisser le noyau magnétisé et la mesure durablement basse.</li>
+      <li>Repérez le TC, son rapport et son point de terre sur le schéma de l'armoire, pour que la personne suivante n'ajoute pas une deuxième terre.</li>
+    </ul>
+    <p>Deux de ces contrôles attrapent presque tous les défauts de terre rencontrés sur le terrain : le suivi du point de terre unique et la confirmation de la polarité. Si l'armoire est déjà fermée, la même séquence peut être déroulée depuis le bornier d'essai sans démonter le câblage, à condition de poser d'abord le shunt pour que le TC ne fonctionne jamais ouvert. Consignez le résultat sur le schéma et le rapport du TC, afin que la visite de maintenance suivante parte d'un état connu plutôt que d'une supposition sur la façon dont le précédent intervenant a câblé. Une fiche de mise en service qui indique le point de terre, la polarité et la résistance de boucle mesurée demande dix minutes à remplir et évite des heures de recherche de défaut.</p>
+
+    <h2>Les erreurs que l'on retrouve sur site</h2>
+    <p>La plupart des défauts imputés à la mise à la terre d'un TC relèvent de quelques schémas répétitifs. Le tableau les reprend dans l'ordre où on les rencontre à la mise en service ou lors d'une recherche de défaut, avec la correction qui règle chacun.</p>
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Erreur</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Conséquence</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Correction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Terre au TC et au compteur</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Chemin de terre parallèle, courant de circulation, mesure décalée</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Supprimer l'une des deux liaisons</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Aucune terre</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Circuit flottant, risque de choc, potentiel indéfini</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Ajouter une terre unique sur S2 ou au bornier d'essai</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">S1 et S2 inversés</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Mesure négative ou inversée ; total triphasé faux</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Inverser les fils secondaires au bornier d'essai</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Barrette de shunt laissée fermée</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Le compteur affiche zéro ou presque</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Ouvrir la barrette et contrôler à nouveau la mesure</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Essai d'isolement sur un TC raccordé</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Noyau magnétisé, erreur de mesure permanente</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Débrancher le TC avant l'essai</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Trois S2 réunis et mis à la terre deux fois</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Courant de circulation entre les deux points de terre</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Garder une terre au point étoile et supprimer la seconde</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Questions fréquentes</h2>
+    <h3>Faut-il mettre le secondaire à la terre sur S1 ou sur S2 ?</h3>
+    <p>Les deux bornes peuvent être mises à la terre, mais S2 est la convention courante et celle avec laquelle la plupart des armoires sont dessinées. L'essentiel est qu'une seule borne de la boucle soit à la terre et que la même convention soit appliquée à tous les TC du schéma, afin que la polarité du signal de courant reste cohérente.</p>
+    <h3>Que se passe-t-il si le secondaire est mis à la terre en deux points ?</h3>
+    <p>Le réseau de terre devient un conducteur de retour parallèle à l'enroulement secondaire. Toute différence de potentiel entre les deux points de terre fait circuler un courant qui s'ajoute au courant mesuré ou s'en retranche : la mesure est décalée et tend à dériver quand d'autres équipements de l'installation commutent.</p>
+    <h3>Pourquoi un secondaire de TC ouvert est-il dangereux ?</h3>
+    <p>Un TC est une source de courant : secondaire ouvert, la tension entre les bornes monte jusqu'à ce que l'isolation cède ou que le noyau sature. Le secondaire est normalement de quelques volts, ce qui rend le risque facile à sous-estimer. Shuntez le secondaire au bornier d'essai avant de retirer un compteur ou un relais.</p>
+    <h3>Secondaire 1 A ou 5 A pour une longue liaison ?</h3>
+    <p>1 A, car une même charge assignée correspond à vingt-cinq fois plus d'impédance. Une charge de 5 VA représente 0,20 &Omega; à 5 A et 5 &Omega; à 1 A : une boucle longue qui dépasserait la marge d'un TC 5 A reste confortable sur un TC 1 A avec le même câble.</p>
+    <h3>La mise à la terre du secondaire change-t-elle la classe de précision ?</h3>
+    <p>Pas en elle-même. La précision dépend du respect de la charge assignée et de la plage de courant assignée. La terre ne devient un problème de précision que lorsqu'elle est faite deux fois, car le chemin parallèle transporte alors un courant que le TC n'a pas livré au compteur.</p>
+    <h3>Comment contrôler la liaison de terre à la mise en service ?</h3>
+    <p>Consignez le circuit, suivez le conducteur de S2 jusqu'à la barre de terre et vérifiez au contrôleur de continuité qu'il n'existe qu'un seul chemin. Confirmez ensuite qu'aucune autre borne de la boucle n'est reliée à la terre et reportez le point de terre sur le schéma de l'armoire.</p>
+
+    <h2>Spécifier un TC pour une installation comptée</h2>
+    <p>La disposition de mise à la terre se décide sur le plan, en même temps que le rapport, la classe de précision, la charge et le courant secondaire. Yomin Electric fabrique des transformateurs de courant à noyau ouvrant et à noyau fermé pour le comptage et la protection, en versions secondaires 5 A et 1 A, avec le repérage de bornes et les options de bornier d'essai qui rendent la mise à la terre en un point simple à réaliser. La <a href="/products/current-transformer">gamme de transformateurs de courant</a> présente les types standard ; le <a href="/blog/current-transformer-connection-guide">guide de raccordement</a> traite ensemble rapport, classe, charge et polarité, et l'article sur les <a href="/blog/current-transformer-testing">essais des TC</a> décrit les contrôles qui suivent l'installation.</p>
+    <p>Si vous dessinez un schéma de comptage et souhaitez faire confirmer la mise à la terre et le câblage secondaire par rapport au TC que vous comptez commander, envoyez le schéma unifilaire, le courant primaire, la longueur de câble jusqu'au compteur et la charge du compteur. Notre bureau d'études vérifiera la boucle face à la charge assignée du TC et vous répondra par écrit sur la disposition retenue.</p>
+
+    <div style="margin:2.5rem 0;padding:1.25rem;border-left:4px solid #c96a2b;background:#faf8f4">
+      <p style="margin:0 0 0.6rem"><strong>Besoin de faire vérifier la mise à la terre et le câblage secondaire du TC que vous comptez commander ?</strong></p>
+      <p style="margin:0">Envoyez le schéma unifilaire, le courant primaire et la longueur de câble : <a href="/contact">/contact</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp +86 190 1654 3301</a></p>
+    </div>
+    <p style="font-size:0.95rem;color:#555">À lire aussi : <a href="/blog/ct-polarity-guide">/blog/ct-polarity-guide</a> &middot; <a href="/blog/current-transformer-burden-guide">/blog/current-transformer-burden-guide</a> &middot; <a href="/blog/current-transformer-connection-guide">/blog/current-transformer-connection-guide</a> &middot; <a href="/products/current-transformer">/products/current-transformer</a></p>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

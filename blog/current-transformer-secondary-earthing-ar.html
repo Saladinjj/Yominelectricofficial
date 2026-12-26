@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>تأريض الملف الثانوي لمحوّل التيار: الطرفان S1/S2 وقاعدة النقطة الواحدة والأخطاء الشائعة | Yomin Electric</title>
+<meta name="description" content="أرّض الملف الثانوي لمحوّل التيار عند نقطة واحدة: قطبية S1/S2، وموضع التأريض، ووصلات القصر، وحساب العبء، والأخطاء التي تزيح قراءة العدّاد.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="تأريض الملف الثانوي لمحوّل التيار: الطرفان S1/S2 وقاعدة النقطة الواحدة والأخطاء الشائعة | Yomin Electric">
+<meta property="og:description" content="أرّض الملف الثانوي لمحوّل التيار عند نقطة واحدة: قطبية S1/S2، وموضع التأريض، ووصلات القصر، وحساب العبء، والأخطاء التي تزيح قراءة العدّاد.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/card.jpg">
+<meta property="og:url" content="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BlogPosting", "headline": "تأريض الملف الثانوي لمحوّل التيار: الطرفان S1/S2 وقاعدة النقطة الواحدة والأخطاء الشائعة | Yomin Electric", "description": "أرّض الملف الثانوي لمحوّل التيار عند نقطة واحدة: قطبية S1/S2، وموضع التأريض، ووصلات القصر، وحساب العبء، والأخطاء التي تزيح قراءة العدّاد.", "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/hero.webp",
+     "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "ar",
+     "author": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd."},
+     "publisher": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd.",
+       "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}},
+     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yominelectric.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.yominelectric.com/blog"},
+      {"@type": "ListItem", "position": 3, "name": "تأريض الملف الثانوي لمحوّل التيار", "item": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar"}]},
+    {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [
+        {"@type": "Question", "name": "هل يُؤرَّض الملف الثانوي عند S1 أم عند S2؟", "acceptedAnswer": {"@type": "Answer", "text": "يمكن تأريض أي من الطرفين، لكن S2 هو العُرف الشائع وهو ما تُرسم به معظم اللوحات. المهم أن يُؤرَّض طرف واحد فقط في الحلقة، وأن يُستخدم العُرف نفسه لكل المحوّلات في المخطط، حتى تبقى قطبية إشارة التيار متسقة."}},
+        {"@type": "Question", "name": "ماذا يحدث إذا أُرّض الملف الثانوي في نقطتين؟", "acceptedAnswer": {"@type": "Answer", "text": "تتحول شبكة التأريض إلى موصل عودة موازٍ للملف الثانوي. أي فرق جهد بين نقطتي التأريض يدفع تيارًا يضاف إلى التيار المقيس أو يُطرح منه، فتنزاح القراءة وتميل إلى الانحراف عند تشغيل معدات أخرى في المنشأة."}},
+        {"@type": "Question", "name": "لماذا يُعدّ الملف الثانوي المفتوح لمحوّل التيار خطِرًا؟", "acceptedAnswer": {"@type": "Answer", "text": "محوّل التيار مصدر تيار: مع بقاء الملف الثانوي مفتوحًا يرتفع الجهد بين الطرفين حتى ينهار العزل أو يشبع القلب. الجهد الثانوي في الحالة الطبيعية بضعة فولتات، ولذلك يُستهان بالخطر بسهولة. اقصر الملف الثانوي عند كتلة الاختبار قبل سحب أي عدّاد أو مرحّل."}},
+        {"@type": "Question", "name": "أيهما أفضل لمسار كابل طويل: ثانوي 1 أمبير أم 5 أمبير؟", "acceptedAnswer": {"@type": "Answer", "text": "1 أمبير، لأن العبء المقنن نفسه يقابل ممانعة أكبر بخمسة وعشرين مرة. عبء 5 فولت أمبير يعني 0.20 Ω عند 5 أمبير و5 Ω عند 1 أمبير؛ فالمسار الطويل الذي يتجاوز سماح محوّل 5 أمبير يكون مرتاحًا على محوّل 1 أمبير بالكابل نفسه."}},
+        {"@type": "Question", "name": "هل يؤثر تأريض الملف الثانوي في صنف الدقة؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس بذاته. فالدقة تعتمد على البقاء داخل العبء المقنن وعلى العمل داخل نطاق التيار المقنن. ولا يصبح التأريض مشكلة دقة إلا عندما يُنفَّذ مرتين، لأن المسار الموازي يحمل عندئذ تيارًا لم يسلّمه المحوّل إلى العدّاد."}},
+        {"@type": "Question", "name": "كيف أتحقق من وصلة التأريض أثناء التشغيل التجريبي؟", "acceptedAnswer": {"@type": "Answer", "text": "اعزل الدائرة، وتتبّع الموصل من S2 إلى شريط التأريض، وتأكد بجهاز فحص الاستمرارية من وجود مسار واحد فقط. ثم تأكد من أن أي طرف آخر في الحلقة غير موصول بالأرض، وسجّل نقطة التأريض على مخطط اللوحة."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body class="ar">
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: AR">
+        <span id="lf">AR</span><span id="lc">AR</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt act" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb act" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>تأريض الملف الثانوي لمحوّل التيار</span></div>
+    <h1 class="bh-title">تأريض الملف الثانوي لمحوّل التيار: الطرفان S1/S2 وقاعدة النقطة الواحدة والأخطاء الشائعة</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div><strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-26">26 ديسمبر 2026</time> &bull; <span>9 دقائق قراءة</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/current-transformer-secondary-earthing/hero.webp" alt="محوّل تيار رمادي من Yomin يحمل العلامات S1 و S2 و P1 مركّب في لوحة توزيع، تمرّ قضيب نحاسي عبر فتحته، ويمتد موصل تأريض واحد من كتلة الأطراف إلى شريط التأريض النحاسي" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+  <section class="content-section">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">أرّض الدائرة الثانوية لمحوّل التيار عند نقطة واحدة فقط. العُرف هو تأريض الطرف S2 &mdash; مرة واحدة، عند العدّاد أو عند كتلة أطراف الاختبار أو على شريط تأريض واحد &mdash; بينما يمتد الطرف S1 إلى عنصر القياس وتبقى بقية الأطراف في الحلقة معزولة عن الأرض. وصلة تأريض واحدة تُثبّت الدائرة الثانوية كلها قرب جهد الأرض، بحيث لا يستطيع أي عطل في عزل الملف الابتدائي أن يرفع دائرة القياس إلى جهد الشبكة. أما وصلة التأريض الثانية فتحوّل مسار الأرض إلى موصل عودة موازٍ، وأي تيار يسري فيه يُضاف إلى ما يراه العدّاد أو يُطرح منه.</p>
+
+    <h2>لماذا يجب تأريض الملف الثانوي لمحوّل التيار</h2>
+    <p>محوّل التيار مصدر تيار لا مصدر جهد. يربط قلبه نسبة ثابتة من التيار الابتدائي إلى الملف الثانوي، ويرتفع جهد الملف الثانوي تلقائيًا إلى القيمة اللازمة لدفع ذلك التيار عبر العبء الموصول. هذا السلوك هو ما يجعل المحوّل مفيدًا، وهو نفسه ما يجعله خطِرًا. افتح الملف الثانوي لمحوّل يعمل تحت الجهد، فلا يجد التيار مسارًا: يتصاعد الجهد بين الطرفين المفتوحين حتى ينهار العزل أو يشبع القلب أو يلمسه أحد. الجهد الثانوي في الحالة الطبيعية بضعة فولتات فقط، لكنه ليس كذلك عند الفتح.</p>
+    <p>تأريض الملف الثانوي يؤدي وظيفتين. أولًا، يبقي حلقة الملف الثانوي وملف التيار في العدّاد والتمديدات كلها عند جهد محدد قريب من الأرض، فلا يتعرض العامل داخل اللوحة لما يحجزه عزل الملف الابتدائي. ثانيًا، يمنح تيار العطل مسارًا للعودة: إذا انهار عزل الموصل الابتدائي ووصل جهد الشبكة إلى الملف الثانوي، فإن وصلة التأريض تعيد ذلك التيار إلى المصدر وتسمح لجهاز الحماية في المنبع بالعمل، بدل أن يبقى غلاف العدّاد تحت الجهد.</p>
+    <p>القاعدة ليست «أرّض الملف الثانوي في مكان ما»، بل «أرّضه مرة واحدة بالضبط». الخطأان &mdash; ترك الملف بلا تأريض، أو تأريضه في نقطتين أو أكثر &mdash; ينتجان مشكلتين مختلفتين، وكلاهما شائع بما يكفي للتعرف عليه من الأعراض.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">حالة الملف الثانوي</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">ما يحدث كهربائيًا</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">ما يُلاحظ في الموقع</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>بلا تأريض (عائم)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">تبقى الحلقة عند جهد غير محدد. عطل العزل بين الابتدائي والثانوي يرفع دائرة القياس كلها نحو جهد الشبكة، والشحنة المستحثة لا تجد مسارًا للتصريف.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">إحساس بالوخز عند لمس طرف أو جسم العدّاد؛ قراءات مقاومة عزل غير مستقرة؛ قيم تتغير عند لمس التمديدات.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>مؤرّض مرة واحدة (الصحيح)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">تُثبَّت الحلقة قرب جهد الأرض. تيار العطل القادم من الجهة الابتدائية يعود عبر موصل التأريض ويقطعه الجهاز في المنبع.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">قراءة مستقرة تتبع الحمل، وأطراف آمنة للمس مع بقاء اللوحة تحت الجهد.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>مؤرّض في نقطتين أو أكثر</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">تتحول شبكة التأريض إلى مسار عودة موازٍ للملف الثانوي. أي فرق جهد بين نقطتي التأريض &mdash; وهو أمر طبيعي في المنشآت الكبيرة &mdash; يدفع تيارًا دائريًا في الحلقة.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">قراءة منزاحة عن القيمة الحقيقية وتنحرف مع الحمل أو مع تشغيل معدات أخرى؛ موصل تأريض دافئ أو متغير اللون؛ ضجيج في إشارة التيار.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>مفتوح تحت الحمل دون وصلة قصر</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">يرتفع الجهد الثانوي حتى ينهار العزل أو الملف. وقد يبقى القلب ممغنطًا بعد إعادة الدائرة.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">محوّل يقرأ منخفضًا باستمرار أو بشكل متقلب بعد إعادة التوصيل، أو انهيار عزل داخل الغلاف.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>الطرفان S1 و S2 والقطبية: أي طرف يُؤرَّض</h2>
+    <p>ترقيم الأطراف يتبع عُرفًا لا تفضيلًا من المصنّع. تُرقَّم أطراف الملف الابتدائي P1 و P2، وأطراف الملف الثانوي S1 و S2، ويتقابل كل زوجين: عندما يدخل التيار الابتدائي من P1 يخرج التيار الثانوي من S1. هذا هو عُرف النقطة، وهو السبب في أن المحوّل قد يُوصَل معكوسًا دون أن يظهر شيء غير طبيعي للعين.</p>
+    <p>في ممارسة القياس يُؤرَّض الطرف S2، ويمتد S1 إلى مدخل التيار في العدّاد. وبعض المصممين يؤرّضون S1 ويصلون S2 بالعدّاد؛ وكهربائيًا تصلح أي وصلة تأريض واحدة، بشرط التزام العُرف نفسه لكل المحوّلات في المخطط واحترام قطبية إشارة التيار. المهم هو الاتساق: خلط العُرفين داخل مجموعة ثلاثية الطور يقلب تيار طور واحد مقابل الطورين الآخرين، فتأتي قراءة القدرة الكلية خاطئة بطريقة يصعب اكتشافها.</p>
+    <p>إذا قرأ محوّل قيمة سالبة على عدّاد يُفترض أن يسجل طاقة مستهلكة، أو إذا كان المجموع الثلاثي أقل من مجموع قدرات الأطوار، فأول ما يجب فحصه هو أسلاك الملف الثانوي. تبديل S1 و S2 عند كتلة الاختبار يقلب الإشارة، و<a href="/blog/ct-polarity-guide">دليل قطبية محوّل التيار</a> يشرح الاختبار الذي يثبت ذلك قبل تحريك أي سلك.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الطرف</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">يُوصَل إلى</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">ملاحظة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">جهة الموصل المتصلة بالمصدر</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">يحدد الاتجاه الذي سيُبلغ عنه الملف الثانوي كاستهلاك</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">جهة الموصل المتصلة بالحمل</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">الكابل المار بالفتحة في الاتجاه المعاكس يقلب القراءة</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">مدخل التيار في العدّاد (جهة المصدر في الملف)</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">معزول عن الأرض على طول مساره</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">عودة تيار العدّاد، ونقطة التأريض الوحيدة</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">وصلة تأريض واحدة فقط في الحلقة المترابطة كهربائيًا</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>أين يجب أن تقع نقطة التأريض الوحيدة</h2>
+    <p>هناك أربعة مواضع معتادة للتأريض، والاختيار يتعلق بسهولة الصيانة أكثر مما يتعلق بالدقة. أما القاعدة الثابتة فهي أن موصل التأريض يجب أن ينتهي مرة واحدة عند طرف موصول فعلًا بشريط التأريض الوقائي في اللوحة.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">نقطة التأريض</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الميزة</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الاحتياط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>عند طرف المحوّل (S2)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">أقصر موصل تأريض؛ ويبقى التأريض قائمًا عند سحب العدّاد</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">المحوّل غالبًا في حجرة كابلات يصعب الوصول إليها للاختبار؛ ويجب حماية الموصل من التلف</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>عند كتلة أطراف الاختبار</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">القصر والتأريض في جهاز واحد؛ ويمكن عزل العدّاد دون فتح دائرة المحوّل</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">يُسمح بوصلة تأريض واحدة في الكتلة؛ ووصلة ثانية إلى شريط التأريض تعيد خطأ النقطتين</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>عند طرف العدّاد</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">عملي أثناء التشغيل التجريبي وقريب من الجهاز</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">سحب العدّاد يسحب التأريض معه، فتبقى الحلقة عائمة أثناء العمل إن لم تُقصر كتلة الاختبار أولًا</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>عند شريط تأريض اللوحة</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">وصلة واحدة ظاهرة ومعلّمة يمكن للمفتش التحقق منها</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">لا يجوز مشاركة الموصل بين المحوّل والشريط مع دائرة ثانية مؤرّضة في مكان آخر</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>في المخطط الثلاثي بثلاثة محوّلات منفصلة، تكون كل دائرة ثانوية مترابطة كهربائيًا بذاتها، فتُؤرَّض كل واحدة مرة عند طرفها S2. وعندما تُجمع الأطراف S2 الثلاثة لتكوين عودة مشتركة &mdash; نقطة نجمة &mdash; تُؤرَّض نقطة النجمة مرة واحدة، ولا تُؤرَّض المحوّلات فرادى بعد ذلك. كلا الترتيبين شائع؛ غير الشائع هو جمع الأطراف S2 ثم تأريض النقطة المشتركة <em>وطرف</em> أحد المحوّلات في الوقت نفسه.</p>
+
+    <h2>الملف المفتوح ووصلة القصر وترتيب العمل الآمن</h2>
+    <p>لأن الملف الثانوي لمحوّل يعمل لا يجوز أن يُفتح أبدًا، فإن وصلة التأريض نصف الترتيب فقط. النصف الآخر هو وسيلة القصر. تتيح كتلة أطراف الاختبار أو وصلة القصر ربط S1 بـ S2 قبل المساس بالعدّاد أو المرحّل أو التمديدات، فيستمر التيار الثانوي في الدوران داخل حلقة مغلقة أثناء خروج الجهاز من الدائرة. تُطبَّق وصلة القصر عند الكتلة، ويبقى التأريض في مكانه.</p>
+    <p>التسلسل الذي يحمي المحوّل هو: اقصر، اعزل، اعمل، أعد التوصيل، ارفع القصر. اقصر الملف الثانوي عند كتلة الاختبار أولًا. اعزل العدّاد أو المرحّل. نفّذ العمل. أعد التوصيل وتأكد من إحكام أطراف العدّاد. ثم ارفع القصر وتحقّق من عودة القراءة. أما الترتيب المعاكس &mdash; فتح العدّاد أولًا ثم القصر بعده &mdash; فيُبقي المحوّل مفتوحًا للثواني اللازمة لإدراك الخطأ، وهذه الثواني كافية لإتلافه.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الممارسة</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">محوّل القياس</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">محوّل الحماية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>قاعدة التأريض</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">تأريض واحد لكل دائرة ثانوية، ويكون عادة عند S2</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">تأريض واحد لمخطط الحماية كله، لا واحد لكل قلب</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>وسيلة القصر</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">وصلة قصر أو كتلة اختبار عند العدّاد</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">كتلة اختبار بقصر من نوع «قصر قبل الفصل»</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>التحقق</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">المقارنة بعدّاد مرجعي أو بجهاز حقن ابتدائي</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">حقن ثانوي في المرحّل مع عزل المحوّل</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>العطل النموذجي المرتبط بالتأريض</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">انزياح في القراءة يتغير مع الحمل</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">عنصر كشف عطل الأرض يلتقط تيارًا لا يفترض أن يراه</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>تمديدات الملف الثانوي والعبء واختيار 1 أمبير أو 5 أمبير</h2>
+    <p>موصل التأريض جزء من الحلقة الثانوية، وكل متر من الحلقة يضيف ممانعة يجب على المحوّل أن يتغلب عليها. ولهذا فإن الاختيار بين ملف ثانوي 1 أمبير وملف 5 أمبير أهم مما يبدو. يُعبَّر عن العبء المقنن بالفولت أمبير عند التيار الثانوي المقنن، ولذلك تعني القيمة نفسها بالفولت أمبير ممانعة مختلفة تمامًا عند التيارين، لأن الممانعة تساوي الفولت أمبير مقسومًا على مربع التيار. الجدول التالي يطبّق هذه العلاقة، والأرقام نفسها تظهر في <a href="/blog/current-transformer-burden-guide">دليل عبء محوّل التيار</a>.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">العبء المقنن</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الممانعة عند ثانوي 5 أمبير</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الممانعة عند ثانوي 1 أمبير</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2.5 فولت أمبير</td><td style="padding:0.6rem;border:1px solid #ddd">0.10 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">2.5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">5 فولت أمبير</td><td style="padding:0.6rem;border:1px solid #ddd">0.20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">10 فولت أمبير</td><td style="padding:0.6rem;border:1px solid #ddd">0.40 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">10 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">15 فولت أمبير</td><td style="padding:0.6rem;border:1px solid #ddd">0.60 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">15 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">30 فولت أمبير</td><td style="padding:0.6rem;border:1px solid #ddd">1.20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">30 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>تخضع مقاومة السلك للحساب نفسه لأي موصل نحاسي: المقاومة = المقاومة النوعية &times; الطول &divide; المقطع، بنحو 0.0175 &Omega;&middot;مم&sup2;/م للنحاس عند 20 &deg;م، مع احتساب طول الذهاب والعودة مرتين. عشرون مترًا من النحاس 2.5 مم&sup2; تعطي 0.0175 &times; 20 &divide; 2.5 = 0.14 &Omega; لكل موصل، أي 0.28 &Omega; للحلقة. عند 5 أمبير تستهلك هذه الحلقة وحدها 0.28 &times; 25 = 7.0 فولت أمبير؛ وعند 1 أمبير تستهلك 0.28 فولت أمبير. هذا المعامل البالغ خمسة وعشرين هو الحجة كلها لصالح الملف الثانوي 1 أمبير في المسافات الطويلة، وهو سبب أن المحوّل 5 أمبير بأسلاك 2.5 مم&sup2; لا يكون مرتاحًا إلا في المسافات القصيرة.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">مقطع النحاس</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">مقاومة الحلقة عند 10 م</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">مقاومة الحلقة عند 20 م</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">مقاومة الحلقة عند 50 م</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2.5 مم&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0.14 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.28 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.70 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">4 مم&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0.09 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.18 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.44 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">6 مم&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0.06 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.12 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.29 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>اقرأ الجدول مقابل العبء المقنن للمحوّل لا مقابل قاعدة تقريبية. المحوّل 5 فولت أمبير بثانوي 5 أمبير لا يملك إلا 0.20 &Omega; من الممانعة الكلية، وحلقة بطول 20 م من 2.5 مم&sup2; تستهلك منها 0.28 &Omega;: أكثر من كامل السماح، قبل حساب ملف العدّاد. هذا ليس خطأً هامشيًا؛ فالمحوّل سيعمل خارج صنفه من الدقة. الحل هو تقصير المسار، أو زيادة المقطع، أو طلب ملف ثانوي 1 أمبير. أما نسبة التحويل فتُختار على حدة بحسب أقصى تيار حمل، كما يوضح <a href="/blog/ct-ratio-guide">دليل نسبة محوّل التيار</a>.</p>
+
+    <h2>فحوصات قبل إغلاق اللوحة</h2>
+    <ul>
+      <li>تتبّع موصل التأريض من S2 إلى شريط التأريض وتأكد من وجود وصلة واحدة بالضبط في الحلقة &mdash; لا واحدة عند المحوّل وأخرى عند العدّاد.</li>
+      <li>تأكد من القطبية: S1 إلى طرف التيار في جهة المصدر عند العدّاد، و P1 في اتجاه المصدر.</li>
+      <li>تحقق من أن جميع وصلات القصر مفتوحة بعد التشغيل التجريبي، وأن غطاء كتلة الاختبار أُعيد تركيبه.</li>
+      <li>تأكد من انتهاء موصل التأريض عند شريط التأريض الوقائي بطرف ظاهر ومعلّم، وأن مقطعه يتبع جدول تأريض اللوحة.</li>
+      <li>افصل المحوّل قبل قياس مقاومة عزل تمديدات الملف الثانوي؛ فجهاز الميغر المطبَّق على محوّل موصول قد يترك القلب ممغنطًا والقراءة منخفضة بصفة دائمة.</li>
+      <li>علّم المحوّل ونسبته ونقطة تأريضه على مخطط اللوحة، حتى لا يضيف من يفتح الحجرة بعدك تأريضًا ثانيًا.</li>
+    </ul>
+    <p>اثنان من هذه الفحوصات يلتقطان تقريبًا كل عيوب التأريض التي تظهر في الموقع: تتبّع نقطة التأريض الوحيدة والتأكد من القطبية. وإذا كانت اللوحة مغلقة بالفعل، فيمكن تنفيذ التسلسل نفسه من كتلة الاختبار دون تفكيك التمديدات، بشرط وضع وصلة القصر أولًا حتى لا يعمل المحوّل مفتوحًا أبدًا. سجّل النتيجة على المخطط وعلى نسبة المحوّل، ليبدأ فحص الصيانة التالي من حالة معروفة لا من افتراض حول طريقة توصيل من سبقك. صحيفة تشغيل تجريبي تدوّن نقطة التأريض والقطبية ومقاومة الحلقة المقيسة تستغرق عشر دقائق وتوفّر ساعات من تتبّع الأعطال لاحقًا.</p>
+
+    <h2>أخطاء تظهر في الموقع</h2>
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">الخطأ</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">النتيجة</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">التصحيح</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">تأريض عند المحوّل وعند العدّاد معًا</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">مسار أرض موازٍ، تيار دائري، قراءة منزاحة</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">إزالة إحدى الوصلتين</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">لا تأريض على الإطلاق</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">دائرة عائمة، خطر صعق، جهد غير محدد</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">إضافة تأريض واحد عند S2 أو كتلة الاختبار</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">تبديل S1 و S2</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">قراءة سالبة أو معكوسة؛ مجموع ثلاثي خاطئ</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">عكس سلكي الملف الثانوي عند كتلة الاختبار</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">وصلة القصر متروكة مغلقة</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">العدّاد يقرأ صفرًا أو قريبًا منه</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">فتح الوصلة وإعادة فحص القراءة</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">اختبار العزل ومحوّل موصول</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">قلب ممغنط وخطأ قياس دائم</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">فصل المحوّل قبل الاختبار</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">جمع ثلاثة أطراف S2 وتأريضها مرتين</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">تيار دائري بين نقطتي التأريض</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">الإبقاء على تأريض واحد عند نقطة النجمة وإزالة الثاني</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>الأسئلة الشائعة</h2>
+    <h3>هل يُؤرَّض الملف الثانوي عند S1 أم عند S2؟</h3>
+    <p>يمكن تأريض أي من الطرفين، لكن S2 هو العُرف الشائع وهو ما تُرسم به معظم اللوحات. المهم أن يُؤرَّض طرف واحد فقط في الحلقة، وأن يُستخدم العُرف نفسه لكل المحوّلات في المخطط، حتى تبقى قطبية إشارة التيار متسقة.</p>
+    <h3>ماذا يحدث إذا أُرّض الملف الثانوي في نقطتين؟</h3>
+    <p>تتحول شبكة التأريض إلى موصل عودة موازٍ للملف الثانوي. أي فرق جهد بين نقطتي التأريض يدفع تيارًا يضاف إلى التيار المقيس أو يُطرح منه، فتنزاح القراءة وتميل إلى الانحراف عند تشغيل معدات أخرى في المنشأة.</p>
+    <h3>لماذا يُعدّ الملف الثانوي المفتوح لمحوّل التيار خطِرًا؟</h3>
+    <p>محوّل التيار مصدر تيار: مع بقاء الملف الثانوي مفتوحًا يرتفع الجهد بين الطرفين حتى ينهار العزل أو يشبع القلب. الجهد الثانوي في الحالة الطبيعية بضعة فولتات، ولذلك يُستهان بالخطر بسهولة. اقصر الملف الثانوي عند كتلة الاختبار قبل سحب أي عدّاد أو مرحّل.</p>
+    <h3>أيهما أفضل لمسار كابل طويل: ثانوي 1 أمبير أم 5 أمبير؟</h3>
+    <p>1 أمبير، لأن العبء المقنن نفسه يقابل ممانعة أكبر بخمسة وعشرين مرة. عبء 5 فولت أمبير يعني 0.20 &Omega; عند 5 أمبير و5 &Omega; عند 1 أمبير؛ فالمسار الطويل الذي يتجاوز سماح محوّل 5 أمبير يكون مرتاحًا على محوّل 1 أمبير بالكابل نفسه.</p>
+    <h3>هل يؤثر تأريض الملف الثانوي في صنف الدقة؟</h3>
+    <p>ليس بذاته. فالدقة تعتمد على البقاء داخل العبء المقنن وعلى العمل داخل نطاق التيار المقنن. ولا يصبح التأريض مشكلة دقة إلا عندما يُنفَّذ مرتين، لأن المسار الموازي يحمل عندئذ تيارًا لم يسلّمه المحوّل إلى العدّاد.</p>
+    <h3>كيف أتحقق من وصلة التأريض أثناء التشغيل التجريبي؟</h3>
+    <p>اعزل الدائرة، وتتبّع الموصل من S2 إلى شريط التأريض، وتأكد بجهاز فحص الاستمرارية من وجود مسار واحد فقط. ثم تأكد من أن أي طرف آخر في الحلقة غير موصول بالأرض، وسجّل نقطة التأريض على مخطط اللوحة.</p>
+
+    <h2>تحديد مواصفات المحوّل لمنشأة مُقاسة</h2>
+    <p>يُحدَّد ترتيب التأريض على المخطط، جنبًا إلى جنب مع النسبة وصنف الدقة والعبء والتيار الثانوي. تصنّع Yomin Electric محوّلات تيار بقلب منفصل وقلب صلب للقياس والحماية، بإصدارات ثانوية 5 أمبير و1 أمبير، مع ترقيم الأطراف وخيارات كتلة الاختبار التي تجعل التأريض عند نقطة واحدة مباشرًا. تعرض <a href="/products/current-transformer">مجموعة محوّلات التيار</a> الأنواع القياسية؛ ويغطي <a href="/blog/current-transformer-connection-guide">دليل التوصيل</a> النسبة والصنف والعبء والقطبية معًا، ويصف مقال <a href="/blog/current-transformer-testing">اختبار محوّلات التيار</a> الفحوصات التي تلي التركيب.</p>
+    <p>إذا كنت ترسم مخطط قياس وتريد تأكيد التأريض وتمديدات الملف الثانوي مقابل المحوّل الذي تنوي طلبه، فأرسل المخطط أحادي الخط والتيار الابتدائي وطول الكابل إلى العدّاد وعبء العدّاد. سيراجع فريقنا الهندسي الحلقة مقابل العبء المقنن للمحوّل ويردّ عليك بالترتيب كتابةً.</p>
+
+    <div style="margin:2.5rem 0;padding:1.25rem;border-left:4px solid #c96a2b;background:#faf8f4">
+      <p style="margin:0 0 0.6rem"><strong>هل تحتاج مراجعة التأريض وتمديدات الملف الثانوي مقابل المحوّل الذي تنوي طلبه؟</strong></p>
+      <p style="margin:0">أرسل المخطط أحادي الخط والتيار الابتدائي وطول الكابل: <a href="/contact">/contact</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp +86 190 1654 3301</a></p>
+    </div>
+    <p style="font-size:0.95rem;color:#555">قراءات ذات صلة: <a href="/blog/ct-polarity-guide">/blog/ct-polarity-guide</a> &middot; <a href="/blog/current-transformer-burden-guide">/blog/current-transformer-burden-guide</a> &middot; <a href="/blog/current-transformer-connection-guide">/blog/current-transformer-connection-guide</a> &middot; <a href="/products/current-transformer">/products/current-transformer</a></p>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

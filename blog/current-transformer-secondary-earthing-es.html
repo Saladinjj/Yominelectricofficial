@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>Puesta a tierra del secundario del transformador de corriente: S1/S2, regla de un solo punto y errores comunes | Yomin Electric</title>
+<meta name="description" content="Ponga a tierra el secundario del TC en un solo punto: polaridad S1/S2, ubicación de la tierra, puentes, cálculo de carga y errores que desvían la lectura.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Puesta a tierra del secundario del transformador de corriente: S1/S2, regla de un solo punto y errores comunes | Yomin Electric">
+<meta property="og:description" content="Ponga a tierra el secundario del TC en un solo punto: polaridad S1/S2, ubicación de la tierra, puentes, cálculo de carga y errores que desvían la lectura.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/card.jpg">
+<meta property="og:url" content="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BlogPosting", "headline": "Puesta a tierra del secundario del transformador de corriente: S1/S2, regla de un solo punto y errores comunes | Yomin Electric", "description": "Ponga a tierra el secundario del TC en un solo punto: polaridad S1/S2, ubicación de la tierra, puentes, cálculo de carga y errores que desvían la lectura.", "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/hero.webp",
+     "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "es",
+     "author": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd."},
+     "publisher": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd.",
+       "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}},
+     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yominelectric.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.yominelectric.com/blog"},
+      {"@type": "ListItem", "position": 3, "name": "Puesta a tierra del secundario del TC", "item": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es"}]},
+    {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [
+        {"@type": "Question", "name": "¿Hay que poner a tierra el secundario en S1 o en S2?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquiera de las dos bornas puede ponerse a tierra, pero S2 es la convención habitual y con la que se dibuja la mayoría de los tableros. Lo importante es que solo una borna del bucle esté a tierra y que se use la misma convención en cada TC del esquema, para que la polaridad de la señal de corriente sea coherente."}},
+        {"@type": "Question", "name": "¿Qué ocurre si el secundario se pone a tierra en dos puntos?", "acceptedAnswer": {"@type": "Answer", "text": "La red de tierra se convierte en un conductor de retorno paralelo al devanado secundario. Cualquier diferencia de potencial entre los dos puntos de tierra hace circular una corriente que se suma o se resta de la corriente medida: la lectura queda desplazada y tiende a derivar cuando conmutan otros equipos de la instalación."}},
+        {"@type": "Question", "name": "¿Por qué es peligroso un secundario de TC abierto?", "acceptedAnswer": {"@type": "Answer", "text": "Un TC es una fuente de corriente: con el secundario abierto, la tensión entre bornas sube hasta que cede el aislamiento o satura el núcleo. El secundario suele estar a pocos voltios, así que el riesgo se subestima con facilidad. Puentee el secundario en el bloque de prueba antes de retirar un medidor o un relé."}},
+        {"@type": "Question", "name": "¿Secundario de 1 A o de 5 A para un recorrido largo?", "acceptedAnswer": {"@type": "Answer", "text": "De 1 A, porque la misma carga nominal corresponde a veinticinco veces más impedancia. Una carga de 5 VA son 0,20 Ω a 5 A y 5 Ω a 1 A: un bucle largo que superaría el margen de un TC de 5 A queda cómodo en un TC de 1 A con el mismo cable."}},
+        {"@type": "Question", "name": "¿La puesta a tierra del secundario afecta a la clase de precisión?", "acceptedAnswer": {"@type": "Answer", "text": "No por sí sola. La precisión depende de respetar la carga nominal y de trabajar dentro del rango de corriente nominal. La tierra solo se convierte en un problema de precisión cuando se hace dos veces, porque entonces el camino paralelo transporta corriente que el TC no entregó al medidor."}},
+        {"@type": "Question", "name": "¿Cómo se comprueba la conexión de tierra en la puesta en servicio?", "acceptedAnswer": {"@type": "Answer", "text": "Aísle el circuito, siga el conductor desde S2 hasta la barra de tierra y confirme con un comprobador de continuidad que solo hay un camino. Después confirme que ninguna otra borna del bucle está unida a tierra y anote el punto de tierra en el plano del tablero."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: ES">
+        <span id="lf"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span><span id="lc">ES</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt act" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb act" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Puesta a tierra del secundario del TC</span></div>
+    <h1 class="bh-title">Puesta a tierra del secundario del transformador de corriente: S1/S2, regla de un solo punto y errores comunes</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div><strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-26">26 de diciembre de 2026</time> &bull; <span>9 min de lectura</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/current-transformer-secondary-earthing/hero.webp" alt="Transformador de corriente Yomin gris marcado S1, S2 y P1 montado en un tablero, con una barra de cobre atravesando su ventana y un conductor de tierra del bloque de terminales a la barra de tierra de cobre" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+  <section class="content-section">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">Ponga a tierra el circuito secundario de un transformador de corriente en un solo punto, y solo en uno. La convención es poner a tierra S2 &mdash; una vez, en el medidor, en un bloque de terminales de prueba o en una única barra de tierra &mdash; mientras S1 alimenta el elemento de medida y el resto de las bornas del bucle queda aislado de tierra. Una sola conexión de tierra fija el circuito secundario completo cerca del potencial de tierra, de modo que un fallo del aislamiento primario no pueda elevar el circuito de medida a la tensión de red. Una segunda conexión convierte el camino de tierra en un conductor de retorno paralelo, y la corriente que circule por él se suma a la que ve el medidor o se resta de ella.</p>
+
+    <h2>Por qué hay que poner a tierra el secundario de un transformador de corriente</h2>
+    <p>Un transformador de corriente es una fuente de corriente, no una fuente de tensión. Su núcleo acopla una fracción fija de la corriente primaria al secundario, y la tensión secundaria sube simplemente hasta el valor necesario para empujar esa corriente por la carga conectada. Ese comportamiento es lo que hace útil al TC y también lo que lo hace peligroso. Abra el secundario de un TC en servicio y la corriente se queda sin camino: la tensión entre las bornas abiertas sube hasta que cede el aislamiento, satura el núcleo o alguien toca la borna. El secundario suele estar a unos pocos voltios. En circuito abierto, ya no.</p>
+    <p>La puesta a tierra del secundario cumple dos funciones. Primero, mantiene el bucle secundario completo, la bobina de corriente del medidor y el cableado a un potencial definido cercano a tierra, de modo que quien trabaja en el tablero no queda expuesto a lo que retiene el aislamiento primario. Segundo, da salida a la corriente de fallo. Si el aislamiento del conductor primario falla y la tensión de red llega al devanado secundario, la conexión de tierra devuelve esa corriente a la fuente y permite actuar al dispositivo de protección aguas arriba, en lugar de dejar la envolvente del medidor en tensión.</p>
+    <p>La regla no es «poner el secundario a tierra en algún sitio». Es «poner el secundario a tierra exactamente una vez». Los dos errores &mdash; ninguna tierra, o dos o más tierras &mdash; producen fallos distintos, y ambos son lo bastante frecuentes como para reconocerlos por sus síntomas.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Estado del secundario</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Qué ocurre eléctricamente</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Qué se observa en obra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Sin tierra (flotante)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El bucle queda a un potencial indefinido. Un fallo de aislamiento entre primario y secundario eleva el circuito de medida completo hacia la tensión de red, y la carga inducida no tiene camino de descarga.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Un cosquilleo al tocar una borna o la carcasa del medidor; lecturas de resistencia de aislamiento inestables; valores que cambian cuando alguien toca el cableado.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Con tierra una vez (correcto)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El bucle se mantiene cerca del potencial de tierra. La corriente de fallo procedente del primario retorna por el conductor de tierra y la despeja el dispositivo aguas arriba.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Una lectura estable que sigue a la carga y unas bornas seguras al tacto con el tablero en tensión.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Con tierra en dos o más puntos</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">La red de tierra se convierte en un camino de retorno paralelo al devanado secundario. Cualquier diferencia de potencial entre los dos puntos de tierra &mdash; normal en una instalación grande &mdash; hace circular corriente por el bucle.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Una lectura desplazada respecto al valor real que deriva con la carga o con la maniobra de otros equipos; un conductor de tierra tibio o decolorado; ruido en la señal de corriente.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Abierto bajo carga sin puente de cortocircuito</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">La tensión secundaria sube hasta que cede el aislamiento o el devanado. El núcleo puede quedar magnetizado tras restablecer el circuito.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Un TC que mide permanentemente bajo o de forma errática tras reconectarlo, o un fallo de aislamiento dentro de la caja.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>S1, S2 y polaridad: qué borna va a tierra</h2>
+    <p>El marcado de bornas sigue una convención, no una preferencia del fabricante. Las bornas primarias se marcan P1 y P2, las secundarias S1 y S2, y las parejas se corresponden: cuando la corriente primaria entra por P1, la corriente secundaria sale por S1. Es la convención de punto, y por eso un TC puede conectarse al revés sin que ocurra nada visiblemente anómalo.</p>
+    <p>En la práctica de medida, la borna que se lleva a tierra es S2, y S1 va a la entrada de corriente del medidor. Algunos proyectistas ponen a tierra S1 y llevan S2 al medidor; eléctricamente sirve cualquiera de las dos conexiones únicas, siempre que se mantenga la misma convención para cada TC del esquema y se respete la polaridad de la señal de corriente. Lo que importa es la coherencia: mezclar las dos convenciones dentro de un mismo juego trifásico invierte una corriente respecto a las otras dos, y la suma de potencia resultante queda mal de una forma difícil de detectar.</p>
+    <p>Si un TC marca negativo en un medidor que debería contar energía consumida, o si el total trifásico es menor que la suma de las potencias por fase, lo primero que hay que revisar son los hilos secundarios. Invertir S1 y S2 en el bloque de prueba invierte la señal; la <a href="/blog/ct-polarity-guide">guía de polaridad del TC</a> explica el ensayo que lo demuestra antes de mover ningún hilo.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Conexión</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Va a</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Nota</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El lado del conductor orientado a la alimentación</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Fija el sentido que el secundario señalará como consumo</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El lado del conductor orientado a la carga</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Un cable pasado al revés por la ventana invierte la medida</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Entrada de corriente del medidor (lado fuente de la bobina)</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Aislada de tierra a lo largo de su recorrido</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Retorno de corriente del medidor y punto único de tierra</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Una sola conexión de tierra en el bucle galvánicamente unido</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Dónde debe estar el único punto de tierra</h2>
+    <p>Hay cuatro emplazamientos habituales, y la elección depende del acceso de mantenimiento más que de la precisión. La regla que no cambia es que el conductor de tierra debe aterrizar una sola vez, en una borna realmente unida a la barra de tierra de protección del tablero.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Punto de tierra</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Ventaja</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Precaución</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>En la borna del TC (S2)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Conductor de tierra más corto; la tierra sigue puesta aunque se retire el medidor</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El TC suele estar en un compartimento de cables incómodo para los ensayos; el conductor debe protegerse frente a daños</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>En un bloque de terminales de prueba</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Puenteo y tierra en un solo elemento; el medidor se aísla sin abrir el circuito del TC</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Solo puede haber un puente de tierra en el bloque; un segundo enlace a la barra de tierra recrea el fallo de dos puntos</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>En la borna del medidor</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Cómodo durante la puesta en servicio, cerca del instrumento</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Retirar el medidor retira también la tierra; el bucle queda flotante durante la intervención si antes no se ha puenteado el bloque de prueba</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>En la barra de tierra del tablero</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Una conexión visible y rotulada que un inspector puede verificar</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El conductor del TC a la barra no debe compartirse con un segundo circuito que ya esté puesto a tierra en otro punto</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>En un esquema trifásico con tres TC separados, cada secundario es su propio circuito galvánicamente unido, así que cada uno se pone a tierra una vez en su propio S2. Cuando las tres bornas S2 se unen para formar un retorno común &mdash; un punto de estrella &mdash; ese punto de estrella se pone a tierra una vez, y los TC individuales ya no se ponen a tierra por separado. Ambos montajes son corrientes; lo que no lo es, es unir los S2 y poner a tierra a la vez el punto común <em>y</em> la borna de un TC.</p>
+
+    <h2>Secundario abierto, puentes y secuencia de trabajo segura</h2>
+    <p>Como un secundario de TC en servicio nunca debe quedar abierto, la conexión de tierra solo es la mitad de la previsión de mantenimiento. La otra mitad es el medio de cortocircuito. Un bloque de terminales de prueba o un puente permite unir S1 con S2 antes de tocar el medidor, el relé o el cableado, de modo que la corriente secundaria sigue circulando en un bucle cerrado mientras el instrumento está fuera de circuito. El puente se coloca en el bloque; la tierra se queda donde está.</p>
+    <p>La secuencia que protege al TC es puentear, aislar, trabajar, reconectar, quitar el puente. Primero puentee el secundario en el bloque de prueba. Aísle el medidor o el relé. Haga el trabajo. Reconecte y compruebe el apriete de las bornas del medidor. Quite el puente y verifique que vuelve la lectura. En el orden contrario &mdash; abrir el medidor primero y puentear después &mdash; el TC queda en circuito abierto durante los segundos que se tarda en advertir el error, y eso basta para dañarlo.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Práctica</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">TC de medida</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">TC de protección</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Regla de tierra</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Una tierra por circuito secundario, normalmente en S2</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Una tierra para el esquema de protección completo, no una por núcleo</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Medio de puenteo</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Puente o bloque de prueba junto al medidor</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Bloque de prueba con puenteo «make-before-break»</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Verificación</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Comparación con un medidor patrón o un equipo de inyección primaria</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Inyección secundaria al relé, con el TC aislado</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Fallo típico atribuible a la tierra</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Desplazamiento de lectura que cambia con la carga</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Elemento de fallo a tierra que detecta corriente que no debería ver</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Cableado secundario, carga y la elección entre 1 A y 5 A</h2>
+    <p>El conductor de tierra forma parte del bucle secundario, y cada metro de bucle añade una impedancia que el TC debe alimentar. Por eso la elección entre secundario de 1 A y de 5 A importa más de lo que parece. La carga nominal se expresa en voltiamperios a la corriente secundaria nominal, así que la misma cifra en VA corresponde a una impedancia muy distinta según la corriente, porque la impedancia es VA dividido por el cuadrado de la corriente. La tabla siguiente aplica esa relación; las mismas cifras aparecen en la <a href="/blog/current-transformer-burden-guide">guía de carga del TC</a>.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Carga nominal</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Impedancia con secundario de 5 A</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Impedancia con secundario de 1 A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2,5 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,10 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">2,5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">5 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">10 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,40 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">10 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">15 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0,60 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">15 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">30 VA</td><td style="padding:0.6rem;border:1px solid #ddd">1,20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">30 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>La resistencia de los conductores sigue el cálculo de cualquier cable de cobre: R = resistividad &times; longitud &divide; sección, con unos 0,0175 &Omega;&middot;mm&sup2;/m para el cobre a 20 &deg;C, contando dos veces la longitud de ida y vuelta. Veinte metros de cobre de 2,5 mm&sup2; dan 0,0175 &times; 20 &divide; 2,5 = 0,14 &Omega; por conductor, es decir 0,28 &Omega; de bucle. A 5 A ese bucle por sí solo absorbe 0,28 &times; 25 = 7,0 VA; a 1 A absorbe 0,28 VA. Ese factor de veinticinco es el argumento entero a favor del secundario de 1 A en recorridos largos, y explica por qué un TC de 5 A cableado con 2,5 mm&sup2; solo está cómodo en distancias cortas.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Sección de cobre</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Resistencia de bucle a 10 m</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Resistencia de bucle a 20 m</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Resistencia de bucle a 50 m</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2,5 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0,14 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,28 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,70 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">4 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0,09 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,18 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,44 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">6 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0,06 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,12 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0,29 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>Lea la tabla contra la carga nominal del TC, no contra una regla de dedo. Un TC de 5 VA y 5 A solo dispone de 0,20 &Omega; de impedancia total, y un bucle de 20 m en 2,5 mm&sup2; ya consume 0,28 &Omega;: más que el margen entero, antes de contar la bobina del medidor. No es un error marginal: el TC trabajará fuera de su clase de precisión. Habrá que acortar el recorrido, aumentar la sección o especificar un secundario de 1 A. La relación se elige aparte, por la corriente máxima de carga, como explica la <a href="/blog/ct-ratio-guide">guía de relación del TC</a>.</p>
+
+    <h2>Comprobaciones antes de cerrar el tablero</h2>
+    <p>La puesta en servicio es el último momento en que una segunda conexión de tierra puede añadirse por accidente, así que conviene recorrer estas comprobaciones como una secuencia escrita y no de memoria. Cada una lleva un comprobador de continuidad y un minuto, y cada una cierra un modo de fallo caro de diagnosticar después.</p>
+    <ul>
+      <li>Siga el conductor de tierra desde S2 hasta la barra de tierra y confirme que hay exactamente una conexión en el bucle &mdash; no una en el TC y otra en el medidor.</li>
+      <li>Confirme la polaridad: S1 a la borna de corriente del lado fuente del medidor, y P1 orientado a la alimentación.</li>
+      <li>Verifique que los puentes están abiertos tras la puesta en servicio y que la tapa del bloque de prueba está colocada.</li>
+      <li>Confirme que el conductor de tierra aterriza en la barra de tierra de protección con una conexión visible y rotulada, y que su sección sigue el esquema de tierras del tablero.</li>
+      <li>Desconecte el TC antes de medir la resistencia de aislamiento del cableado secundario; un megóhmetro aplicado a un TC conectado puede dejar el núcleo magnetizado y la lectura permanentemente baja.</li>
+      <li>Rotule el TC, su relación y su punto de tierra en el plano del tablero, para que la siguiente persona no añada una segunda tierra.</li>
+    </ul>
+    <p>Dos de estas comprobaciones atrapan casi todos los defectos de tierra que aparecen en obra: el seguimiento del punto único de tierra y la confirmación de la polaridad. Si el tablero ya está cerrado, la misma secuencia puede ejecutarse desde el bloque de prueba sin desmontar el cableado, siempre que primero se coloque el puente para que el TC no trabaje nunca en circuito abierto. Anote el resultado en el plano y en la relación del TC, de modo que la siguiente visita de mantenimiento parta de un estado conocido y no de una suposición sobre cómo lo cableó la persona anterior. Una hoja de puesta en servicio con el punto de tierra, la polaridad y la resistencia de bucle medida se rellena en diez minutos y ahorra horas de búsqueda de averías.</p>
+
+    <h2>Errores que aparecen en obra</h2>
+    <p>La mayoría de los fallos atribuidos a la puesta a tierra de un TC responden a unos pocos patrones repetidos. La tabla los recoge en el orden en que suelen aparecer durante la puesta en servicio o en la búsqueda de averías, con la corrección que resuelve cada uno.</p>
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Error</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Consecuencia</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Corrección</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Tierra en el TC y en el medidor</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Camino de tierra paralelo, corriente circulante, lectura desplazada</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Eliminar una de las dos conexiones</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Ninguna tierra</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Circuito flotante, riesgo de descarga, potencial indefinido</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Añadir una tierra única en S2 o en el bloque de prueba</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">S1 y S2 invertidos</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Lectura negativa o invertida; total trifásico erróneo</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Invertir los hilos secundarios en el bloque de prueba</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Puente dejado cerrado</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">El medidor marca cero o casi cero</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Abrir el puente y comprobar de nuevo la lectura</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Ensayo de aislamiento con el TC conectado</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Núcleo magnetizado, error de medida permanente</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Desconectar el TC antes del ensayo</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Tres S2 unidos y puestos a tierra dos veces</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Corriente circulante entre los dos puntos de tierra</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Mantener una tierra en el punto de estrella y quitar la segunda</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Hay que poner a tierra el secundario en S1 o en S2?</h3>
+    <p>Cualquiera de las dos bornas puede ponerse a tierra, pero S2 es la convención habitual y con la que se dibuja la mayoría de los tableros. Lo importante es que solo una borna del bucle esté a tierra y que se use la misma convención en cada TC del esquema, para que la polaridad de la señal de corriente sea coherente.</p>
+    <h3>¿Qué ocurre si el secundario se pone a tierra en dos puntos?</h3>
+    <p>La red de tierra se convierte en un conductor de retorno paralelo al devanado secundario. Cualquier diferencia de potencial entre los dos puntos de tierra hace circular una corriente que se suma o se resta de la corriente medida: la lectura queda desplazada y tiende a derivar cuando conmutan otros equipos de la instalación.</p>
+    <h3>¿Por qué es peligroso un secundario de TC abierto?</h3>
+    <p>Un TC es una fuente de corriente: con el secundario abierto, la tensión entre bornas sube hasta que cede el aislamiento o satura el núcleo. El secundario suele estar a pocos voltios, así que el riesgo se subestima con facilidad. Puentee el secundario en el bloque de prueba antes de retirar un medidor o un relé.</p>
+    <h3>¿Secundario de 1 A o de 5 A para un recorrido largo?</h3>
+    <p>De 1 A, porque la misma carga nominal corresponde a veinticinco veces más impedancia. Una carga de 5 VA son 0,20 &Omega; a 5 A y 5 &Omega; a 1 A: un bucle largo que superaría el margen de un TC de 5 A queda cómodo en un TC de 1 A con el mismo cable.</p>
+    <h3>¿La puesta a tierra del secundario afecta a la clase de precisión?</h3>
+    <p>No por sí sola. La precisión depende de respetar la carga nominal y de trabajar dentro del rango de corriente nominal. La tierra solo se convierte en un problema de precisión cuando se hace dos veces, porque entonces el camino paralelo transporta corriente que el TC no entregó al medidor.</p>
+    <h3>¿Cómo se comprueba la conexión de tierra en la puesta en servicio?</h3>
+    <p>Aísle el circuito, siga el conductor desde S2 hasta la barra de tierra y confirme con un comprobador de continuidad que solo hay un camino. Después confirme que ninguna otra borna del bucle está unida a tierra y anote el punto de tierra en el plano del tablero.</p>
+
+    <h2>Especificar un TC para una instalación con medida</h2>
+    <p>La disposición de puesta a tierra se decide en el plano, junto con la relación, la clase de precisión, la carga y la corriente secundaria. Yomin Electric fabrica transformadores de corriente de núcleo partido y de núcleo macizo para medida y protección, en versiones de secundario de 5 A y de 1 A, con el marcado de bornas y las opciones de bloque de prueba que hacen sencilla la puesta a tierra en un punto. La <a href="/products/current-transformer">gama de transformadores de corriente</a> recoge los tipos estándar; la <a href="/blog/current-transformer-connection-guide">guía de conexión</a> trata juntas relación, clase, carga y polaridad, y el artículo sobre <a href="/blog/current-transformer-testing">ensayos de TC</a> describe las comprobaciones posteriores a la instalación.</p>
+    <p>Si está dibujando un esquema de medida y quiere que se confirmen la puesta a tierra y el cableado secundario frente al TC que piensa pedir, envíe el diagrama unifilar, la corriente primaria, la longitud de cable hasta el medidor y la carga del medidor. Nuestro equipo de ingeniería comprobará el bucle frente a la carga nominal del TC y le responderá por escrito con la disposición.</p>
+
+    <div style="margin:2.5rem 0;padding:1.25rem;border-left:4px solid #c96a2b;background:#faf8f4">
+      <p style="margin:0 0 0.6rem"><strong>¿Necesita que revisemos la puesta a tierra y el cableado secundario frente al TC que piensa pedir?</strong></p>
+      <p style="margin:0">Envíe el diagrama unifilar, la corriente primaria y la longitud de cable: <a href="/contact">/contact</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp +86 190 1654 3301</a></p>
+    </div>
+    <p style="font-size:0.95rem;color:#555">Lecturas relacionadas: <a href="/blog/ct-polarity-guide">/blog/ct-polarity-guide</a> &middot; <a href="/blog/current-transformer-burden-guide">/blog/current-transformer-burden-guide</a> &middot; <a href="/blog/current-transformer-connection-guide">/blog/current-transformer-connection-guide</a> &middot; <a href="/products/current-transformer">/products/current-transformer</a></p>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

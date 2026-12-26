@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0HYWYQ6NF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0HYWYQ6NF');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/logo_transparent.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/logo_transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<title>Current Transformer Secondary Earthing: S1/S2, One-Point Rule and Common Mistakes | Yomin Electric</title>
+<meta name="description" content="Earth a CT secondary at one point only: S1/S2 polarity, where the earth belongs, shorting links, burden maths and the mistakes that offset a meter reading.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Current Transformer Secondary Earthing: S1/S2, One-Point Rule and Common Mistakes | Yomin Electric">
+<meta property="og:description" content="Earth a CT secondary at one point only: S1/S2 polarity, where the earth belongs, shorting links, burden maths and the mistakes that offset a meter reading.">
+<meta property="og:image" content="https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/card.jpg">
+<meta property="og:url" content="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<link rel="canonical" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<link rel="alternate" hreflang="en" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<link rel="alternate" hreflang="fr" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-fr">
+<link rel="alternate" hreflang="es" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-es">
+<link rel="alternate" hreflang="ar" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing-ar">
+<link rel="alternate" hreflang="x-default" href="https://www.yominelectric.com/blog/current-transformer-secondary-earthing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BlogPosting", "headline": "Current Transformer Secondary Earthing: S1/S2, One-Point Rule and Common Mistakes | Yomin Electric", "description": "Earth a CT secondary at one point only: S1/S2 polarity, where the earth belongs, shorting links, burden maths and the mistakes that offset a meter reading.", "image": "https://www.yominelectric.com/assets/images/blog/current-transformer-secondary-earthing/hero.webp",
+     "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en",
+     "author": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd."},
+     "publisher": {"@type": "Organization", "name": "Zhejiang Yomin Electric Co., Ltd.",
+       "logo": {"@type": "ImageObject", "url": "https://www.yominelectric.com/assets/images/logo.png"}},
+     "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yominelectric.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.yominelectric.com/blog"},
+      {"@type": "ListItem", "position": 3, "name": "Current Transformer Secondary Earthing", "item": "https://www.yominelectric.com/blog/current-transformer-secondary-earthing"}]},
+    {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [
+        {"@type": "Question", "name": "Should a CT secondary be earthed at S1 or S2?", "acceptedAnswer": {"@type": "Answer", "text": "Either terminal can be earthed, but S2 is the common convention and the one most panels are drawn with. What matters is that only one terminal in the loop is earthed and that the same convention is used for every CT in the scheme, so that the polarity of the current signal stays consistent."}},
+        {"@type": "Question", "name": "What happens if the CT secondary is earthed at two points?", "acceptedAnswer": {"@type": "Answer", "text": "The earth system becomes a parallel return conductor in parallel with the secondary winding. Any potential difference between the two earth points drives a circulating current that adds to or subtracts from the measured current, so the reading is offset and tends to drift as other equipment in the installation switches."}},
+        {"@type": "Question", "name": "Why is an open CT secondary dangerous?", "acceptedAnswer": {"@type": "Answer", "text": "A CT is a current source: with the secondary open, the voltage across the terminals rises until the insulation breaks down or the core saturates. The secondary is normally a few volts, so the hazard is easy to underestimate. Short the secondary at the test block before removing a meter or relay."}},
+        {"@type": "Question", "name": "Is a 1 A or a 5 A secondary better for a long cable run?", "acceptedAnswer": {"@type": "Answer", "text": "1 A, because the same rated burden corresponds to twenty-five times the impedance. A 5 VA burden is 0.20 Ω at 5 A and 5 Ω at 1 A, so a long loop that would exceed the 5 A CT's allowance is comfortable on a 1 A CT with the same cable."}},
+        {"@type": "Question", "name": "Does earthing the secondary affect the accuracy class?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. Accuracy depends on the burden staying inside the rated VA and on the CT working within its rated current range. Earthing only becomes an accuracy problem when it is done twice, because the parallel path then carries current that the CT did not deliver to the meter."}},
+        {"@type": "Question", "name": "How do I check the earth connection during commissioning?", "acceptedAnswer": {"@type": "Answer", "text": "Isolate the circuit, trace the conductor from S2 to the earth bar, and confirm with a continuity tester that there is exactly one path. Then confirm that no other terminal in the loop is bonded to earth, and record the earth point on the panel drawing."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="n-logo">
+    <img src="/logo_transparent.png" alt="Yomin Electric" style="height:33px;width:auto;object-fit:contain;display:block" width="44" height="44">
+  </a>
+  <ul class="n-ctr" role="menubar">
+    <li role="none"><a href="/" role="menuitem">Home</a></li>
+    <li role="none" class="n-drop"><a href="/products" role="menuitem" data-i18n="nav_products">Products <span class="n-arrow" style="font-size:10px;margin-left:4px">&#9662;</span></a>
+      <div class="n-mega">
+        <a href="/products/energy-meter"><span class="mega-icon">&#9889;</span><span class="mega-name">Energy Meters</span></a>
+        <a href="/products/voltage-stabilizer-regulator"><span class="mega-icon">&#128260;</span><span class="mega-name">Voltage Stabilizers</span></a>
+        <a href="/products/current-transformer"><span class="mega-icon">&#128260;</span><span class="mega-name">Current Transformers</span></a>
+        <a href="/products/variac-transformer"><span class="mega-icon">&#9881;&#65039;</span><span class="mega-name">Variac Transformers</span></a>
+        <a href="/products/screw-machine"><span class="mega-icon">&#128287;</span><span class="mega-name">Screw Machines</span></a>
+        <a href="/products/terminal-connector"><span class="mega-icon">&#128268;</span><span class="mega-name">Terminals &amp; Connectors</span></a>
+        <a href="/products/solar-pv-products"><span class="mega-icon">&#9728;&#65039;</span><span class="mega-name">Solar &amp; PV Products</span></a>
+        <a href="/products/fuse-protection"><span class="mega-icon">&#9888;&#65039;</span><span class="mega-name">Fuses &amp; Protection</span></a>
+        <a href="/products/socket-wiring"><span class="mega-icon">&#128295;</span><span class="mega-name">Sockets &amp; Wiring</span></a>
+        <a href="/products/tools-hardware"><span class="mega-icon">&#128736;&#65039;</span><span class="mega-name">Tools &amp; Hardware</span></a>
+        <a href="/products/security-seal"><span class="mega-icon">&#128274;</span><span class="mega-name">Security Seals</span></a>
+        <a href="/products/other"><span class="mega-icon">&#128230;</span><span class="mega-name">Other Products</span></a>
+        <a href="/products" style="color:var(--ac);font-weight:600"><span class="mega-icon">&#128194;</span><span class="mega-name">View All Products &rarr;</span></a>
+      </div>
+    </li>
+    <li role="none"><a href="/solutions" role="menuitem" data-i18n="nav_solutions">Solutions</a></li>
+    <li role="none"><a href="/process" role="menuitem" data-i18n="nav_process">Process</a></li>
+    <li role="none"><a href="/blog" role="menuitem" class="active">Blog</a></li>
+    <li role="none"><a href="/about" role="menuitem" data-i18n="nav_about">About</a></li>
+    <li role="none"><a href="/contact" role="menuitem" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="n-rt">
+    <div class="lsw" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+      <button class="lbtn" id="lbtn" aria-label="Current language: EN">
+        <span id="lf"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span><span id="lc">EN</span>
+        <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"></path></svg>
+      </button>
+      <div class="ldrop" id="ldrop" role="listbox">
+        <button class="lopt act" data-lang="en" role="option"><span><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></span> English</button>
+        <button class="lopt" data-lang="fr" role="option"><span><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></span> Fran&ccedil;ais</button>
+        <button class="lopt" data-lang="es" role="option"><span><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></span> Espa&ntilde;ol</button>
+        <button class="lopt" data-lang="ar" role="option"><span>AR</span> &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      </div>
+    </div>
+    <div class="theme-pair">
+      <button class="tpbtn" id="btnDark" title="Dark mode" aria-label="Enable dark mode">&#127769;</button>
+      <button class="tpbtn" id="btnLight" title="Light mode" aria-label="Enable light mode">&#9728;&#65039;</button>
+    </div>
+    <a href="/contact" class="ncta" data-i18n="nav_cta">Get Quote</a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob" id="mob" aria-label="Mobile navigation menu">
+  <button class="mob-x" id="mobX" aria-label="Close menu">&#10005;</button>
+  <a href="/">Home</a>
+  <a href="/products" data-i18n="nav_products">Products</a>
+  <a href="/solutions" data-i18n="nav_solutions">Solutions</a>
+  <a href="/process" data-i18n="nav_process">Process</a>
+  <a href="/blog" class="active">Blog</a>
+  <a href="/about" data-i18n="nav_about">About</a>
+  <a href="/contact" data-i18n="nav_contact">Contact</a>
+  <div class="mob-lngs">
+    <button class="mlb act" data-lang="en"><img src="https://flagcdn.com/16x12/gb.png" class="flag" alt="EN"></button>
+    <button class="mlb" data-lang="fr"><img src="https://flagcdn.com/16x12/fr.png" class="flag" alt="FR"></button>
+    <button class="mlb" data-lang="es"><img src="https://flagcdn.com/16x12/es.png" class="flag" alt="ES"></button>
+    <button class="mlb" data-lang="ar"><span>AR</span></button>
+  </div>
+</div>
+
+<main class="blog-post">
+  <section class="blog-hero">
+    <div class="bh-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; <span>Current Transformer Secondary Earthing</span></div>
+    <h1 class="bh-title">Current Transformer Secondary Earthing: S1/S2, One-Point Rule and Common Mistakes</h1>
+    <div class="bh-meta">
+      <div class="avatar">YE</div>
+      <div><strong>Zhejiang Yomin Electric Co., Ltd.</strong><br>
+        <time datetime="2026-12-26">December 26, 2026</time> &bull; <span>9 min read</span>
+      </div>
+    </div>
+    <div style="margin:2rem 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08)">
+      <img src="/assets/images/blog/current-transformer-secondary-earthing/hero.webp" alt="Yomin grey block current transformer marked S1, S2 and P1 mounted in a switchgear panel, with a copper busbar through its window and one earth conductor from the terminal block to the copper earth bar" style="width:100%;height:auto;display:block" width="1280" height="720">
+    </div>
+  </section>
+  <section class="content-section">
+    <p class="lead" style="font-size:1.15rem;line-height:1.75;color:var(--text);font-weight:400;margin-bottom:2rem">Earth a current transformer secondary circuit at one point, and at one point only. The convention is to earth S2 &mdash; once, at the meter, at a test terminal block, or on a single earth bar &mdash; while S1 runs to the measuring element and every other terminal in the loop stays insulated from earth. One earth connection pins the whole secondary circuit close to earth potential, so a failure of the primary insulation cannot lift the metering circuit to line voltage. A second earth connection turns the earth path into a parallel return conductor, and any current that flows through it is added to, or subtracted from, what the meter sees.</p>
+
+    <h2>Why a current transformer secondary has to be earthed</h2>
+    <p>A current transformer is a current source, not a voltage source. Its core couples a fixed fraction of the primary current into the secondary, and the secondary voltage simply rises to whatever value is needed to push that current through the connected burden. That behaviour is what makes the CT useful and also what makes it dangerous. Open the secondary of a live CT and the current has nowhere to go; the voltage across the open terminals climbs until the insulation breaks down, the core saturates, or someone touches it. The secondary is normally a few volts. Open-circuited, it is not.</p>
+    <p>Earthing the secondary does two jobs. First, it holds the whole secondary loop, the meter current coil and the wiring at a defined potential near earth, so a person working in the panel is not exposed to whatever the primary insulation is holding back. Second, it gives fault current somewhere to go. If the primary conductor's insulation fails and line voltage reaches the secondary winding, the earth connection carries that current back to the source and lets the upstream protective device operate, instead of leaving the meter enclosure live.</p>
+    <p>The rule is not "earth the secondary somewhere". It is "earth the secondary exactly once". The two mistakes &mdash; no earth at all, and two or more earths &mdash; cause different problems, and both are common enough to be worth recognising from the symptoms.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Secondary condition</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">What happens electrically</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">What you notice on site</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Not earthed (floating)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The loop sits at an undefined potential. A primary-to-secondary insulation fault raises the entire metering circuit towards line voltage, and induced charge has no path to drain.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">A tingle when touching a terminal or the meter body; unstable insulation-resistance readings; readings that shift when someone touches the wiring.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Earthed once (correct)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The loop is held near earth potential. Fault current from the primary side returns through the earth conductor and is cleared by the upstream device.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">A stable reading that tracks the load, and terminals that are safe to touch with the panel energised.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Earthed at two or more points</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The earth system becomes a parallel return path in parallel with the secondary winding. Any potential difference between the two earth points &mdash; normal in a large installation &mdash; drives a circulating current through the loop.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">A reading that is offset from the true value and drifts with load or with other equipment switching; a warm or discoloured earth conductor; noise on the current signal.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Opened under load without a shorting link</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Secondary voltage rises until the insulation or the winding gives way. The core can be left magnetised after the circuit is restored.</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">A CT that reads permanently low or erratic after reconnection, or an insulation failure inside the case.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>S1, S2 and polarity: which terminal goes to earth</h2>
+    <p>Terminal markings follow a convention rather than a manufacturer preference. The primary terminals are marked P1 and P2, the secondary terminals S1 and S2, and the pairs are matched: when primary current enters P1, secondary current leaves S1. That is the dot convention, and it is the reason a CT can be connected backwards without anything visibly wrong happening.</p>
+    <p>In metering practice the S2 terminal is the one taken to earth, and S1 goes to the current input of the meter. Some engineers earth S1 instead and bring S2 to the meter; electrically either single earth works, provided the same convention is held for every CT in the scheme and the polarity of the current signal is respected. What matters is consistency: mixing the two conventions inside one three-phase set produces one current reversed against the other two, and the summed power reading is then wrong in a way that is easy to miss.</p>
+    <p>If a CT reads negative on a meter that should show forward power, or if a three-phase total is lower than the sum of the phase powers, the secondary leads are the first thing to check. Swapping S1 and S2 at the test block reverses the signal; the wiring guide on <a href="/blog/ct-polarity-guide">CT polarity</a> walks through the test that proves it before any lead is moved.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Connection</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Goes to</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The conductor side facing the supply</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Establishes the direction that the secondary will report as forward</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>P2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The conductor side facing the load</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">A cable passed through the window the wrong way round reverses the reading</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S1</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Meter current input (source side of the coil)</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Insulated from earth along its whole length</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>S2</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Meter current return, and the single earth point</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">One earth connection only, in the whole galvanically connected loop</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Where the single earth point belongs</h2>
+    <p>There are four places where the earth connection is normally made, and the choice is about maintenance access rather than about accuracy. The one rule that does not change is that the earth conductor must land once, on a terminal that is genuinely bonded to the panel's protective earth bar.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Earth point</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Advantage</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Caution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>At the CT terminal (S2)</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Shortest earth lead; the earth is present even when the meter is withdrawn</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The CT is often in a cable compartment that is awkward to reach for testing; the lead must be protected against damage</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>At a test terminal block</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Shorting and earthing in one device; the meter can be isolated without opening the CT circuit</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Only one earth link in the block may be fitted; a second link to the earth bar creates the two-point fault</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>At the meter terminal</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Convenient during commissioning, close to the instrument</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Removing the meter also removes the earth; the loop floats while the instrument is out unless the test block is shorted first</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>At the panel earth bar</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">One visible, labelled connection that an inspector can verify</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">The conductor from the CT to the bar must not be shared with a second circuit that is itself earthed elsewhere</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>In a three-phase scheme with three separate CTs, each CT secondary is its own galvanically connected circuit, so each is earthed once at its own S2. Where the three S2 terminals are joined together to form a common return &mdash; a star point &mdash; that star point is earthed once, and the individual CTs are no longer earthed separately. Both arrangements are standard; what is not standard is joining the S2s and then earthing the common point <em>and</em> one CT terminal as well.</p>
+
+    <h2>Open secondary, shorting links and the safe work sequence</h2>
+    <p>Because a live CT secondary must never be open, the earth connection is only half of the maintenance provision. The other half is the shorting facility. A test terminal block or a shorting link lets you bridge S1 to S2 before the meter, the relay or the wiring is disturbed, so the secondary current keeps flowing in a closed loop while the instrument is out of circuit. The short is applied at the block; the earth stays where it is.</p>
+    <p>The sequence that keeps the CT safe is short, isolate, work, reconnect, unshort. Short the secondary at the test block first. Isolate the meter or relay. Do the work. Reconnect and confirm the meter terminals are tight. Remove the short and check that the reading returns. Doing it in the other order &mdash; opening the meter first and shorting afterwards &mdash; puts the CT open-circuit for the few seconds it takes to realise the mistake, which is long enough to damage it.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Practice</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Metering CT</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Protection CT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Earth rule</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">One earth per CT secondary circuit, normally at S2</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">One earth for the whole protection scheme, not one per core</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Shorting provision</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Shorting link or test block at the meter</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Test block with a make-before-break shorting arrangement</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Verification</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Compare against a reference meter or a primary injection set</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Secondary injection into the relay, with the CT isolated</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd"><strong>Typical fault traced back to earthing</strong></td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Reading offset that changes with load</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Earth-fault element picking up current it should not see</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Secondary wiring, burden and the 1 A versus 5 A question</h2>
+    <p>The earth conductor is part of the secondary loop, and every metre of loop adds impedance that the CT has to drive. That is why the choice between a 1 A and a 5 A secondary matters more than it looks. Rated burden is quoted in volt-amperes at rated secondary current, so the same VA figure means a very different impedance at the two standard currents: impedance is VA divided by current squared. The table below uses that relationship, and the same numbers appear in the <a href="/blog/current-transformer-burden-guide">CT burden guide</a>.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Rated burden</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Impedance at 5 A secondary</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Impedance at 1 A secondary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2.5 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0.10 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">2.5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">5 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0.20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">5 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">10 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0.40 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">10 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">15 VA</td><td style="padding:0.6rem;border:1px solid #ddd">0.60 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">15 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">30 VA</td><td style="padding:0.6rem;border:1px solid #ddd">1.20 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">30 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>Lead resistance follows the same arithmetic as any copper conductor: R = resistivity &times; length &divide; cross-section, with about 0.0175 &Omega;&middot;mm&sup2;/m for copper at 20 &deg;C, and the go-and-return length counted twice. Twenty metres of 2.5 mm&sup2; copper is 0.0175 &times; 20 &divide; 2.5 = 0.14 &Omega; per conductor, or 0.28 &Omega; for the loop. At 5 A that loop alone absorbs 0.28 &times; 25 = 7.0 VA; at 1 A it absorbs 0.28 VA. That factor of twenty-five is the whole argument for a 1 A secondary on long runs, and it is the reason a 5 A CT with 2.5 mm&sup2; leads is only comfortable over short distances.</p>
+
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Copper cross-section</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Loop resistance at 10 m</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Loop resistance at 20 m</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Loop resistance at 50 m</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">2.5 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0.14 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.28 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.70 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">4 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0.09 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.18 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.44 &Omega;</td></tr>
+        <tr><td style="padding:0.6rem;border:1px solid #ddd">6 mm&sup2;</td><td style="padding:0.6rem;border:1px solid #ddd">0.06 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.12 &Omega;</td><td style="padding:0.6rem;border:1px solid #ddd">0.29 &Omega;</td></tr>
+      </tbody>
+    </table>
+
+    <p>Read the table against the CT's rated burden, not against a rule of thumb. A 5 VA, 5 A CT has 0.20 &Omega; of total impedance to give away, and a 20 m loop of 2.5 mm&sup2; already uses 0.28 &Omega; &mdash; more than the whole allowance, before the meter coil is counted. That is not a marginal error: the CT will be operating outside its accuracy class. Either shorten the run, increase the cross-section, or specify a 1 A secondary. The ratio itself is chosen separately, on the maximum load current, as explained in the <a href="/blog/ct-ratio-guide">CT ratio guide</a>.</p>
+
+    <h2>Checks before the panel is closed</h2>
+    <p>Commissioning is the last moment at which a second earth connection can be added by accident, so these checks are worth running as a written sequence rather than from memory. Each one takes a continuity tester and a minute, and each one closes a failure mode that is expensive to diagnose later.</p>
+    <ul>
+      <li>Trace the earth conductor from S2 to the earth bar and confirm there is exactly one connection in the loop &mdash; not one at the CT and another at the meter.</li>
+      <li>Confirm the polarity: S1 to the meter's source-side current terminal, and P1 facing the supply.</li>
+      <li>Check that every shorting link is open after commissioning, and that the test block cover is refitted.</li>
+      <li>Confirm the earth conductor is landed on the protective earth bar with a visible, labelled termination, and that its size follows the panel's earthing schedule.</li>
+      <li>Disconnect the CT before insulation-resistance testing the secondary wiring; a megger applied to a connected CT can leave the core magnetised and the reading permanently low.</li>
+      <li>Label the CT, its ratio and its earth point on the panel drawing so the next person to open the compartment does not add a second earth.</li>
+    </ul>
+    <p>Two of these checks catch almost every earthing defect found in the field: tracing the single earth point and confirming the polarity. If the panel is already closed, the same sequence can be run from the test block without dismantling the wiring, provided the shorting link is applied first so that the CT never runs open. Record the result against the drawing and the CT ratio, so the next maintenance visit starts from a known state rather than from an assumption about how the last person wired it. A commissioning sheet that lists the earth point, the polarity and the measured loop resistance takes ten minutes to fill in and saves hours of fault-finding later.</p>
+
+    <h2>Mistakes that show up on site</h2>
+    <p>Most of the faults traced back to CT earthing fall into a handful of repeating patterns. They are listed below in the order they are usually found during commissioning or fault-finding, with the correction that resolves each one.</p>
+    <table style="width:100%;border-collapse:collapse;margin:1.5rem 0">
+      <thead>
+        <tr>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Mistake</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Consequence</th>
+          <th style="padding:0.6rem;border:1px solid #ddd;text-align:left;background:#f4f1ec">Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Earth at the CT and at the meter</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Parallel earth path, circulating current, offset reading</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Remove one of the two connections</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">No earth at all</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Floating circuit, shock risk, undefined potential</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Add a single earth at S2 or the test block</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">S1 and S2 swapped</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Negative or reversed reading; wrong three-phase total</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Reverse the secondary leads at the test block</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Shorting link left closed</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Meter reads zero or near zero</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Open the link and re-check the reading</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Insulation test on a connected CT</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Magnetised core, permanent reading error</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Disconnect the CT before testing</td>
+        </tr>
+        <tr>
+          <td style="padding:0.6rem;border:1px solid #ddd">Three S2s joined and earthed twice</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Circulating current between the two earth points</td>
+          <td style="padding:0.6rem;border:1px solid #ddd">Keep one earth at the star point and remove the second</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Should a CT secondary be earthed at S1 or S2?</h3>
+    <p>Either terminal can be earthed, but S2 is the common convention and the one most panels are drawn with. What matters is that only one terminal in the loop is earthed and that the same convention is used for every CT in the scheme, so that the polarity of the current signal stays consistent.</p>
+    <h3>What happens if the CT secondary is earthed at two points?</h3>
+    <p>The earth system becomes a parallel return conductor in parallel with the secondary winding. Any potential difference between the two earth points drives a circulating current that adds to or subtracts from the measured current, so the reading is offset and tends to drift as other equipment in the installation switches.</p>
+    <h3>Why is an open CT secondary dangerous?</h3>
+    <p>A CT is a current source: with the secondary open, the voltage across the terminals rises until the insulation breaks down or the core saturates. The secondary is normally a few volts, so the hazard is easy to underestimate. Short the secondary at the test block before removing a meter or relay.</p>
+    <h3>Is a 1 A or a 5 A secondary better for a long cable run?</h3>
+    <p>1 A, because the same rated burden corresponds to twenty-five times the impedance. A 5 VA burden is 0.20 &Omega; at 5 A and 5 &Omega; at 1 A, so a long loop that would exceed the 5 A CT's allowance is comfortable on a 1 A CT with the same cable.</p>
+    <h3>Does earthing the secondary affect the accuracy class?</h3>
+    <p>Not by itself. Accuracy depends on the burden staying inside the rated VA and on the CT working within its rated current range. Earthing only becomes an accuracy problem when it is done twice, because the parallel path then carries current that the CT did not deliver to the meter.</p>
+    <h3>How do I check the earth connection during commissioning?</h3>
+    <p>Isolate the circuit, trace the conductor from S2 to the earth bar, and confirm with a continuity tester that there is exactly one path. Then confirm that no other terminal in the loop is bonded to earth, and record the earth point on the panel drawing.</p>
+
+    <h2>Specifying a CT for a metered installation</h2>
+    <p>The earthing arrangement is decided on the drawing, together with the ratio, the accuracy class, the burden and the secondary current. Yomin Electric manufactures split-core and solid-core current transformers for metering and protection, in 5 A and 1 A secondary versions, with the terminal markings and test-block options that make one-point earthing straightforward. The <a href="/products/current-transformer">current transformer range</a> lists the standard types; the <a href="/blog/current-transformer-connection-guide">connection guide</a> covers ratio, class, burden and polarity together, and <a href="/blog/current-transformer-testing">CT testing</a> describes the checks that follow installation.</p>
+    <p>If you are drawing a metering scheme and want the earthing and secondary wiring confirmed against the CT you intend to order, send the single-line diagram, the primary current, the cable length to the meter and the meter's burden. Our engineering team will check the loop against the CT's rated burden and reply with the arrangement in writing.</p>
+
+    <div style="margin:2.5rem 0;padding:1.25rem;border-left:4px solid #c96a2b;background:#faf8f4">
+      <p style="margin:0 0 0.6rem"><strong>Need the earthing and secondary wiring checked against the CT you plan to order?</strong></p>
+      <p style="margin:0">Send the single-line diagram, primary current and cable length: <a href="/contact">/contact</a> &middot; <a href="https://wa.me/8619016543301">WhatsApp +86 190 1654 3301</a></p>
+    </div>
+    <p style="font-size:0.95rem;color:#555">Related reading: <a href="/blog/ct-polarity-guide">/blog/ct-polarity-guide</a> &middot; <a href="/blog/current-transformer-burden-guide">/blog/current-transformer-burden-guide</a> &middot; <a href="/blog/current-transformer-connection-guide">/blog/current-transformer-connection-guide</a> &middot; <a href="/products/current-transformer">/products/current-transformer</a></p>
+  </section>
+</main>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><img src="/logo_transparent.png" alt="Yomin Electric" style="height:32px;width:auto" width="40" height="40"></a>
+      <p class="ft-desc">Precision power monitoring, electrical protection and industrial component solutions for global B2B buyers.</p>
+    </div>
+    <div class="ft-links">
+      <div class="ft-col">
+        <h4>Products</h4>
+        <a href="/products/energy-meter">Energy Meters</a>
+        <a href="/products/voltage-stabilizer-regulator">Voltage Stabilizers</a>
+        <a href="/products/current-transformer">Current Transformers</a>
+        <a href="/products/emergency-lighting">Emergency Lighting</a>
+        <a href="/products/fuse-protection">Fuses &amp; Protection</a>
+        <a href="/products/terminal-connector">Terminals &amp; Connectors</a>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <a href="/about">About Us</a>
+        <a href="/process">Manufacturing Process</a>
+        <a href="/solutions">Engineering Solutions</a>
+        <a href="/blog">Technical Blog</a>
+        <a href="/contact">Contact Sales</a>
+      </div>
+      <div class="ft-col">
+        <h4>Direct Inquiries</h4>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--text-m);margin:0 0 0.8rem">Zhejiang Yomin Electric Co., Ltd.<br>Qiaoqian Industry Area, Liushi Town, Yueqing, Zhejiang, China</p>
+        <p style="font-size:0.88rem;line-height:1.6;margin:0"><strong>Email:</strong> <a href="mailto:salah.eddine@cnyomin.com" style="color:var(--ac)">salah.eddine@cnyomin.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/8619016543301" target="_blank" rel="noopener" style="color:var(--ac)">+86 190 1654 3301</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-b">
+    <p>&copy; 2026 Zhejiang Yomin Electric Co., Ltd. All rights reserved.</p>
+    <div class="ft-bl">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="/return-policy">Return Policy</a>
+      <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
